@@ -1,36 +1,37 @@
 {
-  "updated": "2026-11-29T11:07:07.362466+09:00",
-  "today": "2026-11-29",
+  "updated": "2026-11-30T11:42:30.943253+09:00",
+  "today": "2026-11-30",
   "articles": [
     {
-      "id": "d31e2f63c968",
-      "title": "「Drupal」が再アップデート、前回更新後も一部サイトは脆弱 - 侵害調査を",
-      "summary": "コンテンツ管理システム「Drupal」に深刻な脆弱性が明らかとなった。前回のアップデートを実施していても、特定条件で悪用が可能で、すでに侵害されているおそれもあるとして利用者に注意を呼びかけている。",
-      "url": "https://www.security-next.com/193451",
+      "id": "9ef95bb3de08",
+      "title": "「Drupal」や「GeoServer」の脆弱性悪用に注意喚起 - 米当局",
+      "summary": "コンテンツマネジメントシステム「Drupal」や地理空間情報の配信サーバ「GeoServer」の脆弱性がサイバー攻撃に悪用されていることを受け、米当局は注意喚起を行った。",
+      "url": "https://www.security-next.com/193502",
       "ai_score": 1,
       "cdc_pre_score": 0,
       "vulnerability_focus": false,
       "operations_focus": false,
       "business_topics": [
-        "脆弱性管理"
+        "脆弱性管理",
+        "企業インシデント"
       ],
       "engineering_topics": [],
-      "business_score": 5,
+      "business_score": 8,
       "source_region": "JP",
       "source_name": "Security NEXT",
       "source_tier": "B",
-      "published": "2026-11-27T20:57:15+09:00",
-      "title_ja": "Drupalが再アップデートを公開、前回の更新後も侵害リスクが残存",
-      "summary_ja": "CMSのDrupalにおいて深刻な脆弱性が報告され、再アップデートが公開された。前回の修正パッチを適用済みのサイトであっても、特定条件において悪用されるリスクが残っているとされる。すでに侵害されている可能性も否定できないため、管理者に向けて侵害調査の実施が呼びかけられている。",
-      "insight": "パッチ適用後も特定条件下でバイパスされる事例であり、単一の修正適用で完了とせず、再診断や設定状態の精査が求められる。侵害痕跡の探索（スレッティング）と連携した診断プロセスが不可欠となる。運用環境が前回の修正で安全になったと過信していないかを点検する運用規程が存在するかどうかが問われる。",
+      "published": "2026-11-30T09:20:51+09:00",
+      "title_ja": "米当局、DrupalおよびGeoServerの脆弱性悪用に関して注意喚起を発信",
+      "summary_ja": "米当局は、コンテンツ管理システム「Drupal」および地理空間情報配信サーバ「GeoServer」の脆弱性がサイバー攻撃に悪用されているとして注意喚起を行った。該当ソフトウェアを利用する組織に対し、パッチ適用などの対応を促している。悪用された脆弱性の放置は不正アクセスなどの被害につながる恐れがある。",
+      "insight": "悪用が確認された外部公開サーバー資産は、即座に資産台帳と照合してバージョン特定を行う運用体制が不可欠である。ブラックボックス診断やDASTによる外部資産のスキャン頻度と緊急パッチ適用の連携をどう迅速化すべきかが問われる。運用部門と診断チーム間での迅速な再診断プロセスの確立が、攻撃成立までのタイムラグを埋める鍵となる。",
       "importance": "高",
-      "importance_reason": "修正適用後も侵害リスクが残存し、侵害調査の実施が公式に推奨されている重大なCMS脆弱性であるため。",
+      "importance_reason": "米当局から悪用確認による公式な注意喚起が出されており、対象CMS/GISサーバーの緊急パッチ対応が求められるため。",
       "tag_main_id": "vuln",
       "tag_main_label": "脆弱性",
       "tag_subs": [
-        "修正・緩和",
-        "再診断",
-        "Exposure管理"
+        "エクスプロイト",
+        "優先順位付け",
+        "修正・緩和"
       ],
       "affected_layers": [
         "アプリ/API",
@@ -38,43 +39,43 @@
       ],
       "related_keywords": [
         "Drupal",
-        "CMS",
-        "再アップデート",
-        "侵害調査"
+        "GeoServer",
+        "米当局",
+        "脆弱性悪用"
       ],
       "cdc_relevance": 2,
       "cdc_context": [
         "Exposure管理",
-        "MDR/MSSP設計",
         "SOC運用変化"
       ],
       "views": 0,
       "business": {
         "japan_relevance": "関連あり",
-        "exploitation": "不明",
+        "exploitation": "悪用確認あり",
         "urgency": "緊急",
         "lifecycle": [
           "修正・緩和",
           "再診断"
         ],
         "assessments": [
-          "ソースコード診断"
+          "DAST"
         ],
         "products": [
-          "Drupal"
+          "Drupal",
+          "GeoServer"
         ],
-        "evidence": "前回のアップデートを実施していても、特定条件で悪用が可能で、すでに侵害されているおそれもあるとして利用者に注意を呼びかけている。"
+        "evidence": "米当局はサイバー攻撃に悪用されていることを受け注意喚起を行ったと明記。"
       },
       "attack": {
         "initial_access": "不明",
         "observed_impact": "不明",
         "japan_observation": "不明",
-        "assessment_preconditions": "特定条件を満たすDrupal環境（詳細は記事抜粋に記載なし）",
-        "test_scenario": "前回アップデート適用済みのDrupal環境において特定条件下で悪用が可能か検証するシナリオが考えられるが詳細は不明。",
+        "assessment_preconditions": "不明",
+        "test_scenario": "外部公開DrupalおよびGeoServerインスタンスに対し公知の悪用パターンを基にしたスキャンおよびバージョン診断の実施を検討。",
         "human_validation": "不明",
-        "service_implication": "パッチ適用済みフラグのみでリスク解消と判定せず、設定依存の不備や残存侵害の有無を診断・調査サービスで補完する検討が考えられる。",
-        "source_evidence": "前回のアップデートを実施していても、特定条件で悪用が可能で、すでに侵害されているおそれもある",
-        "evidence_status": "不明",
+        "service_implication": "外部公開CMSやGISサーバに対する定期的な脆弱性スキャンおよび緊急検出時のアドホック再診断体制の強化。",
+        "source_evidence": "DrupalやGeoServerの脆弱性がサイバー攻撃に悪用されているとの記述に基づく。",
+        "evidence_status": "悪用確認",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
           "外部公開資産",
@@ -86,56 +87,137 @@
       }
     },
     {
-      "id": "32cfbd8c9787",
-      "title": "「ESX」「vCenter」などVMware製品に23件の脆弱性",
-      "summary": "Broadcomは、「VMware ESX」や「VMware vCenter」など複数製品に関するセキュリティアドバイザリを公開した。「クリティカル」とされる脆弱性も複数含まれる。",
-      "url": "https://www.security-next.com/193422",
+      "id": "616990697e3a",
+      "title": "New Balance Japan suffers breach exposing 3.7 million customer records",
+      "summary": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
       "ai_score": 1,
       "cdc_pre_score": 0,
       "vulnerability_focus": false,
       "operations_focus": false,
       "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
+      "source_tier": "B",
+      "published": "2026-11-30T00:16:42+09:00",
+      "title_ja": "ニューバランスジャパン、外部起因のデータ侵害で顧客情報約374万件が漏えい",
+      "summary_ja": "ニューバランスジャパンは、オンラインストアの顧客情報374万件が影響を受ける第三者経由のデータ侵害が発生したことを公表した。サードパーティサービスを介したセキュリティ侵害により顧客データが漏洩したとされる。サプライチェーンや外部委託先管理の重要性が改めて浮き彫りとなっている。",
+      "insight": "自社システムのセキュリティ対策のみならず、委託先や連携サードパーティを含むサプライチェーン全体のExposure管理が直面する課題を示している。API連携やサードパーティコンポーネントに対する定期的なセキュリティ監査・ペネトレーションテストの適用範囲をどう設計すべきかが論点となる。顧客データ保護の観点から、サプライチェーン診断とアクセス権限の厳格化が求められる。",
+      "importance": "高",
+      "importance_reason": "国内展開企業における370万件超という大規模な個人データ侵害インシデントであるため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
+      "tag_subs": [
+        "データ侵害",
+        "サプライチェーン攻撃",
+        "個人情報流出"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "New Balance Japan",
+        "サードパーティ侵害",
+        "顧客データ漏洩",
+        "オンラインストア"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "CISO報告",
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "API診断",
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "不明"
+        ],
+        "evidence": "New Balance Japan announced it suffered a third-party data breach that exposed 3.74 million customer records"
+      },
+      "attack": {
+        "initial_access": "第三者経由（サードパーティ侵害）",
+        "observed_impact": "374万件の顧客レコード流出",
+        "japan_observation": "New Balance Japanにおける発生が確認",
+        "assessment_preconditions": "不明",
+        "test_scenario": "外部委託先連携システムおよび外部API経由での不正アクセスの可能性を検証するシナリオの策定を検討。",
+        "human_validation": "不明",
+        "service_implication": "委託先や外部サプライチェーンを含むシステムを対象とした第三者ペネトレーションテストの拡充検討。",
+        "source_evidence": "suffered a third-party data breach that exposed 3.74 million customer records",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "e471e04f5041",
+      "title": "Your Firewall Isn't Enough: The Hidden Risk of Unmanaged VMs",
+      "summary": "Forgotten virtual machines, unpatched servers, and excessive access permissions can create security blind spots across IT infrastructure. ISPsystem explains how centralized infrastructure management, access controls, and resource lifecycle automation can help reduce these risks. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/your-firewall-isnt-enough-the-hidden-risk-of-unmanaged-vms/",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
         "脆弱性管理"
       ],
       "engineering_topics": [],
-      "business_score": 5,
-      "source_region": "JP",
-      "source_name": "Security NEXT",
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
       "source_tier": "B",
-      "published": "2026-11-27T08:44:49+09:00",
-      "title_ja": "Broadcom、VMware ESXやvCenterなど複数製品における23件の脆弱性を公表",
-      "summary_ja": "BroadcomはVMware ESXおよびVMware vCenterを含む複数の仮想化製品に関するセキュリティアドバイザリを公開した。報告された脆弱性は合計23件にのぼる。その中には深刻度がクリティカルと判定された重大な欠陥も複数含まれている。",
-      "insight": "仮想化基盤の中核製品におけるクリティカル脆弱性の公表であり、インフラ診断やペネトレーションテストでの重点評価項目となる。外部露出の有無だけでなく、侵害後の内部横断（ラテラルムーブメント）耐性を含めた評価が重要となる。仮想化管理プレーンのアクセス制御とパッチ適用手順の妥当性を評価できているかが問われる。",
-      "importance": "高",
-      "importance_reason": "基幹仮想化インフラであるESXおよびvCenterに複数のクリティカル脆弱性が確認されたため。",
+      "published": "2026-11-28T00:00:10+09:00",
+      "title_ja": "未管理仮想マシンがもたらすセキュリティ死角とファイアウォールの限界",
+      "summary_ja": "ファイアウォールだけでは不十分であり、放置された仮想マシン（VM）、未パッチサーバー、過剰なアクセス権限がインフラ全体の死角を生み出すと指摘されている。ベンダーのISPsystemは、集中管理、アクセス制御、リソースライフサイクルの自動化によるリスク軽減の有効性を解説している。放置VMの存在は侵入後の横展開などのリスク要因となり得る。",
+      "insight": "境界防御への過信を排し、内部資産のライフサイクル管理と継続的な内部ネットワーク・インフラ診断の重要性を示唆している。診断業務において、シャドーITや放置されたVMをいかに検出・特定し、再診断フローに組み込めるかが技術的課題である。認証・認可の最小権限設定とアセット検出の自動化が内部セキュリティ態勢強化の基盤となる。",
+      "importance": "中",
+      "importance_reason": "境界防御に依存した運用の限界と、インフラ内部の未管理VMによるExposure拡大への警鐘であるため。",
       "tag_main_id": "vuln",
       "tag_main_label": "脆弱性",
       "tag_subs": [
-        "CVE",
-        "修正・緩和",
-        "ペネトレーションテスト"
+        "設定ミス",
+        "優先順位付け",
+        "Exposure管理"
       ],
       "affected_layers": [
         "クラウド/サーバー",
         "ネットワーク"
       ],
       "related_keywords": [
-        "Broadcom",
-        "VMware ESX",
-        "VMware vCenter",
-        "アドバイザリ"
+        "仮想マシン",
+        "未パッチサーバー",
+        "過剰な権限",
+        "ライフサイクル管理"
       ],
       "cdc_relevance": 2,
       "cdc_context": [
         "Exposure管理",
-        "CISO報告",
         "SOC運用変化"
       ],
       "views": 0,
       "business": {
         "japan_relevance": "関連あり",
-        "exploitation": "不明",
-        "urgency": "早期評価",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
         "lifecycle": [
           "修正・緩和"
         ],
@@ -143,20 +225,19 @@
           "ペネトレーションテスト"
         ],
         "products": [
-          "VMware ESX",
-          "VMware vCenter"
+          "仮想マシン (VM)"
         ],
-        "evidence": "「VMware ESX」や「VMware vCenter」など複数製品に関するセキュリティアドバイザリを公開した。「クリティカル」とされる脆弱性も複数含まれる。"
+        "evidence": "ベンダーによる未管理VMや未パッチサーバーのリスクに関する一般的な解説記事。"
       },
       "attack": {
         "initial_access": "不明",
         "observed_impact": "不明",
         "japan_observation": "不明",
         "assessment_preconditions": "不明",
-        "test_scenario": "VMware仮想化管理基盤に対する設定診断および公開インターフェース経由の到達性確認が検討課題となるが詳細は不明。",
+        "test_scenario": "内部侵入後に未管理VMや過剰権限を探索するペネトレーションテストのシナリオ検証を検討。",
         "human_validation": "不明",
-        "service_implication": "インフラ診断において管理コンソールおよびAPIの露出状況を特定し、パッチ未適用の重要資産を速やかに検出する機能提供が考えられる。",
-        "source_evidence": "「VMware ESX」や「VMware vCenter」など複数製品に関するセキュリティアドバイザリを公開した。「クリティカル」とされる脆弱性も複数含まれる。",
+        "service_implication": "インフラ診断における未管理アセットおよび過剰権限設定の棚卸しと是正評価の提供。",
+        "source_evidence": "記事はベンダーの一般的なリスク解説であり、固有の攻撃被害の報告ではない。",
         "evidence_status": "不明",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
@@ -164,769 +245,269 @@
           "クラウド・コンテナ"
         ],
         "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "8e663ed87d61",
-      "title": "College Board confirms data breach after unauthorized password changes",
-      "summary": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": false,
-      "operations_focus": false,
-      "business_topics": [
-        "企業インシデント"
-      ],
-      "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "Bleeping Computer",
-      "source_tier": "B",
-      "published": "2026-11-29T02:45:59+09:00",
-      "title_ja": "米College Boardでデータ侵害、不正なパスワード変更を契機に発覚",
-      "summary_ja": "米College Boardは、感謝祭期間中に学生から予期せぬパスワード変更の報告を受け、データ侵害の発生を確認した。攻撃者はアカウント登録システムおよび学資金支援申請システムへのアクセス権を獲得していたことが明らかになった。組織は影響範囲の調査と対応を進めている。",
-      "insight": "アカウント認証・登録機能への不正アクセスを起点とした重要データ侵害事例であり、認証バイパスやクレデンシャルスタッフィング対策の診断精度向上が求められる。APIや外部公開ポータルの認可制御に関するブラックボックス診断の重要性が浮き彫りとなっている。認証関連の異常検知とアカウント侵害時の封じ込め設計が実効性を持つか確認が必要となる。",
-      "importance": "高",
-      "importance_reason": "学資金申請システムなど機微情報を含む基盤への不正アクセスおよび侵害が実際に確認された事案であるため。",
-      "tag_main_id": "incident",
-      "tag_main_label": "インシデント",
-      "tag_subs": [
-        "データ侵害",
-        "個人情報流出",
-        "クレデンシャル窃取"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "ガバナンス/規制"
-      ],
-      "related_keywords": [
-        "College Board",
-        "データ侵害",
-        "パスワード変更",
-        "学資金申請システム"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "SOC運用変化",
-        "Identity/ITDR",
-        "CISO報告"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用確認あり",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "修正・緩和"
-        ],
-        "assessments": [
-          "ブラックボックス診断"
-        ],
-        "products": [
-          "アカウント登録システム",
-          "学資金支援申請システム"
-        ],
-        "evidence": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems."
-      },
-      "attack": {
-        "initial_access": "不正なパスワード変更（具体的な手法は記事抜粋に記載なし）",
-        "observed_impact": "アカウント登録および学資金支援申請システムへの不正アクセス、データ侵害",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "パスワードリセット機能やアカウント登録APIにおける認可不備、アカウント乗っ取り耐性のブラックボックス検証が検討課題となる。",
-        "human_validation": "不明",
-        "service_implication": "ID/認証連携機能に関するWeb/API診断メニューにおいて、異常なパスワード変更や権限昇格シーケンスの検出力を強化する検討が考えられる。",
-        "source_evidence": "students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems.",
-        "evidence_status": "実被害確認",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "Web・API",
-          "認証・ID"
-        ],
-        "attack_methods": [
-          "クレデンシャル窃取"
-        ],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "35001d51f559",
-      "title": "Unpatched Cacti zero-day with public PoC gives remote code execution",
-      "summary": "A zero-day vulnerability in the Cacti network monitoring platform has been publicly disclosed, along with a proof-of-concept exploit that lets unauthenticated attackers execute commands on vulnerable servers. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理"
-      ],
-      "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "Bleeping Computer",
-      "source_tier": "B",
-      "published": "2026-11-28T02:06:13+09:00",
-      "title_ja": "PoCが公開されたCactiの未修正ゼロデイ脆弱性によりリモートコード実行が可能に",
-      "summary_ja": "ネットワーク監視プラットフォームであるCactiにおいて、未認証の攻撃者が任意コマンドを実行可能となるゼロデイ脆弱性が公開されました。同時に実証コード（PoC）も公表されており、パッチ未適用のサーバーが悪用リスクに晒されています。インターネット経由でアクセス可能な監視インフラが侵害される恐れがあります。",
-      "insight": "外部公開されたネットワーク監視ツールが未認証RCEの対象となるため、ブラックボックス診断やアタックサーフェス管理においてCactiなどの運用管理インターフェースの露出特定が重要となります。修正パッチ未提供のゼロデイである場合、WAFルール適用やアクセス制御による緊急の露出制限が一次対応として求められます。組織内の監視システムへの侵入経路を断つための暫定緩和策が機能しているかをペネトレーションテスト等で再検証する体制が必要です。",
-      "importance": "高",
-      "importance_reason": "未認証リモートコード実行のゼロデイ脆弱性であり、PoCが公開されているため悪用のリスクが極めて高い。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "ゼロデイ",
-        "エクスプロイト",
-        "Exposure管理"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "クラウド/サーバー",
-        "ネットワーク"
-      ],
-      "related_keywords": [
-        "Cacti",
-        "ゼロデイ",
-        "リモートコード実行",
-        "PoC",
-        "未認証"
-      ],
-      "cdc_relevance": 3,
-      "cdc_context": [
-        "Exposure管理",
-        "SOC運用変化",
-        "MDR/MSSP設計"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "PoC公開のみ",
-        "urgency": "緊急",
-        "lifecycle": [
-          "修正・緩和",
-          "再診断"
-        ],
-        "assessments": [
-          "ブラックボックス診断",
-          "ペネトレーションテスト"
-        ],
-        "products": [
-          "Cacti"
-        ],
-        "evidence": "A zero-day vulnerability in the Cacti network monitoring platform has been publicly disclosed, along with a proof-of-concept exploit that lets unauthenticated attackers execute commands on vulnerable servers."
-      },
-      "attack": {
-        "initial_access": "未認証でのネットワーク経由アクセス",
-        "observed_impact": "サーバー上でのコマンド実行",
-        "japan_observation": "不明",
-        "assessment_preconditions": "認証不要でCactiサーバーへの通信が可能であること",
-        "test_scenario": "対象サーバーに対して公開されたPoCに基づく未認証コマンド実行リクエストを送信し、応答を検証する",
-        "human_validation": "実際にコマンドが実行されレスポンスが得られるかを安全な環境で手動検証",
-        "service_implication": "アタックサーフェス診断サービスにおける外部公開Cacti資産の検出と、緊急のペネトレーションテストによる実行可能性検証の提供",
-        "source_evidence": "lets unauthenticated attackers execute commands on vulnerable servers along with a proof-of-concept exploit",
-        "evidence_status": "PoCのみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "外部公開資産",
-          "Web・API"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "eb2f06f2c812",
-      "title": "US Air Force cloud platform reportedly hacked in latest federal breach",
-      "summary": "Hackers have reportedly breached the US Air Force's Cloud One computing platform, adding to a recent wave of cyberattacks affecting US government agencies, including the FBI, CIA, and Treasury Department. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "企業インシデント"
-      ],
-      "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "Bleeping Computer",
-      "source_tier": "B",
-      "published": "2026-11-28T00:09:40+09:00",
-      "title_ja": "米空軍のクラウド基盤「Cloud One」が侵害被害、連邦機関へのサイバー攻撃の一環か",
-      "summary_ja": "米空軍が利用するコンピューティングプラットフォーム「Cloud One」がハッカーによって侵害されたと報じられました。これはFBI、CIA、米財務省など他の米国政府機関を標的とした一連のサイバー攻撃の波に続くものです。政府および軍事クラウド環境におけるサプライチェーンや基盤アクセスのリスクが顕在化しています。",
-      "insight": "防衛組織向けの堅牢なクラウドプラットフォームであっても侵害が発生する実態は、クラウド設定やアクセス権限の継続的評価の重要性を示唆しています。インシデント起因の侵入経路分析に基づき、マルチテナント環境や接続された外部サービスの信頼境界を再点検する必要があります。SOCやセキュリティ設計者は、重要インフラのクラウド移行における境界防御と監視要件を再定義することが問われます。",
-      "importance": "高",
-      "importance_reason": "米軍の主要クラウドプラットフォームの侵害報道であり、地政学的・安全保障上の影響が大きいため。",
-      "tag_main_id": "incident",
-      "tag_main_label": "インシデント",
-      "tag_subs": [
-        "データ侵害",
-        "国家支援型攻撃"
-      ],
-      "affected_layers": [
-        "クラウド/サーバー",
-        "ガバナンス/規制"
-      ],
-      "related_keywords": [
-        "Cloud One",
-        "米空軍",
-        "データ侵害",
-        "連邦機関",
-        "クラウドセキュリティ"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "SOC運用変化",
-        "CISO報告",
-        "MDR/MSSP設計"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用確認あり",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "修正・緩和"
-        ],
-        "assessments": [
-          "ペネトレーションテスト"
-        ],
-        "products": [
-          "Cloud One"
-        ],
-        "evidence": "Hackers have reportedly breached the US Air Force's Cloud One computing platform, adding to a recent wave of cyberattacks affecting US government agencies"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "米空軍のCloud Oneプラットフォームの侵害",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "不明",
-        "human_validation": "不明",
-        "service_implication": "防衛・重要インフラ向けクラウド環境に対するペネトレーションテストおよび設定診断の強化検討",
-        "source_evidence": "Hackers have reportedly breached the US Air Force's Cloud One computing platform",
-        "evidence_status": "実被害確認",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "クラウド・コンテナ"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "a9b4c8c23828",
-      "title": "'God Mode' Flaws Could Wreak Border-Control Havoc",
-      "summary": "Attackers could have disrupted traveler entry into Nigeria, Ethiopia, Zambia, Sri Lanka, Fiji, and Ghana via several vulnerabilities in their online visa and immigration systems.",
-      "url": "https://www.darkreading.com/vulnerabilities-threats/god-mode-flaws-wreak-border-control-havoc",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理"
-      ],
-      "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "Dark Reading",
-      "source_tier": "B",
-      "published": "2026-11-27T23:00:00+09:00",
-      "title_ja": "複数国のビザ・出入国管理システムに「God Mode」の脆弱性、国境管理の混乱リスクが浮上",
-      "summary_ja": "ナイジェリア、エチオピア、ザンビア、スリランカ、フィジー、ガーナのオンラインビザおよび出入国管理システムにおいて深刻な脆弱性が報告されました。攻撃者がこれらのシステムを悪用した場合、渡航者の入国プロセスを妨害・混乱させる恐れがありました。重要インフラである国境管理Webシステムの認可・認証制御の不備が懸念されます。",
-      "insight": "国家規模の行政・入国管理システムであっても、重大な権限昇格や制御奪取につながる「God Mode」脆弱性が潜在している現実が示されています。Web・API診断において認可制御の不備（BOLA/IDOR）や特権昇格パスを徹底的に網羅するペネトレーションテストの必要性が再認識されます。重要社会インフラのシステム調達や受託開発時の動的診断・ソースコード診断基準の厳格化が求められます。",
-      "importance": "高",
-      "importance_reason": "複数国の国境・出入国管理という重要インフラに直接的な機能不全をもたらす恐れがあるため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "認証バイパス",
-        "API診断",
-        "ペネトレーションテスト"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "ガバナンス/規制"
-      ],
-      "related_keywords": [
-        "出入国管理システム",
-        "オンラインビザ",
-        "God Mode",
-        "認証・認可不備",
-        "重要インフラ"
-      ],
-      "cdc_relevance": 1,
-      "cdc_context": [
-        "Exposure管理",
-        "顧客課題"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "修正・緩和",
-          "再診断"
-        ],
-        "assessments": [
-          "API診断",
-          "ブラックボックス診断",
-          "ペネトレーションテスト"
-        ],
-        "products": [
-          "オンラインビザ・出入国管理システム"
-        ],
-        "evidence": "Attackers could have disrupted traveler entry into Nigeria, Ethiopia, Zambia, Sri Lanka, Fiji, and Ghana via several vulnerabilities in their online visa and immigration systems."
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "渡航者の入国妨害・出入国管理の混乱の可能性",
-        "japan_observation": "不明",
-        "assessment_preconditions": "オンラインビザ・出入国管理Webシステムへのアクセス権限",
-        "test_scenario": "出入国管理APIおよびWebシステムに対して特権昇格や認可バイパスを試行するテストシナリオ",
-        "human_validation": "認可制御の不備による管理者権限取得が可能かを手動で確認",
-        "service_implication": "公共・インフラ系Web/API診断におけるビジネスロジック・認可バイパス検証項目の拡充",
-        "source_evidence": "Attackers could have disrupted traveler entry via several vulnerabilities in their online visa and immigration systems.",
-        "evidence_status": "研究報告のみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "Web・API"
-        ],
-        "attack_methods": [],
         "weaknesses": [
-          "認証バイパス"
+          "設定ミス"
         ],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "3a3c26de87b9",
-      "title": "Microsoft Store App Found Delivering Vinci RAT Capable of Remote System Control",
-      "summary": "Cybersecurity researchers have disclosed details of a cyber attack in which a threat actor leveraged a Microsoft Store application to deliver a remote access trojan (RAT) called Vinci RAT.\n\nThe intrusion, according to eSentire, begins with a redirection to a bogus site for a sniping tool (\"snipp.codes-team[.]com\"), from where a Microsoft-signed installer called \"Snipping-Tool.exe\" is",
-      "url": "https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": false,
-      "operations_focus": false,
-      "business_topics": [
-        "企業インシデント"
-      ],
-      "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "The Hacker News",
-      "source_tier": "B",
-      "published": "2026-11-27T20:49:34+09:00",
-      "title_ja": "Microsoft Storeアプリ経由で遠隔制御を行うVinci RATの配布が判明",
-      "summary_ja": "サイバーセキュリティ研究者により、Microsoft Storeアプリケーションを悪用して遠隔操作型トロイの木馬（RAT）である「Vinci RAT」を配布する攻撃手法が報告されました。攻撃は偽の画面キャプチャツール配布サイトへの誘導から始まり、署名されたインストーラーを通じて不正プログラムが展開されます。これにより攻撃者によるシステムの遠隔制御が可能になるとされています。",
-      "insight": "正規のアプリストアや署名済みインストーラーを悪用するサプライチェーン・信頼悪用型の攻撃は、従来のエンドポイント防御や静的スキャンをすり抜ける傾向があります。端末の導入ソフトウェア管理や実行制限ポリシーの有効性が問われます。信頼済みプラットフォーム経由の不正挙動をエンドポイント動的監視でどう検知するかが論点となります。",
-      "importance": "中",
-      "importance_reason": "正規配信基盤・署名を悪用してRATを導入させる攻撃手法であり、端末侵害のリスクが高いため。",
-      "tag_main_id": "attack",
-      "tag_main_label": "攻撃・脅威",
-      "tag_subs": [
-        "マルウェア",
-        "サプライチェーン攻撃"
-      ],
-      "affected_layers": [
-        "デバイス/エッジ",
-        "アプリ/API"
-      ],
-      "related_keywords": [
-        "Microsoft Store",
-        "Vinci RAT",
-        "eSentire",
-        "トロイの木馬"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "SOC運用変化",
-        "Exposure管理",
-        "MDR/MSSP設計"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用確認あり",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "不明"
-        ],
-        "products": [
-          "Microsoft Store"
-        ],
-        "evidence": "threat actor leveraged a Microsoft Store application to deliver a remote access trojan (RAT) called Vinci RAT"
-      },
-      "attack": {
-        "initial_access": "偽サイトへのリダイレクトと署名済みインストーラーのダウンロード",
-        "observed_impact": "遠隔システム制御",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "正規ストア経由を装った不正バイナリが実行された場合のEDRおよび実行制御の検知可能性検証",
-        "human_validation": "不明",
-        "service_implication": "正規署名や公式ストアを起点とする不正実行に対する振る舞い検知・アプリケーション制御の監視体制見直し",
-        "source_evidence": "begins with a redirection to a bogus site for a sniping tool... Microsoft-signed installer called 'Snipping-Tool.exe'",
-        "evidence_status": "悪用確認",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "デバイス・エンドポイント",
-          "ソースコード・ソフトウェア供給網"
-        ],
-        "attack_methods": [
-          "マルウェア配布",
-          "リダイレクト"
-        ],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "616a5d4ad763",
-      "title": "In Other News: Tanker Cyberattacks, EU Quantum Act, New VirusTotal Capabilities",
-      "summary": "<p>Noteworthy stories that might have slipped under the radar: RansomwareHelp accused of profiting from ransom payments, USDA payment systems breach, cybersecurity firm Radware hacked. </p>\n<p>The post <a href=\"https://www.securityweek.com/in-other-news-tanker-cyberattacks-eu-quantum-act-new-virustotal-capabilities/\">In Other News: Tanker Cyberattacks, EU Quantum Act, New VirusTotal Capabilities</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
-      "url": "https://www.securityweek.com/in-other-news-tanker-cyberattacks-eu-quantum-act-new-virustotal-capabilities/",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": false,
-      "operations_focus": false,
-      "business_topics": [
-        "企業インシデント"
-      ],
-      "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "SecurityWeek",
-      "source_tier": "B",
-      "published": "2026-11-27T20:00:00+09:00",
-      "title_ja": "タンカーへのサイバー攻撃、EU量子法、VirusTotalの新機能などの動向",
-      "summary_ja": "タンカーを標的としたサイバー攻撃、EUの量子法動向、VirusTotalの新機能など、注目すべき複数のニュースが報じられました。また、身代金支払い支援企業RansomwareHelpへの疑惑、米農務省（USDA）の決済システム侵害、セキュリティ企業Radwareへの不正アクセスなども報告されています。多岐にわたるインシデントと技術動向が同時に表面化しています。",
-      "insight": "公的機関の決済基盤やセキュリティベンダー自身を標的とする攻撃が継続して確認されています。サプライヤーや利用ツールのセキュリティ担保、ならびにインシデント発生時の二次被害リスクを評価することが求められます。セキュリティベンダーを含む外部依存先のインシデント発生時に自社の資産や認証情報をどう切り離すかが問われます。",
-      "importance": "中",
-      "importance_reason": "政府機関やセキュリティベンダー侵害を含む重要インシデントおよび政策動向のまとめであるため。",
-      "tag_main_id": "incident",
-      "tag_main_label": "インシデント",
-      "tag_subs": [
-        "データ侵害",
-        "サービス停止"
-      ],
-      "affected_layers": [
-        "クラウド/サーバー",
-        "ガバナンス/規制"
-      ],
-      "related_keywords": [
-        "Radware",
-        "USDA",
-        "EU Quantum Act",
-        "VirusTotal"
-      ],
-      "cdc_relevance": 1,
-      "cdc_context": [
-        "CISO報告",
-        "Exposure管理"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用確認あり",
-        "urgency": "情報収集",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "不明"
-        ],
-        "products": [
-          "USDA payment systems",
-          "Radware",
-          "VirusTotal"
-        ],
-        "evidence": "USDA payment systems breach, cybersecurity firm Radware hacked"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "決済システム侵害、セキュリティ企業への不正アクセス",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "外部委託先や利用サービスのアカウント侵害を想定したアクセス制御の耐性確認",
-        "human_validation": "不明",
-        "service_implication": "自社が依存するセキュリティベンダーやクラウド基盤の侵害時における即時特定とアクセス遮断プロセスの確立",
-        "source_evidence": "USDA payment systems breach, cybersecurity firm Radware hacked",
-        "evidence_status": "実被害確認",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "Web・API",
-          "インフラ・ネットワーク"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "8be1454ae76d",
-      "title": "100,000 Potentially Impacted by Colorado Data Breach",
-      "summary": "<p>Hackers breached the digital identification and document storage application myColorado and accessed user-uploaded data.</p>\n<p>The post <a href=\"https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/\">100,000 Potentially Impacted by Colorado Data Breach</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
-      "url": "https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": false,
-      "operations_focus": false,
-      "business_topics": [
-        "企業インシデント"
-      ],
-      "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "SecurityWeek",
-      "source_tier": "B",
-      "published": "2026-11-27T18:30:54+09:00",
-      "title_ja": "米コロラド州のデジタルIDアプリ侵害により約10万人に影響の可能性",
-      "summary_ja": "米コロラド州のデジタル身元証明および書類保存アプリケーション「myColorado」がハッカーによる不正アクセスを受けました。攻撃者はユーザーによってアップロードされたデータにアクセスしたと報告されています。この侵害により、最大で約10万人が影響を受けた可能性があるとされています。",
-      "insight": "機微な身元確認書類や個人データを扱うWeb/モバイルアプリケーションにおけるアクセス制御の重要性が浮き彫りとなっています。保存データに対する暗号化や権限分離が適切でない場合、データ侵害時の影響が広範囲に及びます。本人確認書類等の保護において認可不備やオブジェクト参照の脆弱性を継続的に動的診断できているかが問われます。",
-      "importance": "高",
-      "importance_reason": "行政デジタルID基盤における約10万人規模の個人・身元関連データ侵害の可能性があるため。",
-      "tag_main_id": "incident",
-      "tag_main_label": "インシデント",
-      "tag_subs": [
-        "データ侵害",
-        "個人情報流出"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "クラウド/サーバー"
-      ],
-      "related_keywords": [
-        "myColorado",
-        "デジタルID",
-        "データ侵害",
-        "身元情報"
-      ],
-      "cdc_relevance": 1,
-      "cdc_context": [
-        "CISO報告",
-        "顧客課題"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用確認あり",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "API診断"
-        ],
-        "products": [
-          "myColorado"
-        ],
-        "evidence": "Hackers breached the digital identification and document storage application myColorado and accessed user-uploaded data"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "ユーザーアップロードデータの不正アクセス（約10万人に影響の可能性）",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "文書ストレージおよびIDデータ取得APIにおけるBOLA/IDOR等の権限認可不備の検証",
-        "human_validation": "不明",
-        "service_implication": "ストレージや機微データ保管エンドポイントに対するAPI診断・ブラックボックス診断項目の拡充",
-        "source_evidence": "accessed user-uploaded data, 100,000 Potentially Impacted",
-        "evidence_status": "実被害確認",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "Web・API",
-          "クラウド・コンテナ"
-        ],
-        "attack_methods": [
-          "不正アクセス"
-        ],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "e612ed6ea178",
-      "title": "Hackers Trojanize Official Q-Dir and DesktopOK Downloads to Deliver Remote Access Malware",
-      "summary": "Cybersecurity researchers have disclosed details of a software supply chain attack that has tampered with Q-Dir and DesktopOK installation files distributed via the official SoftwareOK website.\n\n\"Evidence indicates that malicious files were generated not only when users downloaded the programs directly from the official download page but also during the update process of previously installed",
-      "url": "https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html",
-      "ai_score": 1,
-      "cdc_pre_score": 1,
-      "vulnerability_focus": false,
-      "operations_focus": false,
-      "business_topics": [
-        "企業インシデント"
-      ],
-      "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "The Hacker News",
-      "source_tier": "B",
-      "published": "2026-11-27T18:29:30+09:00",
-      "title_ja": "SoftwareOK公式サイトが侵害されQ-DirやDesktopOKの配布ファイルがトロイの木馬化",
-      "summary_ja": "公式Webサイト上で配布されていたソフトウェア「Q-Dir」および「DesktopOK」のインストーラーが改ざんされるサプライチェーン攻撃が確認されました。正規サイトからの直接ダウンロード時だけでなく、導入済みアプリのアップデート処理を通じても悪意あるファイルが生成されていたことが判明しています。攻撃者は侵害された正規配布経路を悪用し、リモートアクセス型のマルウェアを配信していました。",
-      "insight": "配布元Webサイトや更新サーバーの侵害による正規インストーラー改ざんは、エンドポイント診断や外部資産スキャンの網羅性だけでは検知が困難です。ハッシュ検証やコード署名の検証機能が製品側に実装されているか、またソフトウェア資産管理ツール（SCA含む）で非承認の更新を早期に特定できるかが焦点となります。SOC設計者は、社内で非標準ソフトウェアの自律的な更新プロセスをどこまで可視化・制御できているかを検証する必要があります。",
-      "importance": "高",
-      "importance_reason": "正規公式サイトおよび自動更新プロセスを悪用した信頼チェーンの侵害であり、端末への不正侵入リスクが高いため。",
-      "tag_main_id": "attack",
-      "tag_main_label": "攻撃・脅威",
-      "tag_subs": [
-        "サプライチェーン攻撃",
-        "マルウェア"
-      ],
-      "affected_layers": [
-        "デバイス/エッジ",
-        "アプリ/API"
-      ],
-      "related_keywords": [
-        "Q-Dir",
-        "DesktopOK",
-        "SoftwareOK",
-        "トロイの木馬",
-        "サプライチェーン攻撃"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "SOC運用変化",
-        "Exposure管理",
-        "MDR/MSSP設計"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "悪用確認あり",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "修正・緩和"
-        ],
-        "assessments": [
-          "ペネトレーションテスト"
-        ],
-        "products": [
-          "Q-Dir",
-          "DesktopOK"
-        ],
-        "evidence": "Q-Dir and DesktopOK installation files distributed via the official SoftwareOK website were tampered with to deliver remote access malware."
-      },
-      "attack": {
-        "initial_access": "公式Webサイトからのトロイの木馬化インストーラーのダウンロードおよび既存アプリのアップデート処理",
-        "observed_impact": "リモートアクセスマルウェアの配信",
-        "japan_observation": "不明",
-        "assessment_preconditions": "端末上での当該ソフトウェアの直接ダウンロードまたは更新プロセスの実行",
-        "test_scenario": "サプライチェーン攻撃を想定し、更新通信の検証不備や実行ファイルの整合性欠如を突いた不正バイナリ実行シナリオの検討",
-        "human_validation": "不明",
-        "service_implication": "エンドポイントでのハッシュ異常や未署名更新ファイルの実行を検知するペネトレーションテストやEDR監視シナリオの策定",
-        "source_evidence": "Cybersecurity researchers have disclosed details of a software supply chain attack that has tampered with Q-Dir and DesktopOK installation files",
-        "evidence_status": "実被害確認",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "ソースコード・ソフトウェア供給網",
-          "デバイス・エンドポイント"
-        ],
-        "attack_methods": [
-          "サプライチェーン攻撃",
-          "マルウェア"
-        ],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "2c58dff3b663",
-      "title": "Unpatched Cacti Zero-Day Enables RCE in Just Four HTTP Requests via Guest Access",
-      "summary": "Details have emerged about a new zero-day vulnerability in Cacti, an open-source network monitoring tool, that could be exploited to achieve remote code execution.\n\nThe proof-of-concept (PoC) exploit, which has yet to be assigned a CVE identifier, has been tracked as 4HTTP2SHELL and 4HTTP2ROOT.\n\n\"I found a path from a fresh, unauthenticated HTTP session to command execution as the Cacti server",
-      "url": "https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理"
-      ],
-      "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "The Hacker News",
-      "source_tier": "B",
-      "published": "2026-11-27T14:48:20+09:00",
-      "title_ja": "Cactiにゲスト権限と4回のリクエストでRCEに至る未パッチのゼロデイ脆弱性が判明",
-      "summary_ja": "オープンソースのネットワーク監視ツール「Cacti」において、認証なしまたはゲスト権限からリモートコード実行が可能なゼロデイ脆弱性が公表されました。「4HTTP2SHELL」「4HTTP2ROOT」と呼ばれるPoCが公開されており、わずか4回のHTTPリクエストでサーバー権限でのコマンド実行に至ると報告されています。執筆時点でCVE識別番号は未採番であり、公式パッチも提供されていない未修正の状態です。",
-      "insight": "外部公開Web/API診断やブラックボックスDASTにおいて、低権限・未認証エンドポイントからコマンド実行に至る連鎖をいかに網羅的に検査できるかが課題となります。監視サーバーは内部ネットワークへの広範なアクセス権を持つことが多く、境界防御を迂回された際の被害が拡大しやすい点に留意が必要です。パッチ未提供のゼロデイに対し、WAFやリバースプロキシによるリクエスト制限など暫定的な緩和策が有効に機能するか検証が求められます。",
-      "importance": "高",
-      "importance_reason": "未パッチのゼロデイであり、PoCが公開されているため悪用のハードルが非常に低く重大な影響を及ぼす可能性があるため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "ゼロデイ",
-        "エクスプロイト",
-        "DAST"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "クラウド/サーバー",
-        "ネットワーク"
-      ],
-      "related_keywords": [
-        "Cacti",
-        "4HTTP2SHELL",
-        "4HTTP2ROOT",
-        "RCE",
-        "ゼロデイ"
-      ],
-      "cdc_relevance": 3,
-      "cdc_context": [
-        "Exposure管理",
-        "SOC運用変化",
-        "MDR/MSSP設計"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "PoC公開のみ",
-        "urgency": "緊急",
-        "lifecycle": [
-          "修正・緩和"
-        ],
-        "assessments": [
-          "DAST",
-          "ペネトレーションテスト"
-        ],
-        "products": [
-          "Cacti"
-        ],
-        "evidence": "Details have emerged about a new zero-day vulnerability in Cacti... The proof-of-concept (PoC) exploit... tracked as 4HTTP2SHELL and 4HTTP2ROOT."
-      },
-      "attack": {
-        "initial_access": "未認証またはゲストアクセスのHTTPセッション",
-        "observed_impact": "サーバー上でのコマンド実行（RCE）",
-        "japan_observation": "不明",
-        "assessment_preconditions": "CactiのHTTPエンドポイントへのネットワーク疎通および未認証・ゲストアクセスが可能な状態",
-        "test_scenario": "未認証HTTPセッションから特定の4リクエストを送信し、OSコマンド実行可否を検証するブラックボックス試験シナリオ",
-        "human_validation": "不明",
-        "service_implication": "Cacti公開資産に対するDASTスキャンでの検知シグネチャの追加およびペネトレーションテストでの侵害経路確認",
-        "source_evidence": "The proof-of-concept (PoC) exploit, which has yet to be assigned a CVE identifier, has been tracked as 4HTTP2SHELL and 4HTTP2ROOT.",
-        "evidence_status": "PoCのみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "外部公開資産",
-          "Web・API"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
         "cve_ids": []
       }
     }
   ],
   "history": [
+    {
+      "date": "2026-11-30",
+      "articles": [
+        {
+          "id": "9ef95bb3de08",
+          "title": "「Drupal」や「GeoServer」の脆弱性悪用に注意喚起 - 米当局",
+          "summary": "コンテンツマネジメントシステム「Drupal」や地理空間情報の配信サーバ「GeoServer」の脆弱性がサイバー攻撃に悪用されていることを受け、米当局は注意喚起を行った。",
+          "url": "https://www.security-next.com/193502",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 8,
+          "source_region": "JP",
+          "source_name": "Security NEXT",
+          "source_tier": "B",
+          "published": "2026-11-30T09:20:51+09:00",
+          "title_ja": "米当局、DrupalおよびGeoServerの脆弱性悪用に関して注意喚起を発信",
+          "summary_ja": "米当局は、コンテンツ管理システム「Drupal」および地理空間情報配信サーバ「GeoServer」の脆弱性がサイバー攻撃に悪用されているとして注意喚起を行った。該当ソフトウェアを利用する組織に対し、パッチ適用などの対応を促している。悪用された脆弱性の放置は不正アクセスなどの被害につながる恐れがある。",
+          "insight": "悪用が確認された外部公開サーバー資産は、即座に資産台帳と照合してバージョン特定を行う運用体制が不可欠である。ブラックボックス診断やDASTによる外部資産のスキャン頻度と緊急パッチ適用の連携をどう迅速化すべきかが問われる。運用部門と診断チーム間での迅速な再診断プロセスの確立が、攻撃成立までのタイムラグを埋める鍵となる。",
+          "importance": "高",
+          "importance_reason": "米当局から悪用確認による公式な注意喚起が出されており、対象CMS/GISサーバーの緊急パッチ対応が求められるため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "エクスプロイト",
+            "優先順位付け",
+            "修正・緩和"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "クラウド/サーバー"
+          ],
+          "related_keywords": [
+            "Drupal",
+            "GeoServer",
+            "米当局",
+            "脆弱性悪用"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "SOC運用変化"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用確認あり",
+            "urgency": "緊急",
+            "lifecycle": [
+              "修正・緩和",
+              "再診断"
+            ],
+            "assessments": [
+              "DAST"
+            ],
+            "products": [
+              "Drupal",
+              "GeoServer"
+            ],
+            "evidence": "米当局はサイバー攻撃に悪用されていることを受け注意喚起を行ったと明記。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "外部公開DrupalおよびGeoServerインスタンスに対し公知の悪用パターンを基にしたスキャンおよびバージョン診断の実施を検討。",
+            "human_validation": "不明",
+            "service_implication": "外部公開CMSやGISサーバに対する定期的な脆弱性スキャンおよび緊急検出時のアドホック再診断体制の強化。",
+            "source_evidence": "DrupalやGeoServerの脆弱性がサイバー攻撃に悪用されているとの記述に基づく。",
+            "evidence_status": "悪用確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "Web・API"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "616990697e3a",
+          "title": "New Balance Japan suffers breach exposing 3.7 million customer records",
+          "summary": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store. [...]",
+          "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "Bleeping Computer",
+          "source_tier": "B",
+          "published": "2026-11-30T00:16:42+09:00",
+          "title_ja": "ニューバランスジャパン、外部起因のデータ侵害で顧客情報約374万件が漏えい",
+          "summary_ja": "ニューバランスジャパンは、オンラインストアの顧客情報374万件が影響を受ける第三者経由のデータ侵害が発生したことを公表した。サードパーティサービスを介したセキュリティ侵害により顧客データが漏洩したとされる。サプライチェーンや外部委託先管理の重要性が改めて浮き彫りとなっている。",
+          "insight": "自社システムのセキュリティ対策のみならず、委託先や連携サードパーティを含むサプライチェーン全体のExposure管理が直面する課題を示している。API連携やサードパーティコンポーネントに対する定期的なセキュリティ監査・ペネトレーションテストの適用範囲をどう設計すべきかが論点となる。顧客データ保護の観点から、サプライチェーン診断とアクセス権限の厳格化が求められる。",
+          "importance": "高",
+          "importance_reason": "国内展開企業における370万件超という大規模な個人データ侵害インシデントであるため。",
+          "tag_main_id": "incident",
+          "tag_main_label": "インシデント",
+          "tag_subs": [
+            "データ侵害",
+            "サプライチェーン攻撃",
+            "個人情報流出"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "ガバナンス/規制"
+          ],
+          "related_keywords": [
+            "New Balance Japan",
+            "サードパーティ侵害",
+            "顧客データ漏洩",
+            "オンラインストア"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "CISO報告",
+            "Exposure管理"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "直接関連",
+            "exploitation": "悪用確認あり",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "API診断",
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "不明"
+            ],
+            "evidence": "New Balance Japan announced it suffered a third-party data breach that exposed 3.74 million customer records"
+          },
+          "attack": {
+            "initial_access": "第三者経由（サードパーティ侵害）",
+            "observed_impact": "374万件の顧客レコード流出",
+            "japan_observation": "New Balance Japanにおける発生が確認",
+            "assessment_preconditions": "不明",
+            "test_scenario": "外部委託先連携システムおよび外部API経由での不正アクセスの可能性を検証するシナリオの策定を検討。",
+            "human_validation": "不明",
+            "service_implication": "委託先や外部サプライチェーンを含むシステムを対象とした第三者ペネトレーションテストの拡充検討。",
+            "source_evidence": "suffered a third-party data breach that exposed 3.74 million customer records",
+            "evidence_status": "実被害確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "Web・API"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "e471e04f5041",
+          "title": "Your Firewall Isn't Enough: The Hidden Risk of Unmanaged VMs",
+          "summary": "Forgotten virtual machines, unpatched servers, and excessive access permissions can create security blind spots across IT infrastructure. ISPsystem explains how centralized infrastructure management, access controls, and resource lifecycle automation can help reduce these risks. [...]",
+          "url": "https://www.bleepingcomputer.com/news/security/your-firewall-isnt-enough-the-hidden-risk-of-unmanaged-vms/",
+          "ai_score": 1,
+          "cdc_pre_score": 1,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "Bleeping Computer",
+          "source_tier": "B",
+          "published": "2026-11-28T00:00:10+09:00",
+          "title_ja": "未管理仮想マシンがもたらすセキュリティ死角とファイアウォールの限界",
+          "summary_ja": "ファイアウォールだけでは不十分であり、放置された仮想マシン（VM）、未パッチサーバー、過剰なアクセス権限がインフラ全体の死角を生み出すと指摘されている。ベンダーのISPsystemは、集中管理、アクセス制御、リソースライフサイクルの自動化によるリスク軽減の有効性を解説している。放置VMの存在は侵入後の横展開などのリスク要因となり得る。",
+          "insight": "境界防御への過信を排し、内部資産のライフサイクル管理と継続的な内部ネットワーク・インフラ診断の重要性を示唆している。診断業務において、シャドーITや放置されたVMをいかに検出・特定し、再診断フローに組み込めるかが技術的課題である。認証・認可の最小権限設定とアセット検出の自動化が内部セキュリティ態勢強化の基盤となる。",
+          "importance": "中",
+          "importance_reason": "境界防御に依存した運用の限界と、インフラ内部の未管理VMによるExposure拡大への警鐘であるため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "設定ミス",
+            "優先順位付け",
+            "Exposure管理"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "ネットワーク"
+          ],
+          "related_keywords": [
+            "仮想マシン",
+            "未パッチサーバー",
+            "過剰な権限",
+            "ライフサイクル管理"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "SOC運用変化"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "仮想マシン (VM)"
+            ],
+            "evidence": "ベンダーによる未管理VMや未パッチサーバーのリスクに関する一般的な解説記事。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "内部侵入後に未管理VMや過剰権限を探索するペネトレーションテストのシナリオ検証を検討。",
+            "human_validation": "不明",
+            "service_implication": "インフラ診断における未管理アセットおよび過剰権限設定の棚卸しと是正評価の提供。",
+            "source_evidence": "記事はベンダーの一般的なリスク解説であり、固有の攻撃被害の報告ではない。",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "インフラ・ネットワーク",
+              "クラウド・コンテナ"
+            ],
+            "attack_methods": [],
+            "weaknesses": [
+              "設定ミス"
+            ],
+            "cve_ids": []
+          }
+        }
+      ],
+      "today_implication": "【本日の要点】\n・米当局、DrupalおよびGeoServerの脆弱性悪用に関して注意喚起を発信: 悪用が確認された外部公開サーバー資産は、即座に資産台帳と照合してバージョン特定を行う運用体制が不可欠である。ブラックボックス診断やDASTによる外部資産のスキャン頻度と緊急パッチ適用の連携をどう迅速化すべきかが問われる。運用部門と診断チーム間での迅速な再診断プロセスの確立が、攻撃成立までのタイムラグを埋める鍵となる。\n・ニューバランスジャパン、外部起因のデータ侵害で顧客情報約374万件が漏えい: 自社システムのセキュリティ対策のみならず、委託先や連携サードパーティを含むサプライチェーン全体のExposure管理が直面する課題を示している。API連携やサードパーティコンポーネントに対する定期的なセキュリティ監査・ペネトレーションテストの適用範囲をどう設計すべきかが論点となる。顧客データ保護の観点から、サプライチェーン診断とアクセス権限の厳格化が求められる。\n・未管理仮想マシンがもたらすセキュリティ死角とファイアウォールの限界: 境界防御への過信を排し、内部資産のライフサイクル管理と継続的な内部ネットワーク・インフラ診断の重要性を示唆している。診断業務において、シャドーITや放置されたVMをいかに検出・特定し、再診断フローに組み込めるかが技術的課題である。認証・認可の最小権限設定とアセット検出の自動化が内部セキュリティ態勢強化の基盤となる。"
+    },
     {
       "date": "2026-11-29",
       "articles": [

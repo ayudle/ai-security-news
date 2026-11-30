@@ -2,6 +2,255 @@
   "month": "2026-11",
   "articles": [
     {
+      "id": "9ef95bb3de08",
+      "title": "「Drupal」や「GeoServer」の脆弱性悪用に注意喚起 - 米当局",
+      "summary": "コンテンツマネジメントシステム「Drupal」や地理空間情報の配信サーバ「GeoServer」の脆弱性がサイバー攻撃に悪用されていることを受け、米当局は注意喚起を行った。",
+      "url": "https://www.security-next.com/193502",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 8,
+      "source_region": "JP",
+      "source_name": "Security NEXT",
+      "source_tier": "B",
+      "published": "2026-11-30T09:20:51+09:00",
+      "title_ja": "米当局、DrupalおよびGeoServerの脆弱性悪用に関して注意喚起を発信",
+      "summary_ja": "米当局は、コンテンツ管理システム「Drupal」および地理空間情報配信サーバ「GeoServer」の脆弱性がサイバー攻撃に悪用されているとして注意喚起を行った。該当ソフトウェアを利用する組織に対し、パッチ適用などの対応を促している。悪用された脆弱性の放置は不正アクセスなどの被害につながる恐れがある。",
+      "insight": "悪用が確認された外部公開サーバー資産は、即座に資産台帳と照合してバージョン特定を行う運用体制が不可欠である。ブラックボックス診断やDASTによる外部資産のスキャン頻度と緊急パッチ適用の連携をどう迅速化すべきかが問われる。運用部門と診断チーム間での迅速な再診断プロセスの確立が、攻撃成立までのタイムラグを埋める鍵となる。",
+      "importance": "高",
+      "importance_reason": "米当局から悪用確認による公式な注意喚起が出されており、対象CMS/GISサーバーの緊急パッチ対応が求められるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "エクスプロイト",
+        "優先順位付け",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "Drupal",
+        "GeoServer",
+        "米当局",
+        "脆弱性悪用"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用確認あり",
+        "urgency": "緊急",
+        "lifecycle": [
+          "修正・緩和",
+          "再診断"
+        ],
+        "assessments": [
+          "DAST"
+        ],
+        "products": [
+          "Drupal",
+          "GeoServer"
+        ],
+        "evidence": "米当局はサイバー攻撃に悪用されていることを受け注意喚起を行ったと明記。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "外部公開DrupalおよびGeoServerインスタンスに対し公知の悪用パターンを基にしたスキャンおよびバージョン診断の実施を検討。",
+        "human_validation": "不明",
+        "service_implication": "外部公開CMSやGISサーバに対する定期的な脆弱性スキャンおよび緊急検出時のアドホック再診断体制の強化。",
+        "source_evidence": "DrupalやGeoServerの脆弱性がサイバー攻撃に悪用されているとの記述に基づく。",
+        "evidence_status": "悪用確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "616990697e3a",
+      "title": "New Balance Japan suffers breach exposing 3.7 million customer records",
+      "summary": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
+      "source_tier": "B",
+      "published": "2026-11-30T00:16:42+09:00",
+      "title_ja": "ニューバランスジャパン、外部起因のデータ侵害で顧客情報約374万件が漏えい",
+      "summary_ja": "ニューバランスジャパンは、オンラインストアの顧客情報374万件が影響を受ける第三者経由のデータ侵害が発生したことを公表した。サードパーティサービスを介したセキュリティ侵害により顧客データが漏洩したとされる。サプライチェーンや外部委託先管理の重要性が改めて浮き彫りとなっている。",
+      "insight": "自社システムのセキュリティ対策のみならず、委託先や連携サードパーティを含むサプライチェーン全体のExposure管理が直面する課題を示している。API連携やサードパーティコンポーネントに対する定期的なセキュリティ監査・ペネトレーションテストの適用範囲をどう設計すべきかが論点となる。顧客データ保護の観点から、サプライチェーン診断とアクセス権限の厳格化が求められる。",
+      "importance": "高",
+      "importance_reason": "国内展開企業における370万件超という大規模な個人データ侵害インシデントであるため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
+      "tag_subs": [
+        "データ侵害",
+        "サプライチェーン攻撃",
+        "個人情報流出"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "New Balance Japan",
+        "サードパーティ侵害",
+        "顧客データ漏洩",
+        "オンラインストア"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "CISO報告",
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "API診断",
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "不明"
+        ],
+        "evidence": "New Balance Japan announced it suffered a third-party data breach that exposed 3.74 million customer records"
+      },
+      "attack": {
+        "initial_access": "第三者経由（サードパーティ侵害）",
+        "observed_impact": "374万件の顧客レコード流出",
+        "japan_observation": "New Balance Japanにおける発生が確認",
+        "assessment_preconditions": "不明",
+        "test_scenario": "外部委託先連携システムおよび外部API経由での不正アクセスの可能性を検証するシナリオの策定を検討。",
+        "human_validation": "不明",
+        "service_implication": "委託先や外部サプライチェーンを含むシステムを対象とした第三者ペネトレーションテストの拡充検討。",
+        "source_evidence": "suffered a third-party data breach that exposed 3.74 million customer records",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "e471e04f5041",
+      "title": "Your Firewall Isn't Enough: The Hidden Risk of Unmanaged VMs",
+      "summary": "Forgotten virtual machines, unpatched servers, and excessive access permissions can create security blind spots across IT infrastructure. ISPsystem explains how centralized infrastructure management, access controls, and resource lifecycle automation can help reduce these risks. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/your-firewall-isnt-enough-the-hidden-risk-of-unmanaged-vms/",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
+      "source_tier": "B",
+      "published": "2026-11-28T00:00:10+09:00",
+      "title_ja": "未管理仮想マシンがもたらすセキュリティ死角とファイアウォールの限界",
+      "summary_ja": "ファイアウォールだけでは不十分であり、放置された仮想マシン（VM）、未パッチサーバー、過剰なアクセス権限がインフラ全体の死角を生み出すと指摘されている。ベンダーのISPsystemは、集中管理、アクセス制御、リソースライフサイクルの自動化によるリスク軽減の有効性を解説している。放置VMの存在は侵入後の横展開などのリスク要因となり得る。",
+      "insight": "境界防御への過信を排し、内部資産のライフサイクル管理と継続的な内部ネットワーク・インフラ診断の重要性を示唆している。診断業務において、シャドーITや放置されたVMをいかに検出・特定し、再診断フローに組み込めるかが技術的課題である。認証・認可の最小権限設定とアセット検出の自動化が内部セキュリティ態勢強化の基盤となる。",
+      "importance": "中",
+      "importance_reason": "境界防御に依存した運用の限界と、インフラ内部の未管理VMによるExposure拡大への警鐘であるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "設定ミス",
+        "優先順位付け",
+        "Exposure管理"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "ネットワーク"
+      ],
+      "related_keywords": [
+        "仮想マシン",
+        "未パッチサーバー",
+        "過剰な権限",
+        "ライフサイクル管理"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "仮想マシン (VM)"
+        ],
+        "evidence": "ベンダーによる未管理VMや未パッチサーバーのリスクに関する一般的な解説記事。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "内部侵入後に未管理VMや過剰権限を探索するペネトレーションテストのシナリオ検証を検討。",
+        "human_validation": "不明",
+        "service_implication": "インフラ診断における未管理アセットおよび過剰権限設定の棚卸しと是正評価の提供。",
+        "source_evidence": "記事はベンダーの一般的なリスク解説であり、固有の攻撃被害の報告ではない。",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "インフラ・ネットワーク",
+          "クラウド・コンテナ"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "設定ミス"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
       "id": "d31e2f63c968",
       "title": "「Drupal」が再アップデート、前回更新後も一部サイトは脆弱 - 侵害調査を",
       "summary": "コンテンツ管理システム「Drupal」に深刻な脆弱性が明らかとなった。前回のアップデートを実施していても、特定条件で悪用が可能で、すでに侵害されているおそれもあるとして利用者に注意を呼びかけている。",
