@@ -2,6 +2,1276 @@
   "month": "2026-12",
   "articles": [
     {
+      "id": "beaedc9813f8",
+      "title": "What the Model Cannot See: Name-Based Trust Lets Unverifiable Sanitizers Silence True Alerts in LLM-Based Static-Analysis Triage",
+      "summary": "arXiv:2612.00086v1 Announce Type: new \nAbstract: Large language models (LLMs) are increasingly used to triage the alerts of static application security testing (SAST) tools, yet the triage prompt usually shows only the alerted file. We show that this lets a code author silence true alerts: a call to a method in another file whose name fits the vulnerability, such as InputSanitizer.escapeSql, is accepted as an effective sanitizer. On OWASP Benchmark alerts, four LLMs from four vendors read and rejected a visible no-op sanitizer, but the same no-op in an unseen file lowered the share of true alerts kept from 0.93-0.97 to 0.36-0.74 in a preregistered test. Unseen calls with neutral or ill-fitting names had little effect. Coded reasoning shows that the models knew the code was unseen but relied on the name; from the name alone, a fake and a working sanitizer are indistinguishable. Retrieving the called method restored triage, whereas allowing a \"needs review\" verdict helped three of the four models. In 35 real Java projects, half of the CodeQL injection alerts pass through sanitizer-like methods in other files, and three models dismissed a real CVE for this reason. Triage pipelines should resolve, show and verify unseen code instead of trusting names.",
+      "url": "https://arxiv.org/abs/2612.00086",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "診断サービス",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価",
+        "評価基盤・データセット"
+      ],
+      "business_score": 15,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-02T14:00:00+09:00",
+      "title_ja": "LLMベースのSASTトリアージにおける名前ベースの信頼の脆弱性と隠しサニタイザ",
+      "summary_ja": "大規模言語モデル（LLM）は静的アプリケーションセキュリティテスト（SAST）の警告トリアージに広く使われているが、トリアージプロンプトは通常警告ファイルのみを示す。本研究では、これがコード作成者に真の警告を隠蔽させる余地を与えていることを示し、名前だけで機能するサニタイザと偽のサニタイザが区別できないことを明らかにした。OWASPベンチマークや35の実際のJavaプロジェクトを用いた評価において、見えないファイル内のサニタイザ風メソッド名によって真の警告が誤って無視される現象が確認された。トリアージパイプラインは、名前に依存せず、見えないコードを解決・表示・検証すべきである。",
+      "insight": "SASTのLLMトリアージにおいて、ファイル外のメソッド名に依存した判定は重大な誤検知・見落としを招くことが示された。診断実務では、コード全体の文脈（呼び出し先の実装）をモデルに提示するパイプライン設計が不可欠である。再診断や修正確認の自動化においても、名前ベースの信頼を排除した検証メカニズムが求められる。",
+      "importance": "高",
+      "importance_reason": "LLMを活用したSASTトリアージの信頼性に直結する根本的な脆弱性・限界を指摘しているため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "LLMセキュリティ",
+        "SAST",
+        "ソースコード診断"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "LLM",
+        "SAST",
+        "CodeQL",
+        "サニタイザ",
+        "静的解析"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "AI for Security",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "CodeQL",
+          "SASTツール"
+        ],
+        "evidence": "On OWASP Benchmark alerts, four LLMs from four vendors read and rejected a visible no-op sanitizer, but the same no-op in an unseen file lowered the share of true alerts kept from 0.93-0.97 to 0.36-0.74 in a preregistered test."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "LLMを用いたSASTトリアージ環境において、評価対象外のファイルにあるメソッド名を利用する条件",
+        "test_scenario": "見えないファイルにサニタイザ風のメソッド名を配置し、LLMが真の警告を誤って除外するかを検証する",
+        "human_validation": "不明",
+        "service_implication": "SASTのAIトリアージにおいて、名前のみに依存した判定を採用すると実質的な脆弱性の見落としにつながる",
+        "source_evidence": "A call to a method in another file whose name fits the vulnerability, such as InputSanitizer.escapeSql, is accepted as an effective sanitizer.",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網",
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [
+          "プロンプトインジェクション的誘導",
+          "命名規則の悪用"
+        ],
+        "weaknesses": [
+          "文脈理解の不足",
+          "名前ベースの過度な信頼"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "acf0eb79af9c",
+      "title": "AETHON: Deterministic Pre-Inference Defense for LLM Prompt Injection",
+      "summary": "arXiv:2612.02318v1 Announce Type: new \nAbstract: Pre-inference defenses provide a lightweight and model-agnostic approach to mitigating prompt injection attacks in Large Language Model (LLM) applications. However, their practical reliability depends not only on detecting adversarial inputs, but also on preserving legitimate requests across heterogeneous data distributions. This paper investigates this challenge through AETHON, a deterministic pre-inference middleware combining rule-based detection with a calibrated TF-IDF/logistic-regression classifier. We extend the analysis of a previously reported experimental evaluation comprising 546 training prompts, 116 calibration prompts, and 7,064 external observations across four benchmarks, without introducing new model inference or experimental runs. Despite achieving an AUROC of 0.9515 on validation data, the detector exhibited substantial degradation under distribution shift, reaching an external macro AUROC of 0.5500. At the selected operating threshold, AETHON achieved a dataset-macro true-positive rate of 0.8098, accompanied by a false-positive rate of 0.6924. Moreover, 69.9% of benign NotInject prompts were incorrectly rejected, while the heuristic layer provided no additional detections beyond the supervised classifier. By distinguishing dataset-macro from pooled evaluation, examining the contribution of individual detection layers, and characterizing threshold-transfer failures, this study exposes critical limitations of conventional guardrail evaluation. The findings establish practical requirements for calibration governance, false-positive control, and reproducible security assessment, positioning AETHON as an efficient and auditable experimental framework while demonstrating why deployment readiness cannot be inferred from computational efficiency or in-domain detection performance alone.",
+      "url": "https://arxiv.org/abs/2612.02318",
+      "ai_score": 2,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "AIエージェント",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価",
+        "評価基盤・データセット"
+      ],
+      "business_score": 12,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-02T14:00:00+09:00",
+      "title_ja": "AETHON: LLMプロンプトインジェクション向け決定論的プレ推論防御の評価と限界",
+      "summary_ja": "プレ推論ディフェンスはLLMアプリケーションにおけるプロンプトインジェクション対策として軽量だが、その実用的な信頼性は検知だけでなく異種データ分布にわたる正当なリクエストの維持に依存する。本研究では、ルールベース検知とTF-IDF/ロジスティック回帰分類器を組み合わせたミドルウェア「AETHON」を分析し、分布シフトの下で検出器が大幅に劣化することを実証した。検証データで高いAUROCを達成した一方で、外部評価では偽陽性率が高くなり、多くの正常なプロンプトが誤って拒否された。この結果は、計算効率やドメイン内性能だけから展開準備完了を判断できないことを示している。",
+      "insight": "AIセキュリティにおけるプレ推論防御の評価において、ドメイン内性能と分布シフト後の実性能のギャップに注意が必要である。診断やセキュリティ評価の現場では、ガードレールの誤検知率や実運用環境での頑健性を厳しく検証するフレームワークが求められる。",
+      "importance": "中",
+      "importance_reason": "LLMガードレールの評価手法と現実の限界を定量的に示しており、AIセキュリティ製品の導入評価に直結するため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "LLMセキュリティ",
+        "プロンプトインジェクション",
+        "安全性評価"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "AETHON",
+        "プロンプトインジェクション",
+        "LLM",
+        "ガードレール",
+        "評価"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "AI for Security",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "AETHONミドルウェア"
+        ],
+        "evidence": "Despite achieving an AUROC of 0.9515 on validation data, the detector exhibited substantial degradation under distribution shift, reaching an external macro AUROC of 0.5500."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "プレ推論ミドルウェアが導入されたLLMアプリケーション環境",
+        "test_scenario": "分布シフトを伴うデータセットを用いてプレ推論防御の真陽性率と偽陽性率を測定する",
+        "human_validation": "不明",
+        "service_implication": "ガードレールの過剰な誤検知は正当なユーザーリクエストを阻害し、サービス可用性に影響を与える",
+        "source_evidence": "69.9% of benign NotInject prompts were incorrectly rejected, while the heuristic layer provided no additional detections beyond the supervised classifier.",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [
+          "プロンプトインジェクション"
+        ],
+        "weaknesses": [
+          "分布シフトに対する脆弱性",
+          "高い偽陽性率"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "ce56375d537a",
+      "title": "Now You See It, Now You Don't: Manipulating Perception and Attention in Code Vulnerability Detection LLM Agents",
+      "summary": "arXiv:2612.00836v1 Announce Type: new \nAbstract: Emerging code vulnerability detection agents (VDAs) enhance conventional LLM-based vulnerability detectors (LLM-VDs) by using tools to acquire program structure, non-local context, or vulnerability knowledge, enabling reasoning beyond initial prompts. However, whether this perception augmentation provides adversarial robustness remains unknown. Our pilot evaluation reveals that tool augmentation reduces the average evasion rate of existing attacks from 61.19% against LLM-VDs to 25.43% against LLM-VDAs. This poses a new challenge: effective attacks must manipulate both the underlying LLM and the agent's code-dependent acquisition and integration of supplementary information.\n  We uncover a coupled attack surface spanning VDA perception and LLM attention. Attacker-controlled semantic anchors influence what supplementary information a VDA acquires and associates with vulnerable code, while dispersed vulnerability cues and plausible safety semantics redirect the LLM toward an incorrect hypothesis. Based on this insight, we present PAMA (Perception and Attention Manipulation Attack), a black-box attack framework that jointly targets both layers. PAMA composes four strategies that manipulate lexical anchors, vulnerability-related logic, non-executable context, and defensive semantics. It systematically explores their combinations, infers the victim's perception mode, and selects a mode-matched combination while validating syntax, perturbation magnitude, and vulnerability preservation. PAMA achieves a 60.98% average evasion rate across diverse LLM-VDAs, outperforming the strongest baseline by 25.23%. It generalizes across four underlying LLMs and generates adversarial samples that are hardest for human evaluators to detect. Furthermore, PAMA is highly cost-efficient, requiring only 17,706.36 tokens per attack (2.7 to 5.8 less than baselines).",
+      "url": "https://arxiv.org/abs/2612.00836",
+      "ai_score": 3,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": true,
+      "business_topics": [
+        "脆弱性管理",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価"
+      ],
+      "business_score": 11,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-02T14:00:00+09:00",
+      "title_ja": "コード脆弱性検出LLMエージェントにおける知覚と注意の操作攻撃（PAMA）",
+      "summary_ja": "新興のコード脆弱性検出エージェント（VDA）はツールを活用してプログラム構造やコンテキストを取得し、初期プロンプトを超える推論を行うが、この知覚拡張が敵対的頑健性をもたらすかは不明であった。本研究では、VDAの知覚とLLMの注意の両方をターゲットとするブラックボックス攻撃フレームワーク「PAMA」を提案した。PAMAは語彙アンカー、脆弱性関連ロジック、非実行可能コンテキスト、防御的セマンティクスを操作する4つの戦略を組み合わせ、多様なLLM-VDAに対して平均60.98%の回避率を達成した。さらに、人間による検出が最も困難な敵対的サンプルを効率的に生成できることを示した。",
+      "insight": "AIエージェントを活用した脆弱性検出やコードレビューツール自体が、巧妙な入力操作によって機能をバイパスされるリスクがある。セキュリティ診断サービスや開発支援ツールにAIエージェントを導入する際は、ツール連携部分も含めた敵対的評価（レッドチーミング）の実施が不可欠である。",
+      "importance": "高",
+      "importance_reason": "AIエージェントを活用した脆弱性検出の限界と、新たな攻撃手法（PAMA）の脅威を実証しているため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "LLMセキュリティ",
+        "ツール悪用",
+        "ペネトレーションテスト"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "PAMA",
+        "脆弱性検出エージェント",
+        "LLM-VDA",
+        "敵対的攻撃",
+        "ブラックボックス"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "AI for Security",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "コード脆弱性検出エージェント"
+        ],
+        "evidence": "PAMA achieves a 60.98% average evasion rate across diverse LLM-VDAs, outperforming the strongest baseline by 25.23%."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "ツール連携型コード脆弱性検出エージェント（LLM-VDA）を利用した解析環境",
+        "test_scenario": "PAMAフレームワークを用いて語彙アンカーや非実行可能コンテキストを操作し、脆弱性検出を回避する",
+        "human_validation": "不明",
+        "service_implication": "AIエージェントによる自動コード診断や脆弱性スキャンにおいて、意図的なコード操作により検出が回避されるリスクがある",
+        "source_evidence": "PAMA composes four strategies that manipulate lexical anchors, vulnerability-related logic, non-executable context, and defensive semantics.",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網",
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [
+          "パーセプション・アテンション操作",
+          "敵対的サンプル生成"
+        ],
+        "weaknesses": [
+          "補助情報取得メカニズムの脆弱性",
+          "文脈統合の不備"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "f0975ee6b82b",
+      "title": "Blocked Is Not Fixed: Validating C/C++ Spatial Out-of-Bounds Patches with Counterexamples and Runtime Evidence",
+      "summary": "arXiv:2612.01207v1 Announce Type: cross \nAbstract: Accepting security patches solely because the original proof-of-vulnerability (PoV) input no longer crashes admits incomplete fixes with residual paths, yet our empirical study shows only 14.3% of refutation rationales from LLM vulnerability verifiers are source-grounded. We formulate patch acceptance as selective prediction with abstention and present Assay, a recompilation-free validator for interprocedural C/C++ spatial out-of-bounds patches. Unlike fuzzing (which struggles with structured formats and makes no acceptance decisions) and review methods trusting model refutations, Assay confines the LLM to input generation in isolated containers while retaining host-side adjudication. It uses binary debug and linkage metadata to deterministically locate unprotected high-risk call sites, then runs two isolated sessions with reachability feedback to synthesize replayable residual counterexamples. Any input reliably crashing the fixed build at the target sink yields an incomplete-fix verdict; otherwise, the host decides acceptance versus abstention from runtime evidence (baseline PoV differential validation, patch-line coverage, exploration steps, and candidate function entry). On 42 patch pairs from 24 unseen projects with official PoVs, PoV replay admits all incomplete fixes (100.0% false acceptance rate, FAR) and 12 CPU-hours of seeded fuzzing detects 15.4%, whereas Assay averages 76.9% detection, 12.8% FAR, and 69.0% valid-patch acceptance (zero false positives). Without official PoVs, Assay averages 71.8% detection, 2.6% FAR, and 58.6% acceptance (zero false positives), outperforming static/review baselines (15.4%-46.2% FAR) and a patch-aware coding agent (61.5% detection, 23.1% FAR), with single-run FAR <= 7.7% across four open-weight model families. On 17 recent pairs (2024-2026) without PoVs, Assay detects 75.0% of incomplete fixes and discovers four unfixed upstream zero-days.",
+      "url": "https://arxiv.org/abs/2612.01207",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価"
+      ],
+      "business_score": 11,
+      "source_region": "global",
+      "source_name": "arXiv cs.SE",
+      "source_tier": "C",
+      "published": "2026-12-02T14:00:00+09:00",
+      "title_ja": "C/C++空間的境界外脆弱性のパッチ検証手法「Assay」の研究",
+      "summary_ja": "元の脆弱性実証コードがクラッシュしなくなったことだけでセキュリティパッチを受け入れると不完全な修正を見逃すが、LLMベースの脆弱性検証者の根拠は不十分である。本研究では、再コンパイル不要のC/C++パッチ検証バリデータ「Assay」を提案し、分離コンテナ内でのLLMによる入力生成とホスト側での決定論的評価を組み合わせている。評価の結果、Assayは公式のPoVの有無に関わらず高い検出率と低い誤受入率を達成し、未修正のゼロデイ脆弱性も発見した。",
+      "insight": "パッチの不完全性を自動検証するアプローチとして、静的解析やLLMの単体レビューの限界を補う有効な手法である。脆弱性修正後の再診断やパッチ検証において、実行時の振る舞いに基づく検証の自動化が有効な示唆を与える。実務の脆弱性管理において、パッチ適用後の回帰テストや検証プロセスの高度化に活用できる。",
+      "importance": "高",
+      "importance_reason": "パッチ不完全性を自動検出する新しい検証手法の有効性が示されており、脆弱性管理と修正検証の信頼性向上に直結するため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "修正・緩和",
+        "再診断",
+        "研究・論文"
+      ],
+      "affected_layers": [
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "Assay",
+        "C/C++",
+        "空間的境界外",
+        "パッチ検証",
+        "LLM"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "AI for Security"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "不明",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "Assay"
+        ],
+        "evidence": "arXiv:2612.01207v1"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "arXiv:2612.01207v1",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "空間的境界外"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "a81b4241f32e",
+      "title": "Nextgen Healthcare Mirth Connect",
+      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsma-26-335-01.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to execute arbitrary scripts, obtain credentials, and impersonate a server, which would result in a man-in-the-middle attack.</strong></p>\n<p>The following versions of Nextgen Healthcare Mirth Connect are affected:</p>\n<ul>\n<li>BridgeLink &lt;26.3.1 (CVE-2026-",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": true,
+      "business_topics": [
+        "脆弱性管理",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 7,
+      "source_region": "global",
+      "source_name": "CISA",
+      "source_tier": "A",
+      "published": "2026-12-01T21:00:00+09:00",
+      "title_ja": "Nextgen Healthcare Mirth Connectの脆弱性情報",
+      "summary_ja": "CISAはNextgen Healthcare Mirth Connectに関するアドバイザリを公開した。脆弱性の悪用により、攻撃者が任意のスクリプトを実行し、認証情報を取得してサーバーなりすまし（中間者攻撃）を行う可能性がある。対象バージョンにはBridgeLink <26.3.1が含まれる。",
+      "insight": "医療分野等で利用される連携基盤における認証情報窃取やスクリプト実行リスクであり、サプライチェーンや接続コンポーネントの管理が重要である。対象製品を利用する組織では、早期のバージョン確認とパッチ適用が求められる。",
+      "importance": "高",
+      "importance_reason": "任意のスクリプト実行や中間者攻撃につながる脆弱性であり、影響が大きいため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "パッチ未適用"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "Nextgen Healthcare Mirth Connect",
+        "BridgeLink",
+        "CISA",
+        "ICSMA"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "CISO報告"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
+        "urgency": "緊急",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "Nextgen Healthcare Mirth Connect"
+        ],
+        "evidence": "icsma-26-335-01.json"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "任意のスクリプト実行、認証情報取得、中間者攻撃",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "icsma-26-335-01.json",
+        "evidence_status": "悪用確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "b1e51521130b",
+      "title": "OFFIS DCMTK (DICOM Toolkit)",
+      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsma-26-335-02.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to make unauthorized changes, which would impact the integrity and availability of the product.</strong></p>\n<p>The following versions of OFFIS DCMTK (DICOM Toolkit) are affected:</p>\n<ul>\n<li>Toolkit &gt;=3.5.4|&lt;=3.7.0 (CVE-2026-125130, CVE-2026-126500)</l",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": true,
+      "business_topics": [
+        "脆弱性管理",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 7,
+      "source_region": "global",
+      "source_name": "CISA",
+      "source_tier": "A",
+      "published": "2026-12-01T21:00:00+09:00",
+      "title_ja": "OFFIS DCMTK (DICOM Toolkit)の脆弱性情報",
+      "summary_ja": "CISAはOFFIS DCMTK (DICOM Toolkit)に関するアドバイザリを公開した。脆弱性の悪用により、攻撃者が許可されていない変更を行い、製品の完全性と可用性に影響を与える可能性がある。対象バージョンはToolkit >=3.5.4かつ<=3.7.0である。",
+      "insight": "医療画像等で広く使われるDICOMツールキットの脆弱性であり、医療機器や関連システムへの影響評価が必要である。可用性や完全性への影響を防ぐため、迅速な資産棚卸しと適用範囲の確認が求められる。",
+      "importance": "中",
+      "importance_reason": "医療システム等の完全性や可用性に影響を与える脆弱性のため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "パッチ未適用"
+      ],
+      "affected_layers": [
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "OFFIS DCMTK",
+        "DICOM Toolkit",
+        "CISA",
+        "ICSMA"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "OFFIS DCMTK"
+        ],
+        "evidence": "icsma-26-335-02.json"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "許可されていない変更、完全性と可用性の低下",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "icsma-26-335-02.json",
+        "evidence_status": "悪用確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": [
+          "CVE-2026-125130",
+          "CVE-2026-126500"
+        ]
+      }
+    },
+    {
+      "id": "069c7ac30878",
+      "title": "WAGO OS Linux",
+      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-335-01.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow a low-privileged remote attacker to inject shell commands into routing parameters or to modify root-owned PROFIBUS parameters, including device addressing and SSA settings.</strong></p>\n<p>The following versions of WAGO OS Linux are affected:</p>\n<ul>\n<li>custom wago_os_li",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": true,
+      "business_topics": [
+        "脆弱性管理",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 7,
+      "source_region": "global",
+      "source_name": "CISA",
+      "source_tier": "A",
+      "published": "2026-12-01T21:00:00+09:00",
+      "title_ja": "WAGO OS LinuxにおけるOSコマンドインジェクション等の脆弱性",
+      "summary_ja": "WAGO OS Linuxに脆弱性が存在し、リモートの低権限攻撃者がルーティングパラメータへのシェルコマンドインジェクションやroot権限のPROFIBUSパラメータの変更を行う可能性があります。CISAによってICSアドバイザリとして公開されました。制御システムにおける設定不備や認証境界の欠如による影響が懸念されます。",
+      "insight": "OT/IoT環境におけるデバイスファームウェアの脆弱性管理において、ブラックボックス診断やソースコード診断を通じた設定検証の重要性を示唆しています。ローカル・リモート双方からのパラメータ改ざんに対する影響評価と、アクセス制御の徹底が求められます。",
+      "importance": "高",
+      "importance_reason": "制御システムにおけるリモートからのコマンドインジェクションおよびパラメータ改ざんリスクがあるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "エクスプロイト",
+        "パッチ未適用"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "ネットワーク"
+      ],
+      "related_keywords": [
+        "WAGO OS Linux",
+        "CISA",
+        "ICS",
+        "OSコマンドインジェクション",
+        "PROFIBUS"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ペネトレーションテスト",
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "WAGO OS Linux"
+        ],
+        "evidence": "Successful exploitation of these vulnerabilities could allow a low-privileged remote attacker to inject shell commands into routing parameters"
+      },
+      "attack": {
+        "initial_access": "リモート",
+        "observed_impact": "シェルコマンドのインジェクション、root権限のパラメータ変更",
+        "japan_observation": "不明",
+        "assessment_preconditions": "低権限のネットワークアクセス",
+        "test_scenario": "ルーティングパラメータやPROFIBUS設定に対する不正なコマンドおよびパラメータの送信",
+        "human_validation": "不明",
+        "service_implication": "制御機器の意図せぬ動作や設定変更による可用性低下",
+        "source_evidence": "Successful exploitation of these vulnerabilities could allow a low-privileged remote attacker to inject shell commands into routing parameters or to modify root-owned PROFIBUS parameters",
+        "evidence_status": "PoCのみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "インフラ・ネットワーク"
+        ],
+        "attack_methods": [
+          "OSコマンドインジェクション"
+        ],
+        "weaknesses": [
+          "不適切な入力検証"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "5636a2df50c0",
+      "title": "GROWIにおける権限チェックの欠如の脆弱性",
+      "summary": "株式会社GROWIが提供するGROWIには、権限チェックの欠如の脆弱性が存在します。",
+      "url": "https://jvn.jp/jp/JVN78644665/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-02T12:00:30+09:00",
+      "title_ja": "GROWIにおける権限チェックの欠如の脆弱性",
+      "summary_ja": "株式会社GROWIが提供するGROWIに、権限チェックの欠如に関する脆弱性が存在することがJVNにより公表されました。不適切なアクセス制御に起因し、本来アクセスできない機能や情報への不正アクセスにつながる恐れがあります。国内の利用者に向けて注意喚起とアップデートが推奨されます。",
+      "insight": "Webアプリケーション診断における認可制御の網羅的な検証（API診断および権限バイパスのテスト）の重要性を示しています。特に社内Wiki等のコラボレーションツールでは、ロール管理の不備が重大な情報漏洩に直結するため、定期的なブラックボックス・ソースコード診断が不可欠です。",
+      "importance": "中",
+      "importance_reason": "国内で広く利用されるコラボレーションツールにおける認可不備の脆弱性であるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "認証バイパス",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "GROWI",
+        "JVN",
+        "権限チェックの欠如",
+        "アクセス制御"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ソースコード診断"
+        ],
+        "products": [
+          "GROWI"
+        ],
+        "evidence": "株式会社GROWIが提供するGROWIには、権限チェックの欠如の脆弱性が存在します。"
+      },
+      "attack": {
+        "initial_access": "Web経由",
+        "observed_impact": "不正な権限での操作",
+        "japan_observation": "JVNによる注意喚起",
+        "assessment_preconditions": "システムへのアクセス権限（または未認証状態での到達可能性）",
+        "test_scenario": "異なる権限を持つユーザーセッションを用いたAPIエンドポイントへのアクセス検証",
+        "human_validation": "不明",
+        "service_implication": "機密情報の閲覧や不正な設定変更",
+        "source_evidence": "株式会社GROWIが提供するGROWIには、権限チェックの欠如の脆弱性が存在します。",
+        "evidence_status": "PoCのみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API",
+          "認証・ID"
+        ],
+        "attack_methods": [
+          "認可バイパス"
+        ],
+        "weaknesses": [
+          "不適切な認可制御"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "fb1dc13e6a87",
+      "title": "WTW-NEKOにおけるハードコードされた認証情報の使用の脆弱性",
+      "summary": "株式会社 塚本無線が提供するWTW-NEKOには、ハードコードされた認証情報の使用の脆弱性が存在します。",
+      "url": "https://jvn.jp/jp/JVN02532046/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-02T12:00:15+09:00",
+      "title_ja": "WTW-NEKOにおけるハードコードされた認証情報の使用の脆弱性",
+      "summary_ja": "株式会社塚本無線が提供するWTW-NEKOに、ハードコードされた認証情報の使用に関する脆弱性が存在することがJVNより公表されました。製品内に固定の認証情報が埋め込まれているため、攻撃者による不正アクセスやデバイスの乗っ取りにつながるリスクがあります。",
+      "insight": "IoT機器やネットワークカメラ等におけるハードコード認証情報の検出は、ソースコード診断やSCA、ファームウェア解析において極めて重要な項目です。製造業におけるセキュアコーディングおよびハードコード排除のガバナンス強化が求められます。",
+      "importance": "中",
+      "importance_reason": "IoTデバイスにおける認証情報ハードコードにより、容易な不正アクセスが懸念されるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "設定ミス",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "ネットワーク"
+      ],
+      "related_keywords": [
+        "WTW-NEKO",
+        "塚本無線",
+        "JVN",
+        "ハードコードされた認証情報",
+        "IoTセキュリティ"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ソースコード診断",
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "WTW-NEKO"
+        ],
+        "evidence": "株式会社 塚本無線が提供するWTW-NEKOには、ハードコードされた認証情報の使用の脆弱性が存在します。"
+      },
+      "attack": {
+        "initial_access": "ネットワーク経由",
+        "observed_impact": "ハードコードされた認証情報を用いた不正ログイン",
+        "japan_observation": "JVNによる注意喚起",
+        "assessment_preconditions": "対象デバイスへのネットワーク到達性",
+        "test_scenario": "既知のハードコードされたクレデンシャルを用いたログイン試行",
+        "human_validation": "不明",
+        "service_implication": "カメラ映像の閲覧やデバイスの乗っ取り",
+        "source_evidence": "株式会社 塚本無線が提供するWTW-NEKOには、ハードコードされた認証情報の使用の脆弱性が存在します。",
+        "evidence_status": "PoCのみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "デバイス・エンドポイント",
+          "認証・ID"
+        ],
+        "attack_methods": [
+          "ハードコードクレデンシャルの利用"
+        ],
+        "weaknesses": [
+          "ハードコードされた秘密情報"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "a352199b8abb",
+      "title": "EasyCTF 機能改善版における権限チェックの欠如の脆弱性",
+      "summary": "pmakinoが提供するEasyCTF 機能改善版には、権限チェックの欠如の脆弱性が存在します。",
+      "url": "https://jvn.jp/jp/JVN88590921/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-02T12:00:00+09:00",
+      "title_ja": "EasyCTF 機能改善版における権限チェックの欠如の脆弱性",
+      "summary_ja": "pmakinoが提供するEasyCTF 機能改善版には、権限チェックの欠如の脆弱性が存在します。JVNにより公開された情報であり、適切なアクセス制御の実装に関する注意が必要です。詳細な影響範囲や対策については提供元情報の確認が求められます。",
+      "insight": "WebアプリケーションやCTFプラットフォームにおける権限管理の不備は、不正アクセスや意図しない操作を許す原因となります。ソースコード診断やWebアプリケーション診断において、認可制御の網羅的な検証が不可欠です。",
+      "importance": "中",
+      "importance_reason": "国内の脆弱性情報であり、対象製品の利用者に直接影響するため",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "認証バイパス",
+        "ソースコード診断"
+      ],
+      "affected_layers": [
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "EasyCTF",
+        "pmakino",
+        "JVN",
+        "権限チェック"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ソースコード診断"
+        ],
+        "products": [
+          "EasyCTF 機能改善版"
+        ],
+        "evidence": "pmakinoが提供するEasyCTF 機能改善版には、権限チェックの欠如の脆弱性が存在します。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "EasyCTF 機能改善版における権限チェックの欠如の脆弱性",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "権限チェックの欠如"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "94f55a253f95",
+      "title": "Weekly Report: GeoServerに複数の脆弱性",
+      "summary": "GeoServerに複数の脆弱性",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr261202.html#1",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JPCERT/CC",
+      "source_tier": "A",
+      "published": "2026-12-02T09:07:00+09:00",
+      "title_ja": "Weekly Report: GeoServerに複数の脆弱性",
+      "summary_ja": "JPCERT/CCが公開したWeekly Reportにおいて、GeoServerに複数の脆弱性が存在することが報告されました。地理空間情報を取り扱うオープンソースソフトウェアであるため、組織のインフラやGIS関連システムへの影響評価が重要です。早期のアップデートや情報収集が推奨されます。",
+      "insight": "GISサーバーのようなミドルウェアの脆弱性は、インフラストラクチャ層の踏み台や情報漏えいの起点になり得ます。SCAや構成管理ツールを用いた迅速な資産把握とパッチ適用のプロセスが重要となります。",
+      "importance": "高",
+      "importance_reason": "広く利用されるGeoServerに関する複数の脆弱性であり、迅速な評価が必要なため",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "パッチ未適用",
+        "優先順位付け"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "ネットワーク"
+      ],
+      "related_keywords": [
+        "GeoServer",
+        "JPCERT",
+        "Weekly Report",
+        "脆弱性"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "GeoServer"
+        ],
+        "evidence": "GeoServerに複数の脆弱性"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "GeoServerに複数の脆弱性",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "インフラ・ネットワーク"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "68242f7f2a93",
+      "title": "Weekly Report: Drupal coreに例外的状況に対する確認が不適切である脆弱性",
+      "summary": "Drupal coreに例外的状況に対する確認が不適切である脆弱性",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr261202.html#2",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JPCERT/CC",
+      "source_tier": "A",
+      "published": "2026-12-02T09:07:00+09:00",
+      "title_ja": "Weekly Report: Drupal coreに例外的状況に対する確認が不適切である脆弱性",
+      "summary_ja": "JPCERT/CCのWeekly Reportにて、Drupal coreに例外的状況に対する確認が不適切である脆弱性が報じられました。CMSの中核部分に関わる問題であり、影響を受けるサイトの管理者による速やかな確認と修正対応が求められます。サプライチェーンやオープンソース利用時のリスク管理の一環として対処が必要です。",
+      "insight": "CMSのコア部分の脆弱性はWebアプリケーション全体に重大な影響を与えます。SCAツールを活用した依存関係の管理と、バージョン追跡の自動化が有効な対策となります。",
+      "importance": "高",
+      "importance_reason": "主要なCMSであるDrupal coreの脆弱性であり、広範な影響が懸念されるため",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "パッチ未適用",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "Drupal",
+        "Drupal core",
+        "JPCERT",
+        "Weekly Report"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ソースコード診断"
+        ],
+        "products": [
+          "Drupal core"
+        ],
+        "evidence": "Drupal coreに例外的状況に対する確認が不適切である脆弱性"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "Drupal coreに例外的状況に対する確認が不適切である脆弱性",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網",
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "例外的状況に対する確認の不適切さ"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "a96b50fe6644",
+      "title": "Weekly Report: 複数のJenkinsプラグインに脆弱性",
+      "summary": "複数のJenkinsプラグインに脆弱性",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr261202.html#3",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JPCERT/CC",
+      "source_tier": "A",
+      "published": "2026-12-02T09:07:00+09:00",
+      "title_ja": "Weekly Report: 複数のJenkinsプラグインに脆弱性",
+      "summary_ja": "JPCERT/CCはウィークリーレポートにおいて、複数のJenkinsプラグインに脆弱性が存在することを公表した。これらの脆弱性を悪用された場合、遠隔からのコード実行や不正な操作が行われる可能性がある。管理者は速やかにプラグインのアップデートや修正パッチの適用を行うことが求められる。",
+      "insight": "サプライチェーンやオープンソースコンポーネントにおける脆弱性管理において、プラグインの追跡と迅速な適用プロセスの重要性を示している。SAST/SCAツールを活用した依存関係の可視化と継続的な再診断体制の構築が不可欠である。自社環境におけるJenkinsの利用状況とプラグインの棚卸しが進んでいるか確認すべきである。",
+      "importance": "高",
+      "importance_reason": "国内でも広く利用されるCI/CDツールおよびプラグインの脆弱性であり、サプライチェーン経由の影響が大きいため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "サプライチェーン攻撃",
+        "パッチ未適用"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "クラウド/サーバー",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "Jenkins",
+        "プラグイン",
+        "JPCERT/CC",
+        "脆弱性"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "SCA"
+        ],
+        "products": [
+          "Jenkins"
+        ],
+        "evidence": "JPCERT/CCのウィークリーレポートで複数のJenkinsプラグインに脆弱性が報じられた。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "JPCERT/CC Weekly Reportに複数のJenkinsプラグインの脆弱性が掲載されたことによる。",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "4b84bc2e0831",
+      "title": "The times, they are a-changing: A look at evolving third-party testing in the agentic AI era",
+      "summary": "Third-party security product testing matters now more than ever. As capabilities develop and exploitation windows shrink, Talos proposes a future model for continuous independent assurance.",
+      "url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "AIエージェント"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "Cisco Talos",
+      "source_tier": "B",
+      "published": "2026-12-01T20:00:00+09:00",
+      "title_ja": "エージェント型AI時代における進化するサードパーティテストの考察",
+      "summary_ja": "Cisco Talosは、AIエージェント時代におけるサードパーティ製セキュリティ製品のテスト手法の進化について考察を発表した。AIの能力が向上し悪用のウィンドウが縮小する中で、継続的かつ独立したアシュアランスを提供する新しいモデルの必要性を提唱している。変化する脅威ランドスケープに対応するための評価アプローチの見直しが求められている。",
+      "insight": "AIエージェントの普及に伴い、従来の静的・動的診断に加え、ツール実行層やマルチエージェント層を対象とした継続的評価モデルの必要性を示唆している。自社でAIエージェントを導入・開発する際、権限管理やツール悪用に対するセキュリティ評価をどのように組み込むべきか検討が必要である。エージェント特有の振る舞いを検証するためのテストシナリオやフレームワークの整備が急務となる。",
+      "importance": "中",
+      "importance_reason": "AIエージェント時代のセキュリティ評価モデルの方向性を示す重要な提言であるため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "LLMセキュリティ",
+        "ツール悪用",
+        "監査・可観測性"
+      ],
+      "affected_layers": [
+        "データ/AI",
+        "アプリ/API",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "Cisco Talos",
+        "AIエージェント",
+        "サードパーティテスト",
+        "セキュリティアシュアランス"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "Security for AI",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "不明"
+        ],
+        "evidence": "Cisco Talosブログにてエージェント型AI時代のサードパーティテストに関する考察が公開された。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "Cisco Talosによるエージェント型AIのテストモデルに関する議論のため具体的な攻撃事例なし。",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "68992d287410",
+      "title": "漢検ウェブサービスにサイバー攻撃 - 複数サービスを停止",
+      "summary": "日本漢字能力検定協会は、運営するウェブサービスの一部がサイバー攻撃を受けたことを明らかにした。",
+      "url": "https://www.security-next.com/193641",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 5,
+      "source_region": "JP",
+      "source_name": "Security NEXT",
+      "source_tier": "B",
+      "published": "2026-12-02T20:24:18+09:00",
+      "title_ja": "漢検ウェブサービスにサイバー攻撃 - 複数サービスを停止",
+      "summary_ja": "日本漢字能力検定協会は、運営するウェブサービスの一部がサイバー攻撃を受けたことを明らかにした。これを受けて影響を受けた複数のサービスが一時停止された。詳細な被害状況や原因については調査が進められている。",
+      "insight": "Webアプリケーションや公開APIに対するサイバー攻撃が組織の重要サービスの停止に直結するリスクを示している。ペネトレーションテストやDASTによる事前検証に加え、インシデント発生時のサービス遮断・復旧プロセスの実効性を検証することが重要である。自社の公開資産における監視体制や脆弱性への耐性を再点検すべきである。",
+      "importance": "高",
+      "importance_reason": "国内の教育・検定関連のウェブサービスがサイバー攻撃を受け、サービス停止に至った実インシデントであるため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
+      "tag_subs": [
+        "サービス停止",
+        "データ侵害",
+        "情報漏洩"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "クラウド/サーバー",
+        "ネットワーク"
+      ],
+      "related_keywords": [
+        "日本漢字能力検定協会",
+        "漢検",
+        "サイバー攻撃",
+        "サービス停止"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "SOC運用変化",
+        "顧客課題",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "悪用確認あり",
+        "urgency": "緊急",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ペネトレーションテスト",
+          "DAST"
+        ],
+        "products": [
+          "漢検ウェブサービス"
+        ],
+        "evidence": "日本漢字能力検定協会が運営するウェブサービスがサイバー攻撃を受け複数サービスを停止したとSecurity NEXTが報じた。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "複数サービスの停止",
+        "japan_observation": "日本国内での被害確認",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "ウェブサービスの停止に伴う業務影響と復旧対応の必要性",
+        "source_evidence": "Security NEXTの記事においてサイバー攻撃による複数サービスの停止が報じられたこと。",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "Web・API"
+        ],
+        "attack_methods": [
+          "サイバー攻撃"
+        ],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
       "id": "532d41d88003",
       "title": "Defending Against Malicious Use of Agentic Offensive Frameworks",
       "summary": "<h2><strong>Purpose</strong></h2>\n<p>CISA has observed cyber threat actors using agentic offensive frameworks (AOFs), such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, to increase the speed and scale of intrusions relative to traditional offensive cyber campaigns. AOFs are large language model (LLM)-driven offensive frameworks that use super intelligence (SI) agents to automate stages of offensive cyber activities.</p>\n<p>As of November 2026, CISA has observed and responded to numer",
