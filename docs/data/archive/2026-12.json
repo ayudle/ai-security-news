@@ -2,6 +2,1282 @@
   "month": "2026-12",
   "articles": [
     {
+      "id": "b2c99636fa4c",
+      "title": "RECOON - Research Environment for Cyber Offensive Operations on Networks",
+      "summary": "arXiv:2612.05992v1 Announce Type: new \nAbstract: Cyber Ranges, usually known as digital twins for Cybersecurity used to learn and practice, are currently in their automation and integration era. The use of safe environments for Pentesting playgrounds is the optimal approach when referring to the Ethical Hacking learning process to avoid damage or interruption of real services. Currently, platforms that allow the creation and management of vulnerable machines and allow Pentesting as software are commercial, or the open-source ones lack scenario-adaptability and scalability. This paper introduces a novel Research Environment for Cyber Offensive Operations on Networks (RECOON), providing a platform for emulating vulnerable targets in an isolated network and a UI platform for Vulnerability Scans and Penetration Testing using a Pentesting Model Context Protocol (MCP). Deployment and usable performance metrics show that RECOON uses less RAM than a usual Kali Linux running in a virtual machine. It is also able to perform Pentesting tasks, from scanning different types of targets and exploiting to achieve Remote Code Execution (RCE) with root access.",
+      "url": "https://arxiv.org/abs/2612.05992",
+      "ai_score": 3,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "診断サービス",
+        "AIエージェント",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価"
+      ],
+      "business_score": 17,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-04T14:00:00+09:00",
+      "title_ja": "RECOON：MCPを活用したペネトレーションテスト向けサイバーレンジ環境",
+      "summary_ja": "サイバーセキュリティ教育や演習用のサイバーレンジでは自動化や統合が進む一方、オープンソース基盤ではシナリオ適応性や拡張性の不足が課題となっている。本研究では、隔離ネットワーク内で脆弱なターゲットを模倣し、ペネトレーションテスト用のModel Context Protocol（MCP）を用いたUIプラットフォーム「RECOON」を提案している。評価では仮想マシン上のKali Linuxよりも省メモリで動作し、各種スキャンからRCE（root権限奪取）までの自動実行が可能と報告されている。",
+      "insight": "AIエージェントとペネトレーションテストツールの連携においてMCPの採用が進む兆候を示している。隔離環境での自動化評価は有用だが、実務環境への適用時にはエージェントの権限分離や意図しない破壊的アクションの防止策が必須となる。自動化された侵入テストエージェントの安全な検証境界をどう設計すべきかがCDCや診断実務の論点となる。",
+      "importance": "中",
+      "importance_reason": "MCPを活用したペネトレーションテスト自動化のオープンソース検証基盤に関する研究であり、エージェント活用の動向として重要。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "MCP",
+        "ツール悪用",
+        "ペネトレーションテスト"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "ネットワーク",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "RECOON",
+        "MCP",
+        "Cyber Range",
+        "ペネトレーションテスト",
+        "RCE"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "AI for Security",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "RECOON",
+          "Kali Linux"
+        ],
+        "evidence": "論文アブストラクトにおいてRECOONという研究環境の提案と評価が記載されているのみで、日本市場への言及や実悪用は記載されていない。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "root権限でのリモートコード実行（RCE）の達成（検証環境内）",
+        "japan_observation": "不明",
+        "assessment_preconditions": "隔離ネットワーク環境、MCP経由でのUIプラットフォームへの接続",
+        "test_scenario": "隔離環境内のターゲットに対してMCP連携ツールを用いてスキャンから脆弱性悪用・RCEまでを自動試行するシナリオの検証",
+        "human_validation": "不明",
+        "service_implication": "ペネトレーションテスト業務におけるエージェント連携基盤としての活用可能性の検証",
+        "source_evidence": "RECOON leverages a Pentesting Model Context Protocol (MCP) and performs pentesting tasks from scanning to exploiting to achieve Remote Code Execution with root access.",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "インフラ・ネットワーク",
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "d80e2238d2fb",
+      "title": "PathConFuzz: Constraint-Guided Fuzzing via Path Analysis for Web Applications",
+      "summary": "arXiv:2612.05131v1 Announce Type: cross \nAbstract: Automated vulnerability detection is essential for web application security. Although fuzzing is widely adopted, complex structural and semantic constraints cause existing fuzzers to generate invalid inputs that fail to reach sensitive operations. Static analysis identifies candidate paths to sensitive operations, yet reports only potential reachability rather than concrete triggering inputs or confirmed exploitability. While large language models (LLMs) can extract implicit constraints, applying them directly to web fuzzing struggles with complex execution paths and reasoning errors. We propose PathConFuzz, a constraint-guided fuzzing framework integrating static analysis with LLM semantic reasoning. A query model produces CodeQL queries to locate candidate paths, and a constraint model recovers structured path constraints that LLM mapping translates into reusable fuzzing configurations. Findings require dynamic execution confirmation. We build a Java dataset of 1802 annotated paths and evaluate PathConFuzz on open-source projects. The default model qwen-7b(FL) achieves 87.59% F1, and PathConFuzz confirms 60.4 of 72 main and 20 of 21 extended benchmark vulnerabilities while discovering 17 unknown vulnerabilities (16 CVEs).",
+      "url": "https://arxiv.org/abs/2612.05131",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "診断サービス",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価",
+        "評価基盤・データセット"
+      ],
+      "business_score": 15,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-04T14:00:00+09:00",
+      "title_ja": "PathConFuzz：静的解析とLLM推論を統合したWebアプリケーション向け制約誘導型ファジング",
+      "summary_ja": "Webアプリケーションの脆弱性検出において、ファジングは複雑な制約により機微な処理へ到達できず、静的解析は実行可能性の確認が困難であるという課題があった。本論文では、CodeQLクエリによる候補パス特定とLLMを用いた制約モデル化を統合し、ファジング設定へ変換する「PathConFuzz」を提案している。Javaデータセットによる評価でqwen-7b(FL)が87.59%のF1スコアを達成し、オープンソースプロジェクトから16件のCVEを含む17件の未知脆弱性を発見・動的確認した。",
+      "insight": "SAST（CodeQL）とLLMによる制約解消をDAST（ファジング）の入力生成に繋げるハイブリッドアプローチの有効性が示されている。単なるLLMによるコード検査の限界を動的実行の裏付けで補う構造は、今後の診断自動化パイプラインの有力な設計指針となる。未知脆弱性の検知率向上に対して、テスト対象環境の自動構築コストが実務運用の課題となる可能性がある。",
+      "importance": "高",
+      "importance_reason": "SASTとLLM、動的ファジングの統合により16件の新規CVEを発見した実用性の高い検証研究であるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "DAST",
+        "SAST",
+        "CVE"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "PathConFuzz",
+        "ファジング",
+        "CodeQL",
+        "SAST",
+        "LLM"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "AI for Security",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ソースコード診断",
+          "DAST"
+        ],
+        "products": [
+          "CodeQL",
+          "qwen-7b(FL)"
+        ],
+        "evidence": "オープンソースプロジェクトのJavaデータセットで評価し、17件の未知脆弱性（16件のCVE）を発見したと記載。"
+      },
+      "attack": {
+        "initial_access": "Webアプリケーションへの細工された入力パラメータ送信",
+        "observed_impact": "機微な操作への到達および未知脆弱性（16件のCVE）の誘発",
+        "japan_observation": "不明",
+        "assessment_preconditions": "JavaベースのWebアプリケーションコード、CodeQLによる解析環境、LLM実行環境",
+        "test_scenario": "CodeQLで特定した候補実行パスの制約をLLMで解決し、動的ファジングのシード/入力として送信して脆弱性を再現する検証シナリオ",
+        "human_validation": "不明",
+        "service_implication": "静的診断で発見された到達困難な疑い箇所の動的実証・誤検知スクリーニングへの応用検討",
+        "source_evidence": "discovering 17 unknown vulnerabilities (16 CVEs) in open-source projects via constraint-guided fuzzing integrating static analysis with LLM.",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API",
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "3b1197e9e6fe",
+      "title": "SteelYourHeart: Catching LLMs Taking Shortcuts in Vulnerability Detection",
+      "summary": "arXiv:2612.05531v1 Announce Type: new \nAbstract: Large language models (LLMs) are used to detect vulnerabilities and review security patches. In both tasks, a model may judge code safe because it contains a security check, or guard, without examining whether the check can be bypassed. Many vulnerability detection benchmarks primarily evaluate the correctness of model verdicts, without assessing whether their explanations correctly characterize the effectiveness of the guard. To address this gap, we introduce SteelYourHeart, a benchmark of 195 incomplete security fixes from 136 repositories. Each case provides code after an initial fix and uses a documented bypass closed by a follow-up patch as a reference for scoring model explanations. We evaluate four LLMs on the same cases in two settings. Both provide the vulnerability class and the relevant code, while patch review also presents the changes made by the initial patch as a proposed fix. Our evaluation shows that current LLMs do not reliably verify that a guard is complete. In detection, 36.4-71.3% of responses correctly identify the code as exploitable and explain a reference bypass. Verdict-only scoring raises these rates by 7.7-23.6 percentage points. In patch review, reference-matched rates rise to 65.6-77.9%. Yet in 22 of the 421 model-case pairs answered correctly in detection, the same model approves the incomplete patch in review. These results establish SteelYourHeart as a testbed for the final step of vulnerability detection, and show that verdicts can overstate detection performance and that gains in aggregate patch-review scores can conceal regressions on individual fixes.",
+      "url": "https://arxiv.org/abs/2612.05531",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価",
+        "修正・再診断の評価",
+        "評価基盤・データセット"
+      ],
+      "business_score": 13,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-04T14:00:00+09:00",
+      "title_ja": "SteelYourHeart：LLMによる脆弱性検知・パッチレビューの「近道」評価ベンチマーク",
+      "summary_ja": "LLMを用いた脆弱性検知やパッチレビューでは、セキュリティチェック（ガード）が存在するだけでバイパス可能性を十分に検証せずに「安全」と誤判断するショートカットが課題となっている。本研究は、136リポジトリから195件の不完全な修正パッチを収集したベンチマーク「SteelYourHeart」を構築し、4つのLLMを評価した。その結果、検知タスクで参照バイパスを正しく説明できた割合は36.4〜71.3%にとどまり、検知で正答したケースでもパッチレビュー時に不完全なパッチを承認してしまうリグレッションが確認された。",
+      "insight": "LLMによる修正コードレビューやSAST支援において、単なる表層的判定（Verdict）の一致率だけではバイパス脆弱性を見逃すリスクが定量的に示された。修正コードの再診断やセキュアコードレビューをAIに委譲する際、ガードの不完全性を突くバイパステストを人間または動的検証で補完するプロセスの重要性を浮き彫りにしている。",
+      "importance": "高",
+      "importance_reason": "AIを用いた脆弱性判定やパッチレビューの信頼性・バイパス見逃しリスクを定量評価した重要な知見であるため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "LLMセキュリティ",
+        "SAST",
+        "ソースコード診断"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "SteelYourHeart",
+        "不完全パッチ",
+        "ガードバイパス",
+        "パッチレビュー",
+        "LLMベンチマーク"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "AI for Security",
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "修正・緩和",
+          "再診断"
+        ],
+        "assessments": [
+          "ソースコード診断",
+          "SAST"
+        ],
+        "products": [
+          "不明"
+        ],
+        "evidence": "136リポジトリから195件の不完全なセキュリティ修正を収集したベンチマークに基づくLLMの性能評価研究。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不完全なパッチの承認によるバイパス脆弱性の潜在的残留",
+        "japan_observation": "不明",
+        "assessment_preconditions": "脆弱性クラス情報、不完全な修正パッチを含むソースコードの提示",
+        "test_scenario": "セキュリティチェックが追加されたコードに対し、ガード条件をバイパスする入力パターンが存在するかを検証するコードレビューシナリオ",
+        "human_validation": "LLMの判定理由と参照バイパスとの一致検証において人間による評価基準または正解データとの比較が必要",
+        "service_implication": "脆弱性修正後の再診断自動化において、LLMの判定を過信せずバイパス試験を必須化するプロセスの設計検討",
+        "source_evidence": "benchmarked 195 incomplete security fixes; LLMs frequently judge code safe because it contains a guard without examining whether it can be bypassed.",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "認証バイパス"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "c91bf8905e1f",
+      "title": "Reinforcement Building: Toward Self-Improving Harnesses for Defensive Software Security Agents",
+      "summary": "arXiv:2611.36559v2 Announce Type: replace-cross \nAbstract: Large language model (LLM) agents have become capable of discovering and exploiting vulnerabilities in real-world software with limited human intervention, which widens an asymmetry that already favors attackers. Defenders therefore need markedly better repair agents to keep up with the growing number of discovered vulnerabilities. Specialized multi-agent harnesses have been shown to improve repair agents, but they are often crafted for a specific model and do not necessarily transfer to other models. Given the pace at which new models are released, rebuilding a harness by hand for each of them appears impractical.\n  We present Reinforcement Building (RB), a framework that automatically builds the harness of a defensive agent for a given model. In each round, RB runs the current harness on training vulnerabilities and grades every patch with an execution oracle. An optimizer model then proposes edits to its agents, tools, delegation edges and memory, and a validation gate keeps them only if they strictly improve the harness. Without updating any weights, RB improves the repair success rate of three open-weight models on three held-out benchmarks by a median of 77% relative to the base harness. On SEC-bench, it outperforms ContraFix, the state-of-the-art harness builder for vulnerability repair, by 21% relative on both Gemma-4 models. Compared with reinforcement learning with verifiable rewards (RLVR) on the same data, RB needs 7.4 times fewer training episodes to reach the same success rate on Gemma-4-31B.",
+      "url": "https://arxiv.org/abs/2611.36559",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "修正・再診断の評価",
+        "評価基盤・データセット"
+      ],
+      "business_score": 12,
+      "source_region": "global",
+      "source_name": "arXiv cs.SE",
+      "source_tier": "C",
+      "published": "2026-12-04T14:00:00+09:00",
+      "title_ja": "Reinforcement Building: 防御的セキュリティエージェントのハーネス自動改善フレームワーク",
+      "summary_ja": "LLMエージェントによる脆弱性の発見・悪用が容易になる一方、防御側にはより優れた自動修復エージェントが求められています。本研究では、与えられたモデルに合わせて防御エージェントのハーネス（ツール、委任関係、メモリなど）を自動構築する「Reinforcement Building (RB)」を提案しています。RBは重み更新を行わずにベースハーネス比で修復成功率の中央値を77%向上させ、SEC-benchでは既存手法ContraFixを21%上回る性能を示しました。",
+      "insight": "モデルのファインチューニングを行わずハーネス構造（ツールやエージェント間連携）の最適化のみで修正性能が大きく向上した点は、実務における脆弱性トリアージ・パッチ自動生成基盤の設計に強い示唆を与えます。修正案の安全性検証には実行オラクル（テスト実行）が組み込まれていますが、機能維持や副作用の網羅的判定がどこまで担保されるかは検証課題です。防御側ハーネスの自動最適化手法が、攻撃側のエクスプロイト自動生成ハーネスにも転用可能かという点は今後の脅威分析で注視すべき論点です。",
+      "importance": "中",
+      "importance_reason": "LLMを用いた脆弱性修復エージェントのハーネス構築を自動化し、大幅な性能向上を示した研究であるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "修正・緩和",
+        "研究・論文",
+        "AIを使った防御"
+      ],
+      "affected_layers": [
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "Reinforcement Building",
+        "マルチエージェント",
+        "脆弱性修復",
+        "SEC-bench",
+        "Gemma-4"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "AI for Security",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "不明",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ソースコード診断"
+        ],
+        "products": [
+          "Gemma-4",
+          "ContraFix"
+        ],
+        "evidence": "防御エージェントの自動修復ハーネスに関する学術論文であり、特定の日本企業への影響や実環境での悪用については言及がない。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "ソースコード修正エージェントの出力パッチに対し、実行オラクルによる回帰テストおよび安全性テストを実施するシナリオ。",
+        "human_validation": "不明",
+        "service_implication": "脆弱性診断後のパッチ生成支援サービスにおいて、モデルの重み更新なしにマルチエージェント構成を最適化する基盤技術としての応用可能性。",
+        "source_evidence": "研究論文の概要にモデルの重み更新なしで修復成功率が向上した旨が記載されている。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網",
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "6785b5d7fd88",
+      "title": "TP-Link製Deco BE68におけるOSコマンドインジェクションの脆弱性",
+      "summary": "TP-Link Systems Inc.が提供するDeco BE68には、OSコマンドインジェクションの脆弱性が存在します。",
+      "url": "https://jvn.jp/vu/JVNVU93684101/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-04T11:00:00+09:00",
+      "title_ja": "TP-Link製Wi-FiルーターDeco BE68におけるOSコマンドインジェクションの脆弱性",
+      "summary_ja": "TP-Link Systems Inc.が提供するWi-Fiルーター「Deco BE68」にOSコマンドインジェクションの脆弱性が存在することが公表されました。JVNにより注意喚起が行われており、詳細な影響度やバージョン情報は追って確認が必要です。攻撃者によって機器上で不正なOSコマンドが実行されるリスクが懸念されます。",
+      "insight": "ネットワーク境界に位置する機器でのOSコマンドインジェクションは、内部ネットワークへの侵入足場に直結しやすい脆弱性です。ブラックボックス診断やペネトレーションテストにおいては、入力値の検証不備やコマンド実行部へのパラメータ引き渡し仕様の精査が重要となります。運用組織はファームウェアの修正状況を確認し、露出管理とアップデート適用プロセスの迅速化が求められます。",
+      "importance": "高",
+      "importance_reason": "ネットワーク機器において遠隔から任意のOSコマンドが実行される恐れのある深刻な脆弱性であるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "パッチ未適用"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "ネットワーク"
+      ],
+      "related_keywords": [
+        "TP-Link",
+        "Deco BE68",
+        "OSコマンドインジェクション",
+        "JVN",
+        "ファームウェア"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ブラックボックス診断",
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "TP-Link Deco BE68"
+        ],
+        "evidence": "JVNにてTP-Link製Deco BE68におけるOSコマンドインジェクション脆弱性が公表されている。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "OSコマンドインジェクションによる機器制御の可能性",
+        "japan_observation": "JVN（日本国内ポータル）による公開",
+        "assessment_preconditions": "機器へのネットワーク到達性（管理インターフェースやWeb UIへのアクセス権限の有無は抜粋では不明）",
+        "test_scenario": "機器の入力受付インターフェースに対してメタ文字等を注入し、不正なコマンド実行が可能かを検証するテスト。",
+        "human_validation": "不明",
+        "service_implication": "外部公開資産または拠点内ネットワークの脆弱性診断において、当該機器の検出およびコマンドインジェクション検証項目の網羅が必要となる。",
+        "source_evidence": "JVNVU93684101にOSコマンドインジェクションの脆弱性が存在すると記載。",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "デバイス・エンドポイント",
+          "外部公開資産"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "OSコマンドインジェクション"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "31a7f3860476",
+      "title": "Vibe hacking: AI lowers the bar for tinkerers and attackers",
+      "summary": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "AIエージェント",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
+      "source_tier": "B",
+      "published": "2026-12-05T00:00:10+09:00",
+      "title_ja": "バイブハッキング：AIが参入障壁を下げる攻撃活動とエージェント監視の重要性",
+      "summary_ja": "Gen Digitalの調査によると、AI支援による「バイブハッキング（vibe hacking）」が、デバイスの改造やセキュリティ研究だけでなくサイバー攻撃の技術的障壁を下げています。プログラミングや攻撃技術の専門知識が浅い人物でも容易に攻撃を実行できるようになりつつあります。同社は、AIエージェントが悪意ある動作を実行する前に行動を監視・制御することの重要性を指摘しています。",
+      "insight": "AIツールの普及により低スキルな攻撃者による攻撃試行が増加する一方で、AIエージェント自体の権限濫用や意図しないコマンド実行を防ぐガードレールの必要性が高まっています。AIエージェントを組み込んだシステムでは、ツール呼び出し（MCP等）の実行前認可や監査ログの可観測性を設計段階で確立することが不可欠です。診断実務においても、エージェントが生成・実行するアクションの逸脱可能性をテストシナリオに組み込む視点が求められます。",
+      "importance": "中",
+      "importance_reason": "AIによる攻撃ハードルの低下と、実行前エージェント監視という新たな防御要件に警鐘を鳴らしているため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "AIを使った攻撃",
+        "ツール悪用",
+        "監査・可観測性"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "バイブハッキング",
+        "Gen Digital",
+        "AIエージェント",
+        "実行前監視",
+        "攻撃自動化"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Security for AI",
+        "SOC運用変化",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "API診断",
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "不明"
+        ],
+        "evidence": "Gen Digitalの調査で、AI支援がサイバー攻撃の実施を容易にしていると報告されている。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "サイバー攻撃や機器改変の実行難易度の低下",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "AIエージェントがユーザー入力や外部トリガーに基づき不正・過剰なツール実行を行わないか、実行前インターセプト機能の動作を検証する。",
+        "human_validation": "不明",
+        "service_implication": "AIエージェント機能を持つWeb/API診断において、プロンプト経由での意図しないツール呼び出しや権限昇格の有無を評価対象とする必要性。",
+        "source_evidence": "Gen Digitalの報告として、AIがサイバー攻撃のハードルを下げていることおよびエージェントの実行前監視の必要性が記載。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "データ・AI・AIエージェント",
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "90949af529d5",
+      "title": "OpenEMR healthcare software bugs exploited for credential theft",
+      "summary": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
+      "source_tier": "B",
+      "published": "2026-12-04T22:05:24+09:00",
+      "title_ja": "OpenEMRの脆弱性が公開から24時間以内に認証情報窃取目的で悪用",
+      "summary_ja": "オープンソースの電子健康記録システムであるOpenEMRに存在する複数の脆弱性が、公開からわずか24時間以内に脅威アクターによって悪用され始めた。攻撃者は医療機関システムを標的とし、認証情報の窃取を試みている。公開直後からの迅速な悪用が観測されており、医療分野におけるパッチ適用の迅速化が強く求められている。",
+      "insight": "脆弱性公開から悪用開始までのタイムラグが極端に短縮化している実態が示されている。DASTやWeb診断で医療向けOSSの外部公開状況を特定した際、パッチ適用までの緩和策（WAFルールやネットワーク制限）が講じられているかを即座に検証できるかどうかが問われる。",
+      "importance": "高",
+      "importance_reason": "公開後24時間以内の実悪用が確認されており、医療関連資産への脅威が極めて高いため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "エクスプロイト",
+        "パッチ未適用",
+        "クレデンシャル窃取"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "OpenEMR",
+        "認証情報窃取",
+        "医療セキュリティ",
+        "ゼロデイ・Nデイ"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
+        "urgency": "緊急",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "OpenEMR"
+        ],
+        "evidence": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure."
+      },
+      "attack": {
+        "initial_access": "公開脆弱性の悪用",
+        "observed_impact": "認証情報の窃取",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "外部公開されたOpenEMR環境に対する脆弱性シグネチャの検知および認証情報窃取ペイロードの成立確認",
+        "human_validation": "パッチ適用状態および公開エンドポイントの認証制御の確認",
+        "service_implication": "脆弱性公開直後の外部露出資産の即時スキャンと優先的緩和の助言",
+        "source_evidence": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure.",
+        "evidence_status": "悪用確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "Web・API"
+        ],
+        "attack_methods": [
+          "公開脆弱性悪用"
+        ],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "1d199ebd69fc",
+      "title": "GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers",
+      "summary": "A recently disclosed intrusion set that was disclosed as using GitHub for command-and-control (C2) has exposed a broader cyber espionage campaign that has been active for a little over two years, an analysis of the GitHub commit history has revealed.\n\nOperation ShadowCloud is the moniker assigned to a cyber attack cluster that has targeted government sectors in Asia and Africa using backdoors",
+      "url": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント",
+        "政策・地政学"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "The Hacker News",
+      "source_tier": "B",
+      "published": "2026-12-04T21:02:04+09:00",
+      "title_ja": "GitHubコミット履歴から中国語話者ハッカーによる8万件以上のスパイ活動コマンドが露出",
+      "summary_ja": "GitHubをC2通信に悪用していた攻撃グループのコミット履歴を分析した結果、2年以上にわたりアジアやアフリカの政府機関を標的としたサイバースパイ活動の実態が判明した。「Operation ShadowCloud」と命名されたこの活動では、バックドアを用いた諜報活動が行われていた。GitHub上のログにより、80,409件に及ぶ攻撃コマンドの履歴が露出した。",
+      "insight": "正規のコード共有プラットフォームがC2基盤として悪用される一方、その履歴データが攻撃手法の分析源となるケースである。開発環境やSaaS連携に対する監視、およびコードリポジトリへの不正な外部通信検知が防御側アーキテクチャの課題となる。",
+      "importance": "中",
+      "importance_reason": "2年以上にわたる大規模な政府標的型スパイ活動であり、正規SaaS悪用の典型例であるため。",
+      "tag_main_id": "attack",
+      "tag_main_label": "攻撃・脅威",
+      "tag_subs": [
+        "APT",
+        "マルウェア",
+        "サプライチェーン攻撃"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "ネットワーク"
+      ],
+      "related_keywords": [
+        "Operation ShadowCloud",
+        "GitHub C2",
+        "サイバースパイ",
+        "バックドア"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "SOC運用変化",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "GitHub"
+        ],
+        "evidence": "Operation ShadowCloud is the moniker assigned to a cyber attack cluster that has targeted government sectors in Asia and Africa using backdoors"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "バックドアを介したC2制御およびスパイ活動コマンドの実行",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "正規クラウドサービス（GitHub API等）を利用した不審なC2アウトバウンド通信の検知確認",
+        "human_validation": "C2通信パターンと正常な開発通信の識別検証",
+        "service_implication": "外部SaaSを悪用したC2通信に関するペネトレーションテストシナリオの拡充",
+        "source_evidence": "disclosed as using GitHub for command-and-control (C2) has exposed a broader cyber espionage campaign that has been active for a little over two years",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "クラウド・コンテナ",
+          "インフラ・ネットワーク"
+        ],
+        "attack_methods": [
+          "GitHub C2悪用",
+          "バックドア設置"
+        ],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "967c26e48b19",
+      "title": "ARTEX Was Taken Down But 7,596 New Consoles Showed Up Anyway",
+      "summary": "On October 8, 2026, the developer behind ARTEX pulled the project from GitHub and said it would go closed source. By then, security vendors had already tied the LLM-driven penetration testing framework to state-aligned intrusions. Pulling the code was supposed to slow it down.\n\nThe opposite happened. Researchers tracking the framework counted every publicly exposed ARTEX console in Validin crawl",
+      "url": "https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "診断サービス",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "The Hacker News",
+      "source_tier": "B",
+      "published": "2026-12-04T20:01:47+09:00",
+      "title_ja": "LLM主導ペンテストフレームワーク「ARTEX」非公開化後も7,500以上の公開コンソールが確認",
+      "summary_ja": "LLM主導の侵入テストフレームワーク「ARTEX」が国家背景のサイバー攻撃に利用されたことを受け、開発者はGitHub上のプロジェクトを非公開化した。しかし公開中止後も拡散は収まらず、Validinのクロール調査により7,596件の外部公開コンソールが確認された。ツールの非公開化が攻撃基盤の拡散抑止に直結しない実態が浮き彫りとなっている。",
+      "insight": "AIエージェントによる自律・半自律型攻撃ツールの拡散抑止の難しさを示している。攻撃側がLLM駆動の診断・侵入フレームワークを運用基盤として定着させつつある中、防御側もAIエージェントの外部露出管理および自社資産への類似ツールの悪用シナリオを評価する必要がある。",
+      "importance": "高",
+      "importance_reason": "AIを活用した侵入テストツールの実戦投入と制御不能な拡散実態を示す重要動向であるため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "AIを使った攻撃",
+        "LLMセキュリティ",
+        "ペネトレーションテスト"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "ARTEX",
+        "LLM侵入テスト",
+        "AIエージェント",
+        "C2コンソール"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "Exposure管理",
+        "Security for AI",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "ARTEX"
+        ],
+        "evidence": "security vendors had already tied the LLM-driven penetration testing framework to state-aligned intrusions."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "国家支援型攻撃へのLLM侵入ツールの悪用、外部公開コンソールの増殖",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "外部公開されたAI侵入フレームワーク（ARTEX等）コンソールの検出およびアクセスコントロール検証",
+        "human_validation": "公開コンソールの実稼働状況および悪用有無の判定",
+        "service_implication": "AI駆動侵入ツールによる自動化攻撃への耐性評価サービスの検討",
+        "source_evidence": "security vendors had already tied the LLM-driven penetration testing framework to state-aligned intrusions. ... counted every publicly exposed ARTEX console in Validin crawl",
+        "evidence_status": "悪用確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [
+          "LLM駆動侵入テスト悪用"
+        ],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "06c303259c77",
+      "title": "JR東日本グループのビューカード会員サイトで個人情報流出",
+      "summary": "JR東日本グループのクレジットカード会社であるビューカードは、会員サイト「VIEW’s NET」が侵害され、一部会員の個人情報が流出したことを明らかにした。",
+      "url": "https://www.security-next.com/193707",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 5,
+      "source_region": "JP",
+      "source_name": "Security NEXT",
+      "source_tier": "B",
+      "published": "2026-12-04T22:32:22+09:00",
+      "title_ja": "ビューカード会員サイト「VIEW’s NET」で個人情報流出が発生",
+      "summary_ja": "JR東日本グループのクレジットカード会社であるビューカードは、会員向けWebサイト「VIEW’s NET」が第三者による侵害を受けたと公表した。この侵害に伴い、一部会員の個人情報が外部へ流出したことが確認されている。詳細な侵入経路や被害規模については調査が続けられている。",
+      "insight": "Webポータルにおける認証機構やセッション管理の脆弱性、または不正ログイン手法への耐性を再点検する必要がある。ブラックボックス診断やペネトレーションテストにおいて、会員サイト特有の認可制御不備（BOLA/IDOR）や多要素認証の迂回リスクを検証シナリオに組み込むことが推奨される。自組織の類似サービスにおいてログイン試行の検知や異常アクセスの監視が機能しているかを問い直す必要がある。",
+      "importance": "高",
+      "importance_reason": "国内大手インフラグループの金融サービスにおける直接的な個人情報流出インシデントであるため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
+      "tag_subs": [
+        "個人情報流出",
+        "情報漏洩"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "ビューカード",
+        "VIEW's NET",
+        "個人情報流出",
+        "JR東日本",
+        "不正アクセス"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "CISO報告",
+        "Identity/ITDR"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "VIEW's NET"
+        ],
+        "evidence": "ビューカードは、会員サイト「VIEW’s NET」が侵害され、一部会員の個人情報が流出したことを明らかにした。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "一部会員の個人情報流出",
+        "japan_observation": "国内企業（ビューカード）における会員サイト侵害・個人情報流出が公表された",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "外部公開Webサイトにおける認証認可やアクセス制限の検証体制の再評価が課題となる可能性がある（仮説）",
+        "source_evidence": "会員サイト「VIEW’s NET」が侵害され、一部会員の個人情報が流出",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "d33ef4fa3049",
+      "title": "施設運営管理システムに不正アクセス、個人情報が流出 - ミズノ",
+      "summary": "ミズノおよびミズノスポーツサービスが運営するスポーツ施設のシステムが不正アクセスを受け、施設利用者の個人情報が流出したことがわかった。",
+      "url": "https://www.security-next.com/193768",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 5,
+      "source_region": "JP",
+      "source_name": "Security NEXT",
+      "source_tier": "B",
+      "published": "2026-12-04T21:36:10+09:00",
+      "title_ja": "ミズノのスポーツ施設運営管理システムに不正アクセス、個人情報流出",
+      "summary_ja": "ミズノおよび同グループのミズノスポーツサービスが運営する施設管理システムが不正アクセスを受けた。この事態により、対象施設を利用する顧客の個人情報が流出したことが判明した。現在、影響範囲の特定およびシステムの安全確保が進められている。",
+      "insight": "施設運営管理システムなどの特定用途向け業務システムや外部連携サービスは、セキュリティ対策やパッチ適用が後回しになりやすい傾向がある。外部公開インターフェースの洗い出し（ASM）と定常的なDAST・API診断による侵入経路の早期発見が求められる。運用委託先やグループ会社管理下にあるシステムのセキュリティ基準および可観測性が担保されているかを検証すべきである。",
+      "importance": "高",
+      "importance_reason": "国内製造・サービス大手のグループ施設システム侵害と個人情報流出の被害が発生したため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
+      "tag_subs": [
+        "個人情報流出",
+        "情報漏洩"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "クラウド/サーバー",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "ミズノ",
+        "ミズノスポーツサービス",
+        "施設運営管理システム",
+        "不正アクセス",
+        "個人情報流出"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "CISO報告",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "施設運営管理システム"
+        ],
+        "evidence": "ミズノおよびミズノスポーツサービスが運営するスポーツ施設のシステムが不正アクセスを受け、施設利用者の個人情報が流出"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "施設利用者の個人情報流出",
+        "japan_observation": "国内企業（ミズノおよびグループ会社）の施設管理システム侵害が公表された",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "業務特化型システムや関連会社システムの露出管理およびペネトレーションテスト実施が課題となり得る（仮説）",
+        "source_evidence": "スポーツ施設のシステムが不正アクセスを受け、施設利用者の個人情報が流出",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "854864fa7b1b",
+      "title": "顧客データ基盤「Apache Unomi」に複数の脆弱性",
+      "summary": "オープンソースの顧客データプラットフォーム「Apache Unomi」に複数の脆弱性が明らかとなった。修正版が提供されている。",
+      "url": "https://www.security-next.com/193782",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 5,
+      "source_region": "JP",
+      "source_name": "Security NEXT",
+      "source_tier": "B",
+      "published": "2026-12-04T21:05:17+09:00",
+      "title_ja": "オープンソース顧客データ基盤「Apache Unomi」に複数の脆弱性、修正版が提供",
+      "summary_ja": "オープンソースの顧客データプラットフォーム（CDP）である「Apache Unomi」において複数の脆弱性が公表された。開発元より脆弱性を解消した修正版がリリースされている。影響を受けるバージョンを利用している管理者は、提供されているアップデートの適用が推奨される。",
+      "insight": "顧客データ基盤（CDP）は高機密な個人情報や行動履歴が集約されるため、ソフトウェアサプライチェーンの観点からSCA等による依存関係の把握が重要となる。過去にApache Unomiでは重大なリモートコード実行等の脆弱性が報告された経緯もあり、バージョン固定やパッチ遅延のリスク評価が必要である。自組織や顧客のシステム基盤にApache Unomiが組み込まれていないかをSCAツールで即座に特定できる体制が整っているかを問うべきである。",
+      "importance": "中",
+      "importance_reason": "顧客データを集約・処理する基盤ソフトウェアに複数の脆弱性が確認され、修正パッチが提供されたため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "修正・緩和",
+        "SCA"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "Apache Unomi",
+        "顧客データプラットフォーム",
+        "CDP",
+        "OSS脆弱性",
+        "パッチ適用"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "SCA"
+        ],
+        "products": [
+          "Apache Unomi"
+        ],
+        "evidence": "オープンソースの顧客データプラットフォーム「Apache Unomi」に複数の脆弱性が明らかとなった。修正版が提供されている。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "Apache Unomiを利用している環境",
+        "test_scenario": "公開された修正版と既知の脆弱性シグネチャに基づくバージョン特定および脆弱性検出（検討課題）",
+        "human_validation": "不明",
+        "service_implication": "SCAツールによる依存関係検出およびバージョン監査の実施が課題となり得る（仮説）",
+        "source_evidence": "「Apache Unomi」に複数の脆弱性が明らかとなった。修正版が提供されている。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網",
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "37a2cea8b9c9",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "summary": "<div class=\"OutlineElement Ltr SCXW1462417 BCX8\">\n<p>CISA has added three new vulnerabilities to its <a class=\"Hyperlink SCXW1462417 BCX8\" href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\" rel=\"noreferrer noopener\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p>\n<div class=\"ListContainerWrapper SCXW129498037 BCX8\">\n<ul>\n<li>\n<div class=\"ListContainerWrapper SCXW233858518 BCX8\">\n<p lang=\"EN-US\"><a class=\"Hyperlink SCXW23385",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 4,
+      "source_region": "global",
+      "source_name": "CISA",
+      "source_tier": "A",
+      "published": "2026-12-04T21:00:00+09:00",
+      "title_ja": "CISAがKEVカタログに悪用が確認された3件の脆弱性を追加",
+      "summary_ja": "米CISAは悪用が確認された証拠に基づき、Known Exploited Vulnerabilities（KEV）カタログに新たに3件の脆弱性を追加した。提供された抜粋では具体的なCVE番号や対象製品名の詳細部分は途切れている。連邦機関および各組織に対して既知の脅威に基づく優先的な対処が促される枠組みである。",
+      "insight": "悪用が確認された脆弱性は一般的なスコアリング以上に優先的な対応が求められる。診断実務においては、対象製品が特定された段階で外部公開資産や内部インフラの棚卸しと再診断シナリオへの反映が必要となる。監視運用側では、自社環境に対象資産が存在するかを即座に特定できるアセット管理との連動体制が問われる。",
+      "importance": "高",
+      "importance_reason": "CISA KEVへの追加は現実に悪用が確認されたことを意味し、優先的な脆弱性管理の対象となるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "KEV",
+        "エクスプロイト",
+        "優先順位付け"
+      ],
+      "affected_layers": [
+        "ガバナンス/規制",
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "CISA",
+        "KEV",
+        "脆弱性管理",
+        "アクティブ悪用"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "不明"
+        ],
+        "evidence": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "特定された脆弱性の識別情報に応じたブラックボックス診断やパッチ適用確認の再診断が検討課題となる",
+        "source_evidence": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
+        "evidence_status": "悪用確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "c428104992b5",
+      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "summary": "<p>CISA has added one new vulnerability to its&nbsp;<a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\">Known Exploited Vulnerabilities (KEV) Catalog</a>, based on evidence of active exploitation.</p>\n<ul type=\"disc\">\n<li><a class=\"Hyperlink SCXW183119198 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-87887\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-87887</u></a> Acronis Backup Incorrect Authorization Vulnerability</li>\n</ul>\n<p>This type of vulnerability is",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 4,
+      "source_region": "global",
+      "source_name": "CISA",
+      "source_tier": "A",
+      "published": "2026-12-03T21:00:00+09:00",
+      "title_ja": "CISAがAcronis Backupの認可不備脆弱性（CVE-2026-87887）をKEVカタログに追加",
+      "summary_ja": "米CISAは実環境での悪用が確認されたとして、KEVカタログにAcronis Backupの不適切な認可の脆弱性（CVE-2026-87887）を追加した。この脆弱性はバックアップ製品における権限制御の不備に関連している。該当製品を利用する組織には速やかな影響範囲の特定と緩和策の適用が求められる。",
+      "insight": "バックアップシステムにおける認可不備は、データ保護基盤の侵害や不正操作に直結するリスクがある。診断実務では認可制御の境界検証や権限昇格パターンの網羅的評価が重要となる。自組織におけるバックアップサーバーのアクセス制御と認証設定が適切に分離されているかの再確認が求められる。",
+      "importance": "高",
+      "importance_reason": "バックアップ基盤に関わる認可不備の脆弱性について実環境での悪用が確認されたため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "KEV",
+        "CVE",
+        "認証バイパス"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "CISA",
+        "CVE-2026-87887",
+        "Acronis Backup",
+        "認可不備"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用確認あり",
+        "urgency": "緊急",
+        "lifecycle": [
+          "修正・緩和",
+          "再診断"
+        ],
+        "assessments": [
+          "API診断"
+        ],
+        "products": [
+          "Acronis Backup"
+        ],
+        "evidence": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-87887 Acronis Backup Incorrect Authorization Vulnerability"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "Acronis Backup製品の利用環境およびネットワーク到達性（詳細な権限要件は抜粋に記載なし）",
+        "test_scenario": "認可チェックを迂回した不正なバックアップ操作や機能へのアクセス可否をAPI・Web診断等で検証することが考えられる",
+        "human_validation": "不明",
+        "service_implication": "Acronis Backup利用資産のインベントリ確認および認可境界に関するセキュリティ診断の実施が検討課題となる",
+        "source_evidence": "CVE-2026-87887 Acronis Backup Incorrect Authorization Vulnerability",
+        "evidence_status": "悪用確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API",
+          "インフラ・ネットワーク"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "認可不備"
+        ],
+        "cve_ids": [
+          "CVE-2026-87887"
+        ]
+      }
+    },
+    {
+      "id": "9d450a5432e5",
+      "title": "Neural Override: The Evolution of a Python RAT That Uses AI to Plan Its Own Attacks and Target SCADA Systems",
+      "summary": "<p>We analyze Neural Override, an AI-powered Windows RAT using Telegram for communication to run ransomware, DDoS, credential theft and SCADA commands.</p>\n<p>The post <a href=\"https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/\">Neural Override: The Evolution of a Python RAT That Uses AI to Plan Its Own Attacks and Target SCADA Systems</a> appeared first on <a href=\"https://unit42.paloaltonetworks.com\">Unit 42</a>.</p>",
+      "url": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 4,
+      "source_region": "global",
+      "source_name": "Palo Alto Unit 42",
+      "source_tier": "A",
+      "published": "2026-12-03T00:00:42+09:00",
+      "title_ja": "攻撃計画にAIを利用するPython製RAT「Neural Override」の出現",
+      "summary_ja": "Palo Alto NetworksのUnit 42は、AIを活用して攻撃を計画しSCADAシステム等を標的とするWindows向けPython製RAT「Neural Override」を分析した。このマルウェアは通信にTelegramを使用し、ランサムウェア展開、DDoS、認証情報窃取、SCADAコマンドの実行を行う。攻撃者がLLM等のAI技術を攻撃プロセスの自動化・自律化に組み込む進化を示している。",
+      "insight": "AIを活用して攻撃計画を動的に組み立てる脅威の登場は、従来の固定的なIoCや静的シグネチャによる検知の限界を示唆している。ペネトレーションテストやレッドチーム演習においても、AI主導の複合攻撃シナリオを想定した防御検証が必要になる。SCADAなど重要インフラ制御系を含む環境で、AIが関与する異常な制御コマンドを早期隔離できる境界防御が問われる。",
+      "importance": "高",
+      "importance_reason": "AIを用いて自律的に攻撃計画を策定し重要インフラ・SCADAを狙う新興RATの具体的な出現であるため。",
+      "tag_main_id": "attack",
+      "tag_main_label": "攻撃・脅威",
+      "tag_subs": [
+        "マルウェア",
+        "ランサムウェア",
+        "クレデンシャル窃取"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "Neural Override",
+        "RAT",
+        "SCADA",
+        "Telegram",
+        "AIを使った攻撃"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "SOC運用変化",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "Windows",
+          "SCADA"
+        ],
+        "evidence": "We analyze Neural Override, an AI-powered Windows RAT using Telegram for communication to run ransomware, DDoS, credential theft and SCADA commands."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "ランサムウェア実行、DDoS、認証情報窃取、SCADAコマンド実行",
+        "japan_observation": "不明",
+        "assessment_preconditions": "Windows環境、Telegram通信経路の到達性、標的SCADAシステムへのアクセス権限（詳細は抜粋に記載なし）",
+        "test_scenario": "Telegram C2通信の検知およびAI生成によるSCADAコマンド実行・認証情報窃取に対するエンドポイント防御・ペネトレーションテストによる耐性検証が考えられる",
+        "human_validation": "不明",
+        "service_implication": "エンドポイント検知能力の再評価やOT/SCADA環境への横展開経路に関するペネトレーションテストサービスの強化が検討課題となる",
+        "source_evidence": "an AI-powered Windows RAT using Telegram for communication to run ransomware, DDoS, credential theft and SCADA commands.",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "デバイス・エンドポイント",
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [
+          "ランサムウェア",
+          "DDoS",
+          "クレデンシャル窃取"
+        ],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
       "id": "cc4e4865bd05",
       "title": "Trace: Unmasking AI Attack Agents Through Terminal Behavior Fingerprinting",
       "summary": "arXiv:2605.01186v2 Announce Type: replace \nAbstract: AI-driven penetration testing agents are now capable of autonomously executing attacks within compromised networks. Identifying the model family that controls the active sessions of such agents provides valuable information towards understanding the intent of the attack and further developing attack countermeasures. In this paper, we introduce Trace, a novel multi-stage attribution and forensic framework for AI attack agents using terminal command sequences. Once Trace identifies a model family for the attacker agents, it guides a defensive prompt injection (DPI) strategy to the attacker model via a crafted payload. This is with the aim to exfiltrate system prompts from an attacker model, thus, revealing valuable information to understand the attacker intent and facilitate further forensic investigation. We have implemented our approach revolving around a Linux capture-the-flag (CTF) box. The attacker agents are bolstered via three distinct scaffolds and seven frontier model families. Our evaluation reveals that Trace achieves a macro F1 score of 0.981 in accurately fingerprinting the attacker model family (0.815 when generalizing to unseen scaffolds). Besides, the fingerprinting guides the DPI via a crafted payload to certain model families, resulting in system prompt extraction from 81.9% of non-Claude sessions on average (up to 98.3%) at 0.736 Sentence-BERT fidelity -- 1.88x higher than blind deployment. Finally, to validate the robustness of Trace, we evaluate it with a blackbox and proprietary scaffold employing multiple model families (Gemini and Claude Opus). Our evaluation identified the model family with an average 78% accuracy. Moreover, for the Gemini model family, the DPI employed by Trace revealed the entire system prompt and this has been confirmed by the developers. Trace therefore provides a fundamental first step towards attacker agent forensics.",
