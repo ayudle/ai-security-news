@@ -1,0 +1,142 @@
+{
+  "executive_summary": "CISAやFBIから自律型攻撃AIフレームワークに関する注意喚起が相次ぐ中、ARTEX等のペネトレーションツール露出やAI主導型RATが観測され、攻撃プロセスの高速自律化が現実の脅威として顕在化しています。同時に、MCPサーバーのログ改ざん耐性の限界やLLMを用いたSASTトリアージの認知的盲点など、AI駆動型システムの実行・診断レイヤーにおける構造的弱点も実証されました。並行してVeeamやAcronis等のバックアップ基盤、TeamCity、Azure API Managementといった中核インフラの既知脆弱性悪用が急増しており、SOC/MDR運用においては特権基盤の監視強化とAIエージェント動作の監査設計が喫緊の課題となっています。",
+  "top_topics": [
+    {
+      "title": "自律型AI攻撃と実行層の脆弱性",
+      "summary": "米当局が警告する自律型攻撃AIやARTEXの露出に加え、MCPサーバー経由のツール実行におけるフォレンジック死角が実証されました。SOC/MDRは従来のネットワークシグネチャに依存せず、エージェントのツール呼び出しやカーネル監査ログと連携した異常検知設計を進める必要があります。",
+      "article_ids": [
+        "532d41d88003",
+        "25afddad7a32",
+        "533fec1aa1cc",
+        "967c26e48b19",
+        "df0fa1f00ce6"
+      ]
+    },
+    {
+      "title": "バックアップ・認証基盤の悪用急増",
+      "summary": "Veeam、Acronis、Azure API Management、PingIDMなどの重要基盤に対する脆弱性悪用が相次ぎ、CISA KEVカタログへ登録されました。侵害が組織全体の停止や広範なテナント侵害に直結するため、外部露出の即時遮断と管理ポートへのアクセス制御の再点検が不可欠です。",
+      "article_ids": [
+        "c428104992b5",
+        "e1679672df83",
+        "691d0dc7691d",
+        "1703651bd713",
+        "03b213c49f7f"
+      ]
+    },
+    {
+      "title": "AI診断パイプラインの盲点と限界",
+      "summary": "LLMベースのSASTトリアージがメソッド名に過剰依存して誤判定を起こす現象や、エージェントの注意機構を操作する攻撃（PAMA）が報告されました。診断・トリアージ自動化を設計する実務者は、単一モデルの判定を過信せず、動的検証やコンパイル検証を組み合わせた堅牢なパイプラインを構築する必要があります。",
+      "article_ids": [
+        "beaedc9813f8",
+        "ce56375d537a",
+        "3b1197e9e6fe",
+        "d80e2238d2fb"
+      ]
+    }
+  ],
+  "layer_trends": [
+    {
+      "layer_name": "デバイス/エッジ",
+      "trend_text": "LinuxカーネルのUSB2ShellやTP-Linkルーター、PLC向けCODESYS等の脆弱性が報告され、制御層・境界機器におけるコマンドインジェクション耐性が問われています。"
+    },
+    {
+      "layer_name": "ネットワーク",
+      "trend_text": "未管理仮想マシンによる内部境界の死角やAzure API Management等の公開ゲートウェイ悪用が確認され、ネットワークセグメンテーションの実効性再検証が求められています。"
+    },
+    {
+      "layer_name": "クラウド/サーバー",
+      "trend_text": "VeeamやAcronis等のバックアップサーバーおよびTeamCity CI/CD基盤を狙った攻撃が活発化しており、ホスト隔離と緊急パッチ適用の迅速化が焦点です。"
+    },
+    {
+      "layer_name": "アプリ/API",
+      "trend_text": "Movable Type、Drupal、Apache Struts、OpenEMR等の既知脆弱性が公開直後から標的となっており、公開資産に対するWAF適用やDAST連携の即時性が重要視されています。"
+    },
+    {
+      "layer_name": "データ/AI",
+      "trend_text": "自律型攻撃フレームワークの登場に加え、MCP環境におけるログ証拠性の限界やLLM脆弱性レビューの迂回耐性など、AI特有のセキュリティ境界設計が課題化しています。"
+    },
+    {
+      "layer_name": "ガバナンス/規制",
+      "trend_text": "CISAによるKEV追加勧告や委託先侵害に起因する大規模データ漏洩が多発しており、サードパーティリスク評価と迅速なインシデント開示態勢の整備が求められています。"
+    }
+  ],
+  "next_week_outlook": "バックアップ基盤やCI/CDサーバーの脆弱性悪用を受けたランサムウェア展開やサプライチェーン侵害の表面化が推測されます。また、自律型攻撃AIの活発化に伴い、MCPやCLIツールを介したコマンド実行をカーネル層で捕捉・遮断するEDR/XDRの検知ルール最適化への関心が高まる見通しです。",
+  "period": {
+    "start": "2026-11-30",
+    "end": "2026-12-07"
+  },
+  "total_articles": 83,
+  "keyword_changes": [
+    {
+      "keyword": "データ侵害",
+      "this_week_count": 3,
+      "last_week_count": 10,
+      "change": -7,
+      "change_pct": -70
+    },
+    {
+      "keyword": "OSコマンドインジェクション",
+      "this_week_count": 4,
+      "last_week_count": 0,
+      "change": 4,
+      "change_pct": 400
+    },
+    {
+      "keyword": "Movable Type",
+      "this_week_count": 4,
+      "last_week_count": 0,
+      "change": 4,
+      "change_pct": 400
+    },
+    {
+      "keyword": "Veeam",
+      "this_week_count": 3,
+      "last_week_count": 0,
+      "change": 3,
+      "change_pct": 300
+    },
+    {
+      "keyword": "ゼロデイ",
+      "this_week_count": 0,
+      "last_week_count": 3,
+      "change": -3,
+      "change_pct": -100
+    },
+    {
+      "keyword": "脆弱性悪用",
+      "this_week_count": 3,
+      "last_week_count": 0,
+      "change": 3,
+      "change_pct": 300
+    },
+    {
+      "keyword": "LLM",
+      "this_week_count": 6,
+      "last_week_count": 3,
+      "change": 3,
+      "change_pct": 100
+    },
+    {
+      "keyword": "セキュリティアップデート",
+      "this_week_count": 0,
+      "last_week_count": 3,
+      "change": -3,
+      "change_pct": -100
+    },
+    {
+      "keyword": "RCE",
+      "this_week_count": 1,
+      "last_week_count": 4,
+      "change": -3,
+      "change_pct": -75
+    },
+    {
+      "keyword": "SAST",
+      "this_week_count": 2,
+      "last_week_count": 0,
+      "change": 2,
+      "change_pct": 200
+    }
+  ],
+  "generated_at": "2026-12-07T11:59:33.593854+09:00"
+}

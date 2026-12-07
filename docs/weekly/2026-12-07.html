@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>週次レポート 11/30〜12/07 | Cyber Defense Notes</title>
+<meta name="description" content="Cyber Defense Notes 週次レポート（11/30〜12/07）。83件の記事を分析したSOC/CDC設計実務者向けダイジェスト。">
+<meta property="og:title" content="Cyber Defense Notes 週次レポート 11/30〜12/07">
+<meta property="og:description" content="CISAやFBIから自律型攻撃AIフレームワークに関する注意喚起が相次ぐ中、ARTEX等のペネトレーションツール露出やAI主導型RATが観測され、攻撃プロセスの高速自律化が現実の脅威として顕在化しています。同時に、MCPサーバーのログ改ざん">
+<meta property="og:url" content="https://ayudle.github.io/ai-security-news/weekly/2026-12-07.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ayudle.github.io/ai-security-news/og-image.png">
+<link rel="canonical" href="https://ayudle.github.io/ai-security-news/weekly/2026-12-07.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+:root{--bg:#ffffff;--text:#202830;--dim:#566473;--border:#d9dfe5;--accent:#245d86;--card:#f6f7f8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+header{border-bottom:1px solid var(--border);padding:16px 24px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.logo{font-size:18px;font-weight:700}
+.back{display:inline-block;padding:8px 16px;margin:16px 24px;color:var(--accent);text-decoration:none;font-size:13px}
+.back:hover{text-decoration:underline}
+.wp{max-width:720px;margin:0 auto;padding:16px 24px 60px}
+.wp-head{border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:24px}
+.wp-period{font-size:12px;color:var(--dim);margin-bottom:6px}
+.wp-title{font-size:22px;font-weight:700;color:#202830;line-height:1.4}
+.wp-meta{font-size:11px;color:var(--dim);margin-top:8px}
+.sec{margin-bottom:32px}
+.sec-title{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.btn{display:inline-block;padding:10px 16px;border-radius:4px;text-decoration:none;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:inherit;background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn:hover{border-color:var(--accent)}
+footer{text-align:center;font-size:10px;color:var(--dim);padding:20px;border-top:1px solid var(--border);margin-top:16px}
+.wr-topic{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.wr-topic-title{font-size:14px;font-weight:600;color:#202830;margin-bottom:6px}
+.wr-topic-summary{font-size:13px;color:#566473;line-height:1.7;margin-bottom:4px}
+.wr-toggle{display:inline-block;margin-top:10px;padding:5px 10px;background:none;border:1px solid var(--border);border-radius:6px;color:var(--accent);font-size:12px;cursor:pointer;font-family:inherit}
+.wr-toggle:hover{border-color:var(--accent)}
+.wr-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wr-refs{margin-top:8px}
+.wr-refs-open{margin-top:10px}
+.wr-ref{display:block;text-decoration:none;padding:5px 0;border-top:1px solid #d9dfe5}
+.wr-ref-title{font-size:12px;color:#245d86}
+.wr-ref-meta{font-size:10px;color:#566473;margin-left:8px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KV7Q7SQKZX"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KV7Q7SQKZX');
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header>
+  <a href="/ai-security-news/" style="text-decoration:none;color:inherit">
+    <div class="logo">Cyber Defense Notes</div>
+  </a>
+</header>
+
+<a href="/ai-security-news/#weekly" class="back">← 週次レポート一覧に戻る</a>
+
+<nav style="padding:8px 24px 10px;border-bottom:1px solid #d9dfe5;display:flex;flex-wrap:wrap;gap:16px;font-size:12px">
+  <a href="/ai-security-news/#today"   style="color:#245d86;text-decoration:none">本日のニュース</a>
+  <a href="/ai-security-news/#trend"   style="color:#245d86;text-decoration:none">攻撃・インシデント動向</a>
+  <a href="/ai-security-news/#archive" style="color:#245d86;text-decoration:none">記事検索</a>
+  <a href="/ai-security-news/#weekly"  style="color:#245d86;text-decoration:none">週次レポート一覧</a>
+</nav>
+
+<div class="wp">
+  <div class="wp-head">
+    <div class="wp-period">週次レポート</div>
+    <h1 class="wp-title">週次ダイジェスト</h1>
+    <div class="wp-meta">11/30〜12/07（83件の記事を分析）</div>
+  </div>
+
+  <section class="sec">
+    <h3 class="sec-title">エグゼクティブサマリー</h3>
+    <div style="background:#f2f6fa;border-left:3px solid #245d86;padding:14px 18px;border-radius:4px;font-size:14px;line-height:1.85;color:#202830">CISAやFBIから自律型攻撃AIフレームワークに関する注意喚起が相次ぐ中、ARTEX等のペネトレーションツール露出やAI主導型RATが観測され、攻撃プロセスの高速自律化が現実の脅威として顕在化しています。同時に、MCPサーバーのログ改ざん耐性の限界やLLMを用いたSASTトリアージの認知的盲点など、AI駆動型システムの実行・診断レイヤーにおける構造的弱点も実証されました。並行してVeeamやAcronis等のバックアップ基盤、TeamCity、Azure API Managementといった中核インフラの既知脆弱性悪用が急増しており、SOC/MDR運用においては特権基盤の監視強化とAIエージェント動作の監査設計が喫緊の課題となっています。</div>
+  </section>
+
+  <section class="sec">
+    <h3 class="sec-title">今週の重要トピック TOP3</h3>
+    <div class="wr-topic"><div class="wr-topic-title">自律型AI攻撃と実行層の脆弱性</div><div class="wr-topic-summary">米当局が警告する自律型攻撃AIやARTEXの露出に加え、MCPサーバー経由のツール実行におけるフォレンジック死角が実証されました。SOC/MDRは従来のネットワークシグネチャに依存せず、エージェントのツール呼び出しやカーネル監査ログと連携した異常検知設計を進める必要があります。</div><button class="wr-toggle" aria-expanded="false" aria-controls="wr-refs-0">関連ニュース 5件を表示</button><div class="wr-refs" id="wr-refs-0" hidden><a href="../article/532d41d88003.html" class="wr-ref"><span class="wr-ref-title">→ CISAが警告する自律型攻撃AIフレームワーク（AOF）の悪用動向と防御</span><span class="wr-ref-meta">CISA / 2026-11-30</span></a><a href="../article/25afddad7a32.html" class="wr-ref"><span class="wr-ref-title">→ FBI、重要インフラ等を標的とした自律型AIフレームワークによるサイバー攻撃に警告</span><span class="wr-ref-meta">The Hacker News / 2026-12-06</span></a><a href="../article/533fec1aa1cc.html" class="wr-ref"><span class="wr-ref-title">→ 悪意あるMCPサーバーのフォレンジック可視性とエージェント・カーネルの信頼境界に関する実証研究</span><span class="wr-ref-meta">arXiv cs.CR / 2026-12-03</span></a><a href="../article/967c26e48b19.html" class="wr-ref"><span class="wr-ref-title">→ LLM主導ペンテストフレームワーク「ARTEX」非公開化後も7,500以上の公開コンソールが確認</span><span class="wr-ref-meta">The Hacker News / 2026-12-04</span></a><a href="../article/df0fa1f00ce6.html" class="wr-ref"><span class="wr-ref-title">→ Artexの脆弱性によりWebサイトが攻撃者のコマンド実行基盤に変貌</span><span class="wr-ref-meta">Dark Reading / 2026-12-02</span></a></div></div><div class="wr-topic"><div class="wr-topic-title">バックアップ・認証基盤の悪用急増</div><div class="wr-topic-summary">Veeam、Acronis、Azure API Management、PingIDMなどの重要基盤に対する脆弱性悪用が相次ぎ、CISA KEVカタログへ登録されました。侵害が組織全体の停止や広範なテナント侵害に直結するため、外部露出の即時遮断と管理ポートへのアクセス制御の再点検が不可欠です。</div><button class="wr-toggle" aria-expanded="false" aria-controls="wr-refs-1">関連ニュース 5件を表示</button><div class="wr-refs" id="wr-refs-1" hidden><a href="../article/c428104992b5.html" class="wr-ref"><span class="wr-ref-title">→ CISAがAcronis Backupの認可不備脆弱性（CVE-2026-87887）をKEVカタログに追加</span><span class="wr-ref-meta">CISA / 2026-12-03</span></a><a href="../article/e1679672df83.html" class="wr-ref"><span class="wr-ref-title">→ VeeamおよびOpenEMRの脆弱性10件がサイバー攻撃で悪用</span><span class="wr-ref-meta">The Hacker News / 2026-12-05</span></a><a href="../article/691d0dc7691d.html" class="wr-ref"><span class="wr-ref-title">→ Acronisのホスティング向けバックアップ製品に脆弱性、標的型攻撃で悪用</span><span class="wr-ref-meta">Security NEXT / 2026-12-04</span></a><a href="../article/1703651bd713.html" class="wr-ref"><span class="wr-ref-title">→ 米CISA、「Azure API Management」や「PingIDM」の悪用確認済み脆弱性について警告</span><span class="wr-ref-meta">Security NEXT / 2026-12-07</span></a><a href="../article/03b213c49f7f.html" class="wr-ref"><span class="wr-ref-title">→ 8月にパッチ提供されたVeeamの深刻な脆弱性が攻撃で活発に悪用される</span><span class="wr-ref-meta">Bleeping Computer / 2026-12-04</span></a></div></div><div class="wr-topic"><div class="wr-topic-title">AI診断パイプラインの盲点と限界</div><div class="wr-topic-summary">LLMベースのSASTトリアージがメソッド名に過剰依存して誤判定を起こす現象や、エージェントの注意機構を操作する攻撃（PAMA）が報告されました。診断・トリアージ自動化を設計する実務者は、単一モデルの判定を過信せず、動的検証やコンパイル検証を組み合わせた堅牢なパイプラインを構築する必要があります。</div><button class="wr-toggle" aria-expanded="false" aria-controls="wr-refs-2">関連ニュース 4件を表示</button><div class="wr-refs" id="wr-refs-2" hidden><a href="../article/beaedc9813f8.html" class="wr-ref"><span class="wr-ref-title">→ LLMベースのSASTトリアージにおける名前ベースの信頼の脆弱性と隠しサニタイザ</span><span class="wr-ref-meta">arXiv cs.CR / 2026-12-02</span></a><a href="../article/ce56375d537a.html" class="wr-ref"><span class="wr-ref-title">→ コード脆弱性検出LLMエージェントにおける知覚と注意の操作攻撃（PAMA）</span><span class="wr-ref-meta">arXiv cs.CR / 2026-12-02</span></a><a href="../article/3b1197e9e6fe.html" class="wr-ref"><span class="wr-ref-title">→ SteelYourHeart：LLMによる脆弱性検知・パッチレビューの「近道」評価ベンチマーク</span><span class="wr-ref-meta">arXiv cs.CR / 2026-12-04</span></a><a href="../article/d80e2238d2fb.html" class="wr-ref"><span class="wr-ref-title">→ PathConFuzz：静的解析とLLM推論を統合したWebアプリケーション向け制約誘導型ファジング</span><span class="wr-ref-meta">arXiv cs.CR / 2026-12-04</span></a></div></div>
+  </section>
+
+  <section class="sec">
+    <h3 class="sec-title">6階層別 今週のトレンド</h3>
+    <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #d9dfe5;align-items:flex-start"><div style="min-width:90px;font-size:11px;font-weight:700;color:#639922;padding-top:2px;flex-shrink:0">デバイス/エッジ</div><div style="font-size:13px;color:#566473;line-height:1.65">LinuxカーネルのUSB2ShellやTP-Linkルーター、PLC向けCODESYS等の脆弱性が報告され、制御層・境界機器におけるコマンドインジェクション耐性が問われています。</div></div><div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #d9dfe5;align-items:flex-start"><div style="min-width:90px;font-size:11px;font-weight:700;color:#245d86;padding-top:2px;flex-shrink:0">ネットワーク</div><div style="font-size:13px;color:#566473;line-height:1.65">未管理仮想マシンによる内部境界の死角やAzure API Management等の公開ゲートウェイ悪用が確認され、ネットワークセグメンテーションの実効性再検証が求められています。</div></div><div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #d9dfe5;align-items:flex-start"><div style="min-width:90px;font-size:11px;font-weight:700;color:#1D9E75;padding-top:2px;flex-shrink:0">クラウド/サーバー</div><div style="font-size:13px;color:#566473;line-height:1.65">VeeamやAcronis等のバックアップサーバーおよびTeamCity CI/CD基盤を狙った攻撃が活発化しており、ホスト隔離と緊急パッチ適用の迅速化が焦点です。</div></div><div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #d9dfe5;align-items:flex-start"><div style="min-width:90px;font-size:11px;font-weight:700;color:#BA7517;padding-top:2px;flex-shrink:0">アプリ/API</div><div style="font-size:13px;color:#566473;line-height:1.65">Movable Type、Drupal、Apache Struts、OpenEMR等の既知脆弱性が公開直後から標的となっており、公開資産に対するWAF適用やDAST連携の即時性が重要視されています。</div></div><div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #d9dfe5;align-items:flex-start"><div style="min-width:90px;font-size:11px;font-weight:700;color:#7F77DD;padding-top:2px;flex-shrink:0">データ/AI</div><div style="font-size:13px;color:#566473;line-height:1.65">自律型攻撃フレームワークの登場に加え、MCP環境におけるログ証拠性の限界やLLM脆弱性レビューの迂回耐性など、AI特有のセキュリティ境界設計が課題化しています。</div></div><div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #d9dfe5;align-items:flex-start"><div style="min-width:90px;font-size:11px;font-weight:700;color:#566473;padding-top:2px;flex-shrink:0">ガバナンス/規制</div><div style="font-size:13px;color:#566473;line-height:1.65">CISAによるKEV追加勧告や委託先侵害に起因する大規模データ漏洩が多発しており、サードパーティリスク評価と迅速なインシデント開示態勢の整備が求められています。</div></div>
+  </section>
+
+  <section class="sec">
+    <h3 class="sec-title">キーワード変動（先週比）</h3>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">データ侵害</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:100%;height:100%;background:#566473;border-radius:3px"></div></div><div style="font-size:10px;color:#566473;width:55px;text-align:right">-7件(70%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週3件</div></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">OSコマンドインジェクション</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:57%;height:100%;background:#E24B4A;border-radius:3px"></div></div><div style="font-size:10px;color:#E24B4A;width:55px;text-align:right">+4件(+400%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週4件</div></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Movable Type</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:57%;height:100%;background:#E24B4A;border-radius:3px"></div></div><div style="font-size:10px;color:#E24B4A;width:55px;text-align:right">+4件(+400%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週4件</div></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Veeam</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:43%;height:100%;background:#E24B4A;border-radius:3px"></div></div><div style="font-size:10px;color:#E24B4A;width:55px;text-align:right">+3件(+300%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週3件</div></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ゼロデイ</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:43%;height:100%;background:#566473;border-radius:3px"></div></div><div style="font-size:10px;color:#566473;width:55px;text-align:right">-3件(100%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週0件</div></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">脆弱性悪用</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:43%;height:100%;background:#E24B4A;border-radius:3px"></div></div><div style="font-size:10px;color:#E24B4A;width:55px;text-align:right">+3件(+300%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週3件</div></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">LLM</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:43%;height:100%;background:#E24B4A;border-radius:3px"></div></div><div style="font-size:10px;color:#E24B4A;width:55px;text-align:right">+3件(+100%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週6件</div></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">セキュリティアップデート</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:43%;height:100%;background:#566473;border-radius:3px"></div></div><div style="font-size:10px;color:#566473;width:55px;text-align:right">-3件(100%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週0件</div></div>
+  </section>
+
+  <section class="sec">
+    <h3 class="sec-title">来週の注目ポイント</h3>
+    <div style="background:#f2f6fa;border-left:3px solid #245d8655;padding:14px 18px;border-radius:4px;font-size:14px;line-height:1.85;color:#475361">バックアップ基盤やCI/CDサーバーの脆弱性悪用を受けたランサムウェア展開やサプライチェーン侵害の表面化が推測されます。また、自律型攻撃AIの活発化に伴い、MCPやCLIツールを介したコマンド実行をカーネル層で捕捉・遮断するEDR/XDRの検知ルール最適化への関心が高まる見通しです。</div>
+  </section>
+
+  <div class="actions">
+    <button onclick="navigator.clipboard.writeText('https://ayudle.github.io/ai-security-news/weekly/2026-12-07.html').then(function(){alert('URLをコピーしました')})" class="btn">URLをコピー</button>
+  </div>
+</div>
+
+<footer>
+  各記事の著作権は原著者・掲載メディアに帰属します。本サイトは要約・リンクのみ掲載しています。<br>
+  日本語要約・タグ・示唆はLLMにより自動生成されており、誤りや不正確な情報を含む可能性があります。重要な判断には必ず元記事をご確認ください。<br>
+  <p style="margin-top:4px">Powered by Gemini API + GitHub Actions</p>
+</footer>
+<script>
+document.querySelectorAll('.wr-toggle').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var expanded=btn.getAttribute('aria-expanded')==='true';
+    var list=document.getElementById(btn.getAttribute('aria-controls'));
+    expanded=!expanded;
+    btn.setAttribute('aria-expanded',expanded?'true':'false');
+    list.hidden=!expanded;
+    btn.textContent=btn.textContent.replace(
+      expanded?'を表示':'を非表示',
+      expanded?'を非表示':'を表示'
+    );
+  });
+});
+</script>
+</body>
+</html>
