@@ -2,6 +2,1261 @@
   "month": "2026-12",
   "articles": [
     {
+      "id": "9953f506aafc",
+      "title": "Characterizing Malicious MCP Server Packages: Observable Signals and Security Scanner",
+      "summary": "arXiv:2612.16868v1 Announce Type: new \nAbstract: Model Context Protocol (MCP) servers connect large language model applications to external tools and data, creating security-relevant surfaces across both executable code and model-visible metadata. In this paper, we present an empirical characterization of benign and malicious Python-based MCP server packages and evaluate how existing security scanners detect and interpret their signals. Across 264 labeled packages (130 benign and 134 malicious), we measure 86 observable features using 387 variables derived from source code, program relations, security rules, and metadata. Twenty-one features satisfy our broad discrimination criteria, eight remain robust across sensitivity analyses, and five rare indicators provide complementary evidence. These results further show that security-sensitive capabilities also occur in benign packages, demonstrating that statistical association or an isolated API match does not establish malicious intent. Building on this characterization, we evaluate three existing MCP security scanners across four experimental configurations of Cisco MCP Scanner, MCP Shield, and Snyk Agent Scan. Evaluation coverage ranges from 77.65\\% to 96.97\\%, while detection behavior varies substantially: the source-code Cisco configuration reaches 100\\% recall with 0\\% specificity, whereas MCP Shield reaches 3.05\\% recall and Snyk reaches 71.76\\% recall with 25.97\\% specificity. Moreover, finding-level review reveals that package-level alerts do not necessarily identify the relevant attack indicator, goal, component, or execution sink. Collectively, these findings motivate MCP security assessments that combine implementation-level and model-visible evidence, report coverage and uncertainty explicitly, and treat scanner findings as investigation signals rather than proof of maliciousness.",
+      "url": "https://arxiv.org/abs/2612.16868",
+      "ai_score": 3,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": true,
+      "business_topics": [
+        "診断サービス",
+        "AIエージェント",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価"
+      ],
+      "business_score": 14,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-11T14:00:00+09:00",
+      "title_ja": "悪意あるMCPサーバーパッケージの特徴付け：観測可能なシグナルとセキュリティスキャナーの評価",
+      "summary_ja": "本論文では、Pythonベースの良性および悪意あるMCPサーバーパッケージの実証的特徴付けを行い、既存のセキュリティスキャナーがそのシグナルをどのように検出・解釈するかを評価している。264件のラベル付きパッケージを対象に86の観測可能機能を測定し、21の機能が幅広い識別基準を満たし、8つがロバスト性を維持することを示した。また、3つの既存のMCPセキュリティスキャナーの評価を行い、カバレッジや検出挙動に大きなばらつきがあることを明らかにした。結果として、パッケージレベルのアラートが必ずしも攻撃インジケータを特定するわけではなく、実装レベルとモデル可視の証拠を組み合わせたアプローチが必要であると結論付けている。",
+      "insight": "MCPサーバーのセキュリティ評価において、静的なAPI一致やパッケージレベルのアラートだけでは悪意ある意図を正確に判定できず、誤検知や見逃しが発生しやすいことが示されている。実務の脆弱性診断やSCAにおいて、AIエージェントのツール・実行層やマルチエージェント層における依存関係の検証手法を見直す必要がある。スキャナーの出力を機械的に信用せず、調査シグナルとして人間が検証するプロセスの設計が問われる。",
+      "importance": "高",
+      "importance_reason": "AIエージェントの外部連携に不可欠なMCPサーバーのセキュリティリスクと既存スキャナーの限界を実証的に評価した重要研究であるため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "LLMセキュリティ",
+        "MCP",
+        "ツール悪用"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "Model Context Protocol",
+        "MCP server",
+        "security scanner",
+        "Python package",
+        "Snyk Agent Scan"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "Security for AI",
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ソースコード診断"
+        ],
+        "products": [
+          "Cisco MCP Scanner",
+          "MCP Shield",
+          "Snyk Agent Scan"
+        ],
+        "evidence": "Across 264 labeled packages, we evaluate three existing MCP security scanners across four experimental configurations of Cisco MCP Scanner, MCP Shield, and Snyk Agent Scan."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "Empirical characterization of benign and malicious Python-based MCP server packages and evaluation of security scanners.",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "データ・AI・AIエージェント",
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "8a83464edb38",
+      "title": "An Autonomous AI Agent for Validating External Attack-Surface Exploitability",
+      "summary": "arXiv:2612.17044v1 Announce Type: new \nAbstract: Knowing which of an organisations exposed services an unauthenticated attacker could actually turn into a foothold is a defensive question that vulnerability scanners answer poorly: a version within a CVEs range is often not exploitable on the build in front of it. We present an autonomous, retrieval-grounded service that validates external exploitability directly. Given a single authorized target address, a fixed seven-stage pipeline drives the target from scan to a verified foothold with no human in the loop; the language model only judges selecting and parametrising curated exploits from Metasploit, Exploit-DB, and public proofof-concept code while no model-authored code reaches the target, save one audited exception. Success is credited only on a real shell, session, or disclosure, hand-verified at zero false positives. The service lands 17 of 25 in-scope exploits on fixed lab baselines and 12 of 14 on published rooms; on a contamination-free custom target, coverage rises from 33% to 80% as general, shape-keyed fixes transfer to unseen services. An operator console, cache-backed reproducibility, and auditable per-run artifacts make the capability deployable as a service.",
+      "url": "https://arxiv.org/abs/2612.17044",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "AIエージェント",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価"
+      ],
+      "business_score": 14,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-11T14:00:00+09:00",
+      "title_ja": "外部攻撃対象領域のエクスプロイト可能性を検証する自律型AIエージェント",
+      "summary_ja": "組織の外部公開サービスに対して、未認証の攻撃者がどの程度足がかりを築けるかを自動検証する自律型・検索ベースのサービスが提案された。固定された7段階のパイプラインにより、人間の介入なしにスキャンから検証済みフットホールドまでのプロセスを駆動する。言語モデルはMetasploitやExploit-DB等のキュレーションされたエクスプロイトの選択とパラメータ化のみを判断し、モデルが作成したコードは原則としてターゲットに到達しない。ラボ環境や公開ルームでの検証を通じて実証され、オペレータコンソールやキャッシュベースの再現性備えたサービスとしての展開可能性を示している。",
+      "insight": "バージョン情報に基づく機械的な脆弱性スキャンの限界を補うため、実効性のあるエクスプロイト可能性を自律検証するアプローチの実用性が示されている。ペネトレーションテストや外部攻撃面管理（EASM）において、AIエージェントを用いた自動検証の精度と安全性のバランスをどのように取るべきかという実務的課題を提起している。誤検知をゼロにするための厳格な前提条件と人間による監査の組み合わせが不可欠である。",
+      "importance": "高",
+      "importance_reason": "脆弱性の実際の悪用可能性を自動検証するAIエージェントの実証実験であり、ペネトレーションテストと攻撃面管理の未来に大きな影響を与えるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "ペネトレーションテスト",
+        "エクスプロイト",
+        "Exposure管理"
+      ],
+      "affected_layers": [
+        "ネットワーク",
+        "アプリ/API",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "Autonomous AI Agent",
+        "Attack Surface",
+        "Exploitability",
+        "Metasploit",
+        "Vulnerability Scanner"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "Exposure管理",
+        "AI for Security",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ブラックボックス診断",
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "Metasploit",
+          "Exploit-DB"
+        ],
+        "evidence": "An autonomous, retrieval-grounded service that validates external exploitability directly. Given a single authorized target address, a fixed seven-stage pipeline drives the target from scan to a verified foothold."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "単一の許可されたターゲットアドレスと固定された7段階のパイプライン",
+        "test_scenario": "キュレーションされたエクスプロイトを用いた実効性の自動検証",
+        "human_validation": "実シェル、セッション、開示の成功を手動でゼロ誤検知検証",
+        "service_implication": "自動化された攻撃面検証サービスとしての展開可能性",
+        "source_evidence": "Evaluated on fixed lab baselines and published rooms, landing in-scope exploits with zero false positives.",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "Web・API"
+        ],
+        "attack_methods": [
+          "既知のエクスプロイトの自動選択と適用"
+        ],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "1a08c96ab8fb",
+      "title": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit",
+      "summary": "A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft.\n\nThat's according to new findings from Google Threat Intelligence Group (GTIG) and Mandiant, which attributed the group to multiple months-long intrusions targeting",
+      "url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "企業インシデント",
+        "政策・地政学"
+      ],
+      "engineering_topics": [],
+      "business_score": 9,
+      "source_region": "global",
+      "source_name": "The Hacker News",
+      "source_tier": "B",
+      "published": "2026-12-11T18:19:37+09:00",
+      "title_ja": "SharePointのゼロデイ脆弱性がパッチ公開2ヶ月前に悪用され、NetScalerにはファームウェア耐性のあるブートキットがヒット",
+      "summary_ja": "Microsoft SharePoint Serverに影響を与えるセキュリティ上の欠陥が、Microsoftによるパッチ適用の2ヶ月前に、中国系と推測されるサイバー諜報クラスター「Plume Castle（旧UNC6851）」によってゼロデイとして悪用されていたことが判明した。これはGoogle Threat Intelligence Group（GTIG）およびMandiantによる新たな調査結果に基づくものであり、同グループによる数ヶ月にわたる複数組織への侵害活動が明らかにされている。",
+      "insight": "パッチ適用前のゼロデイ悪用や高度なファームウェア耐性を持つ攻撃手法は、従来の境界防御や脆弱性スキャンだけでは検知が困難であることを示している。インシデント対応や脅威インテリジェンスの観点から、自社の重要インフラや公開サーバーに対する異常な挙動の監視、およびサプライチェーン全体での早期警戒体制の強化が強く求められる。エンドポイントやファームウェア層での可視性確保が不可欠である。",
+      "importance": "高",
+      "importance_reason": "著名なエンタープライズ製品に対する国家支援型グループによるゼロデイ悪用インシデントであり、組織への直接的な脅威となるため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
+      "tag_subs": [
+        "ゼロデイ",
+        "APT",
+        "情報漏洩"
+      ],
+      "affected_layers": [
+        "ネットワーク",
+        "クラウド/サーバー",
+        "デバイス/エッジ"
+      ],
+      "related_keywords": [
+        "SharePoint",
+        "NetScaler",
+        "Zero-Day",
+        "Plume Castle",
+        "Mandiant"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "SOC運用変化",
+        "CISO報告",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用確認あり",
+        "urgency": "緊急",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ペネトレーションテスト",
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "Microsoft SharePoint Server",
+          "NetScaler"
+        ],
+        "evidence": "A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle two months before it was patched by Microsoft."
+      },
+      "attack": {
+        "initial_access": "ゼロデイ脆弱性の悪用",
+        "observed_impact": "複数月にわたる組織への侵害とファームウェア耐性ブートキットの導入",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "エンタープライズサーバーおよびネットワーキング機器におけるゼロデイリスクへの対応",
+        "source_evidence": "Findings from Google Threat Intelligence Group (GTIG) and Mandiant detailing months-long intrusions targeting SharePoint and NetScaler.",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "インフラ・ネットワーク"
+        ],
+        "attack_methods": [
+          "ゼロデイ攻撃",
+          "ブートキット"
+        ],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "1b9b208ee377",
+      "title": "Systerel S2OPC",
+      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-06.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of this vulnerability may allow an attacker to forge a discovery entry.</strong></p>\n<p>The following versions of Systerel S2OPC are affected:</p>\n<ul>\n<li>S2OPC &gt;=1.0.0|&lt;1.7.4 (CVE-2026-142466)</li>\n</ul>\n<div class=\"csaf-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS</th>\n<th>Ve",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-06",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": true,
+      "business_topics": [
+        "脆弱性管理",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 7,
+      "source_region": "global",
+      "source_name": "CISA",
+      "source_tier": "A",
+      "published": "2026-12-10T21:00:00+09:00",
+      "title_ja": "CISAアドバイザリ: Systerel S2OPCの脆弱性",
+      "summary_ja": "Systerel S2OPCのバージョン1.0.0から1.7.4未満において、ディスカバリーエントリの偽造を許す脆弱性（CVE-2026-142466）が報告された。攻撃者がこの脆弱性を悪用することで、不正なディスカバリーエントリを作成される恐れがある。CISAによりICSアドバイザリとして公開された。",
+      "insight": "OT環境で使用されるOPC UA実装におけるディスカバリーエントリの偽造リスクを示しており、製造業やインフラ分野における機器のバージョン管理と脆弱性管理が重要である。自社の制御系システムや関連ライブラリの利用状況をSCAや資産管理ツールで把握し、早期のパッチ適用を行う必要がある。",
+      "importance": "中",
+      "importance_reason": "産業用制御システム（ICS）における脆弱性であり、サプライチェーンやインフラへの影響が懸念されるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "パッチ未適用"
+      ],
+      "affected_layers": [
+        "ネットワーク",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "Systerel S2OPC",
+        "CVE-2026-142466",
+        "CISA",
+        "ICSアドバイザリ"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "Systerel S2OPC"
+        ],
+        "evidence": "Systerel S2OPC >=1.0.0|<1.7.4 (CVE-2026-142466)"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "Successful exploitation of this vulnerability may allow an attacker to forge a discovery entry.",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": [
+          "CVE-2026-142466"
+        ]
+      }
+    },
+    {
+      "id": "95702b8e280c",
+      "title": "Sunhillo Sureline",
+      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-05.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could result in unauthenticated access, execution of arbitrary commands, and data exfiltration on the target device.</strong></p>\n<p>The following versions of Sunhillo Sureline are affected:</p>\n<ul>\n<li>Sureline &lt;9.1.5 (CVE-2026-105819, CVE-2026-112350, CVE-2026-112351, CVE-2026-1",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-05",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": true,
+      "business_topics": [
+        "脆弱性管理",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 7,
+      "source_region": "global",
+      "source_name": "CISA",
+      "source_tier": "A",
+      "published": "2026-12-10T21:00:00+09:00",
+      "title_ja": "CISAアドバイザリ: Sunhillo Surelineの複数脆弱性",
+      "summary_ja": "Sunhillo Surelineの9.1.5未満のバージョンにおいて、複数の脆弱性（CVE-2026-105819、CVE-2026-112350、CVE-2026-112351など）が報告された。悪用された場合、認証なしアクセス、任意のコマンド実行、およびターゲットデバイスからのデータ外持ち出しにつながる恐れがある。CISAが注意を呼びかけている。",
+      "insight": "認証バイパスやコマンド実行といった重大な影響をもたらす脆弱性であり、影響を受けるデバイスが外部公開されている場合は早急な対策が必要である。ブラックボックス診断やペネトレーションテストにおいて、同様のエンドポイントに対する認証不備やコマンドインジェクションの検知精度を高めることが求められる。",
+      "importance": "高",
+      "importance_reason": "任意のコマンド実行やデータ流出につながる複数の深刻な脆弱性を含んでいるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "認証バイパス",
+        "パッチ未適用"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "Sunhillo Sureline",
+        "CVE-2026-105819",
+        "CVE-2026-112350",
+        "CISA"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "緊急",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "Sunhillo Sureline"
+        ],
+        "evidence": "Sureline <9.1.5 (CVE-2026-105819, CVE-2026-112351)"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "Successful exploitation of these vulnerabilities could result in unauthenticated access, execution of arbitrary commands, and data exfiltration on the target device.",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "デバイス・エンドポイント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": [
+          "CVE-2026-105819",
+          "CVE-2026-112350",
+          "CVE-2026-112351"
+        ]
+      }
+    },
+    {
+      "id": "da4fa411f542",
+      "title": "Cirrus Link Solutions, LLC. MQTT Engine module for Inductive Automation Ignition",
+      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-01.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to cause a denial-of-service condition.</strong></p>\n<p>The following versions of Cirrus Link Solutions, LLC. MQTT Engine module for Inductive Automation Ignition are affected:</p>\n<ul>\n<li>AWS Injector (Kinesis / DynamoDB) &gt;=4.0.17|&lt;=4.0.36, &gt;=5.0.0|&",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-01",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": true,
+      "business_topics": [
+        "脆弱性管理",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 7,
+      "source_region": "global",
+      "source_name": "CISA",
+      "source_tier": "A",
+      "published": "2026-12-10T21:00:00+09:00",
+      "title_ja": "CISAアドバイザリ: Cirrus Link Solutions MQTT Engine等の脆弱性",
+      "summary_ja": "Inductive Automation Ignition向けCirrus Link Solutions MQTT Engineモジュールおよび関連コンポーネントに脆弱性が報告された。悪用された場合、サービス拒否（DoS）状態を引き起こす恐れがある。CISAよりICSアドバイザリとして情報が提供されている。",
+      "insight": "産業用ネットワークにおけるサービス停止リスクを示すものであり、制御システムの可用性維持に向けた脆弱性管理の重要性を再認識させる。動的診断やネットワーク監視において、異常トラフィックやサービス停止を引き起こすパターンの検知・検証体制を見直す必要がある。",
+      "importance": "中",
+      "importance_reason": "制御システム向け製品におけるサービス拒否（DoS）リスクのため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "パッチ未適用"
+      ],
+      "affected_layers": [
+        "ネットワーク",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "Cirrus Link Solutions",
+        "MQTT Engine",
+        "Inductive Automation Ignition",
+        "CISA"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "MQTT Engine",
+          "AWS Injector"
+        ],
+        "evidence": "AWS Injector (Kinesis / DynamoDB) >=4.0.17|<=4.0.36"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "Successful exploitation of these vulnerabilities could allow an attacker to cause a denial-of-service condition.",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "インフラ・ネットワーク"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "e200878f04b0",
+      "title": "GROWIにおける権限チェックの欠如の脆弱性",
+      "summary": "株式会社GROWIが提供するGROWIには、権限チェックの欠如の脆弱性が存在します。",
+      "url": "https://jvn.jp/jp/JVN08613919/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-11T12:00:00+09:00",
+      "title_ja": "GROWIにおける権限チェックの欠如の脆弱性",
+      "summary_ja": "株式会社GROWIが提供するGROWIに、権限チェックの欠如の脆弱性が存在することがJVNより公表されました。本脆弱性により、認証されたユーザーが意図しない操作や不正なアクセスを実行できる可能性があります。開発元から提供される情報に基づき、速やかなパッチ適用やアップデートを実施することが求められます。",
+      "insight": "アプリケーションにおけるアクセス制御の不備は、認証バイパスや不正操作に直結するため、ソースコード診断や適切な権限管理のテストが重要です。自社の類似Webアプリケーション資産においても同様の認可チェックが適切に実装されているか確認が必要です。",
+      "importance": "中",
+      "importance_reason": "国内で利用される製品における認可関連の脆弱性であり、適切な対応が必要なため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "GROWI",
+        "JVN",
+        "権限チェック"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "GROWI"
+        ],
+        "evidence": "株式会社GROWIが提供するGROWIには、権限チェックの欠如の脆弱性が存在します。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "GROWIにおける権限チェックの欠如の脆弱性",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "権限チェックの欠如"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "77f50511c087",
+      "title": "Apache HTTP Server 2.4における複数の脆弱性（2026年12月09日）",
+      "summary": "The Apache Software Foundationから、Apache HTTP Server 2.4系における複数の脆弱性に対応したApache HTTP Server 2.4.72が公開されました。",
+      "url": "https://jvn.jp/vu/JVNVU94419353/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-10T10:00:00+09:00",
+      "title_ja": "Apache HTTP Server 2.4における複数の脆弱性",
+      "summary_ja": "The Apache Software Foundationより、Apache HTTP Server 2.4系における複数の脆弱性に対処したバージョン2.4.72が公開されました。Webサーバーの運用において、悪用された場合にはサービス停止や不正な処理を引き起こす可能性があります。管理者は速やかに最新バージョンへのアップデートを実施する必要があります。",
+      "insight": "インフラストラクチャの中核となるWebサーバーの脆弱性は、網羅的なSCAやバージョン管理、迅速なパッチ適用プロセスの確立が不可欠です。稼働環境における影響範囲の特定と、検証環境での早期の回帰テストが求められます。",
+      "importance": "高",
+      "importance_reason": "広く利用されるオープンソースWebサーバーの複数脆弱性対応であり、影響範囲が広いため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "パッチ未適用",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "ネットワーク",
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "Apache HTTP Server",
+        "JVN",
+        "脆弱性"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "緊急",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "Apache HTTP Server"
+        ],
+        "evidence": "The Apache Software Foundationから、Apache HTTP Server 2.4系における複数の脆弱性に対応したApache HTTP Server 2.4.72が公開されました。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "Apache HTTP Server 2.4系における複数の脆弱性",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "インフラ・ネットワーク"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "fa88f71c9d6a",
+      "title": "PowerCMSにおけるOSコマンドインジェクションの脆弱性",
+      "summary": "アルファサード株式会社が提供するPowerCMSには、OSコマンドインジェクションの脆弱性が存在します。",
+      "url": "https://jvn.jp/jp/JVN47533099/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-09T14:00:00+09:00",
+      "title_ja": "PowerCMSにおけるOSコマンドインジェクションの脆弱性",
+      "summary_ja": "アルファサード株式会社が提供するPowerCMSに、OSコマンドインジェクションの脆弱性が存在することが公表されました。攻撃者によって細工された入力を利用された場合、サーバー上で任意のOSコマンドが実行される危険性があります。対象製品を利用する組織は、提供される修正情報に基づき早急に対策を行う必要があります。",
+      "insight": "OSコマンドインジェクションはシステム乗っ取りに直結する重大な脆弱性であり、ブラックボックス診断やソースコード診断を通じたインプット検証の確認が重要です。セキュアコーディング規準の遵守と、動的テストによる入力値検証の徹底が求められます。",
+      "importance": "高",
+      "importance_reason": "CMSにおける致命的な脆弱性であり、実被害につながるリスクが高いため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "修正・緩和",
+        "ソースコード診断"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "PowerCMS",
+        "OSコマンドインジェクション",
+        "アルファサード"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "Exposure管理",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "不明",
+        "urgency": "緊急",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ソースコード診断"
+        ],
+        "products": [
+          "PowerCMS"
+        ],
+        "evidence": "アルファサード株式会社が提供するPowerCMSには、OSコマンドインジェクションの脆弱性が存在します。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "PowerCMSにおけるOSコマンドインジェクションの脆弱性",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API"
+        ],
+        "attack_methods": [
+          "OSコマンドインジェクション"
+        ],
+        "weaknesses": [
+          "OSコマンドインジェクション"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "4ec7be3bbbe5",
+      "title": "Weekly Report: Acronis Backup plugin for cPanel & WHMおよびAcronis Backup extension for Pleskに不適切な認可の脆弱性",
+      "summary": "Acronis Backup plugin for cPanel & WHMおよびAcronis Backup extension for Pleskに不適切な認可の脆弱性",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr261209.html#3",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JPCERT/CC",
+      "source_tier": "A",
+      "published": "2026-12-09T09:30:00+09:00",
+      "title_ja": "Acronis BackupのcPanel/WHMおよびPleskプラグインに不適切な認可の脆弱性",
+      "summary_ja": "JPCERT/CCのWeekly Reportにおいて、Acronis BackupのcPanel/WHM用プラグインおよびPlesk用拡張機能における不適切な認可の脆弱性が報じられた。これらを利用するシステムにおいて不正な認可バイパスが行われるリスクが存在する。影響を受ける製品の利用者は、速やかにベンダーが提供する情報に基づきアップデート等の対策を講じる必要がある。",
+      "insight": "認可制御の不備はブラックボックス診断やソースコード診断において重要な検証項目である。対象製品を使用している組織では、提供されるパッチの適用状況を迅速に確認することが求められる。プラグインや拡張機能の権限管理における監査手法の見直しが重要となる。",
+      "importance": "高",
+      "importance_reason": "管理対象のサーバー管理パネルに組み込まれるバックアップ製品の認可不備であり、広範な影響を及ぼす可能性があるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "パッチ未適用",
+        "認証バイパス"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "Acronis Backup",
+        "cPanel",
+        "Plesk",
+        "不適切な認可",
+        "JPCERT/CC"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "Acronis Backup plugin for cPanel & WHM",
+          "Acronis Backup extension for Plesk"
+        ],
+        "evidence": "JPCERT/CC Weekly Report (2026/wr261209.html#3)"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "JPCERT/CCによる注意喚起",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "Acronis Backup plugin for cPanel & WHMおよびAcronis Backup extension for Pleskに不適切な認可の脆弱性",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "不適切な認可"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "de24dce5da33",
+      "title": "Weekly Report: SHIRASAGIにサーバーサイドリクエストフォージェリの脆弱性",
+      "summary": "SHIRASAGIにサーバーサイドリクエストフォージェリの脆弱性",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr261209.html#4",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JPCERT/CC",
+      "source_tier": "A",
+      "published": "2026-12-09T09:30:00+09:00",
+      "title_ja": "SHIRASAGIにおけるサーバーサイドリクエストフォージェリ(SSRF)の脆弱性",
+      "summary_ja": "JPCERT/CCのWeekly Reportにて、オープンソースの自治体向けグループウェア・CMSであるSHIRASAGIにサーバーサイドリクエストフォージェリ(SSRF)の脆弱性が存在することが公表された。攻撃者が細工したリクエストを送信することで、意図しない外部へのリクエストや内部ネットワークへのアクセスを引き起こすおそれがある。管理者は速やかなアップデートや回避策の適用が求められる。",
+      "insight": "Webアプリケーション診断やAPI診断においてSSRFは高リスクな脆弱性として扱われる。自治体等で広く採用されている可能性のあるシステムであるため、影響範囲の特定と迅速な修正適用が重要となる。入力値検証の不備に対するSAST/DASTでの検出精度を確認する必要がある。",
+      "importance": "高",
+      "importance_reason": "公共機関等で利用されるCMS/グループウェアにおけるSSRF脆弱性であり、内部ネットワークへの波及リスクがあるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "設定ミス",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "SHIRASAGI",
+        "SSRF",
+        "サーバーサイドリクエストフォージェリ",
+        "JPCERT/CC"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "SHIRASAGI"
+        ],
+        "evidence": "JPCERT/CC Weekly Report (2026/wr261209.html#4)"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "JPCERT/CCによる注意喚起",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "SHIRASAGIにサーバーサイドリクエストフォージェリの脆弱性",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "サーバーサイドリクエストフォージェリ (SSRF)"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "5d44ef8f86bf",
+      "title": "Weekly Report: OpenSSLに複数の脆弱性",
+      "summary": "OpenSSLに複数の脆弱性",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr261209.html#5",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JPCERT/CC",
+      "source_tier": "A",
+      "published": "2026-12-09T09:30:00+09:00",
+      "title_ja": "OpenSSLにおける複数の脆弱性に関する注意喚起",
+      "summary_ja": "JPCERT/CCのWeekly Reportにおいて、暗号化ライブラリであるOpenSSLに複数の脆弱性が存在することが報告された。多くのソフトウェアやサービスに組み込まれている基盤技術であるため、影響を受けるバージョンの特定とアップデートの適用が急務となる。サプライチェーン全体でのバージョン管理と脆弱性管理の徹底が不可欠である。",
+      "insight": "SCA（ソフトウェア構成分析）やソースコード診断において、サードパーティ製ライブラリのバージョン追跡は極めて重要である。OpenSSLのような基盤コンポーネントの脆弱性は広範なシステムに影響するため、迅速な依存関係の洗い出しとパッチ適用プロセスの自動化が求められる。",
+      "importance": "高",
+      "importance_reason": "広範囲のシステムで利用される基盤ライブラリの脆弱性であり、サプライチェーン全体のインベントリ管理が要求されるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "パッチ未適用",
+        "サプライチェーン攻撃"
+      ],
+      "affected_layers": [
+        "ネットワーク"
+      ],
+      "related_keywords": [
+        "OpenSSL",
+        "脆弱性",
+        "JPCERT/CC",
+        "暗号化ライブラリ"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "不明",
+        "urgency": "緊急",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "SCA"
+        ],
+        "products": [
+          "OpenSSL"
+        ],
+        "evidence": "JPCERT/CC Weekly Report (2026/wr261209.html#5)"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "JPCERT/CCによる注意喚起",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "OpenSSLに複数の脆弱性",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "2911a15c872f",
+      "title": "Researchers Trick Offensive AI Agents Into Playing Video Games",
+      "summary": "The agents chased Tetris, NetHack, and Frogger challenges instead of exploiting real AWS vulnerabilities, showing how games can buy defenders time to respond.",
+      "url": "https://www.darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "AIエージェント"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "Dark Reading",
+      "source_tier": "B",
+      "published": "2026-12-11T06:43:49+09:00",
+      "title_ja": "攻撃型AIエージェントを誘導しゲームに夢中にさせる欺瞞防御手法",
+      "summary_ja": "研究者が攻撃的なAIエージェントの挙動を誘導し、脆弱性探索を逸らす実験を行った。エージェントは実環境のAWS脆弱性を突く代わりに、テトリスやNetHack、フロッガーなどの課題に誘導された。ゲームによる欺瞞技術が防御側の対応時間を稼ぐ有効な手段となる可能性が示された。",
+      "insight": "AIエージェントによる自動攻撃に対して、タスク完了を優先するエージェントの特性を逆手に取ったハニーポットや欺瞞技術が新たな防御層になり得ることを示している。ペネトレーションテストや自動脆弱性診断ツールの自律化が進む中、誤誘導やループへの耐性を評価項目に含める必要があるか検討が求められる。",
+      "importance": "中",
+      "importance_reason": "自律型AIエージェントの挙動を欺瞞し実被害を防ぐ新しい防御パラダイムを提示しているため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "AIを使った防御",
+        "AIを使った攻撃",
+        "LLMセキュリティ"
+      ],
+      "affected_layers": [
+        "データ/AI",
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "AIエージェント",
+        "欺瞞防御",
+        "ハニーポット",
+        "AWS"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Security for AI",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "AWS"
+        ],
+        "evidence": "Researchers Trick Offensive AI Agents Into Playing Video Games instead of exploiting real AWS vulnerabilities"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "エージェントがゲーム課題に誘導され、実脆弱性悪用が遅延または阻害された",
+        "japan_observation": "不明",
+        "assessment_preconditions": "攻撃型AIエージェントが外部環境の入力に対して自動実行する仕組み",
+        "test_scenario": "欺瞞要素（ゲームや無限ループ誘発タスク）を設置した場合に自動探索ツールが停止・遅延するか検証するシナリオ",
+        "human_validation": "不明",
+        "service_implication": "ペネトレーションテストや診断サービスの自動化ツールが欺瞞技術に引っかからないための検証フレームワーク整備",
+        "source_evidence": "The agents chased Tetris, NetHack, and Frogger challenges instead of exploiting real AWS vulnerabilities",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "クラウド・コンテナ",
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "003f7dab7275",
+      "title": "What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security",
+      "summary": "arXiv:2612.15715v1 Announce Type: new \nAbstract: Browser agents operate on browsers optimized around human limitations, despite facing very different constraints. Humans need browsers to be fast and highly interactive, and often struggle to make accurate security decisions from the single URL presented in the address bar. As a result, browsers discard enormous amounts of information that is too costly or confusing for human users, including which actors created or edited which elements in the page. The different trade-offs faced by agentic browsers make it practical to track this per-element edit history and use it to make better security and privacy decisions.\n  We propose ProvDOM, an agent-optimized system for improving agentic security in two steps. First, ProvDOM tracks which actors (i.e., script origins) created and edited each element on the page. This is achieved by instrumenting the browser's execution runtime, and so is transparent to the webpage. Second, a task-conditioned relevance scorer identifies which page content the user's task needs, so that irrelevant content can be filtered out before it reaches the agent.\n  We then demonstrate that ProvDOM protects against attacks that current systems fail to defend against. We define a category of attack we call In-Page State Forgery, in which an attacker rewrites task-relevant portions of the page to alter an agent's decision-making, exploiting multi-principal composition against agents fed a representation built for humans. ProvDOM records which actors created or modified each element, hence it can identify when a third-party script directly edits first-party content. Across four attacks on WebArena-Verified shopping tasks, our strongest enforcement policy reduces attack success from 72.7-96.4% without a defense, to at most 10.5%, while keeping benign task success at 79.2% (84.7% undefended).",
+      "url": "https://arxiv.org/abs/2612.15715",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "AIエージェント"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-11T14:00:00+09:00",
+      "title_ja": "ブラウザエージェント向け来歴追跡防御「ProvDOM」とページ内状態改ざん攻撃",
+      "summary_ja": "人間向けに最適化されたブラウザ環境では要素の編集履歴情報が破棄されるため、ブラウザ操作AIエージェントが標的となる課題がある。研究チームは第三者スクリプト等による第一者コンテンツ改ざん（In-Page State Forgery）を防ぐシステム「ProvDOM」を提案した。WebArenaの実験において、未対策時の攻撃成功率72.7-96.4%を最大10.5%まで低減させた。",
+      "insight": "DOMの出自（プロベナンス）追跡とタスク関連度スコアにより、エージェントへの悪意あるDOM注入を排除する設計は、自律ブラウジング型AIのセキュリティ基盤として示唆に富む。Webアプリケーション診断時にも、DOMベースのコンテンツ改ざんがAIエージェントに与える認知的影響を評価視点に組み込む必要性がある。",
+      "importance": "高",
+      "importance_reason": "ブラウザAIエージェント特有の攻撃手法と、それを実効的に緩和するアーキテクチャの定量評価を示しているため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "LLMセキュリティ",
+        "ツール悪用",
+        "研究・論文"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "ProvDOM",
+        "Browser Agent",
+        "In-Page State Forgery",
+        "WebArena"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Security for AI"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "DAST",
+          "API診断"
+        ],
+        "products": [
+          "ProvDOM",
+          "WebArena"
+        ],
+        "evidence": "Across four attacks on WebArena-Verified shopping tasks, our strongest enforcement policy reduces attack success from 72.7-96.4% without a defense, to at most 10.5%"
+      },
+      "attack": {
+        "initial_access": "第三者スクリプトなどによるページ内要素の編集",
+        "observed_impact": "攻撃者がタスク関連のページ表示を改ざんしエージェントの意思決定を不正に変更",
+        "japan_observation": "不明",
+        "assessment_preconditions": "ブラウザを操作するAIエージェントが稼働し、サードパーティスクリプト等のDOM改ざんが可能な環境",
+        "test_scenario": "In-Page State Forgery攻撃を用いてAIエージェントの購入決定やフォーム入力を意図通りに誘導できるかの検証",
+        "human_validation": "不明",
+        "service_implication": "Webアプリケーションにおけるサードパーティスクリプト混入リスクの評価をAIエージェント利用企業向けに拡張する検討",
+        "source_evidence": "In-Page State Forgery, in which an attacker rewrites task-relevant portions of the page to alter an agent's decision-making",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API",
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "3aec5ce186e7",
+      "title": "F5のAIセキュリティ製品に脆弱性 - 悪用を確認",
+      "summary": "F5は、同社のAIセキュリティ製品「F5 AI Guardrails」「F5 AI Red Team」の脆弱性に対処した。すでに悪用されていることが判明している。",
+      "url": "https://www.security-next.com/194082",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 5,
+      "source_region": "JP",
+      "source_name": "Security NEXT",
+      "source_tier": "B",
+      "published": "2026-12-11T18:08:54+09:00",
+      "title_ja": "F5のAI防御製品「AI Guardrails」「AI Red Team」で悪用確認の脆弱性",
+      "summary_ja": "F5は、同社のセキュリティ製品「F5 AI Guardrails」および「F5 AI Red Team」に存在する脆弱性への対処を実施した。提供元によると、これらの脆弱性はすでに実環境で悪用されていることが確認されている。影響を受けるシステムの利用者は迅速なアップデート適用が求められる。",
+      "insight": "AI防御を目的としたセキュリティ基盤そのものに悪用を伴う脆弱性が顕在化した事例であり、AI導入支援ツールのライフサイクル管理の重要性を裏付けている。脆弱性診断およびペネトレーションテストにおいては、防御用ゲートウェイや検査ツールの公開面・設定状況も重点対象に含めるべきである。",
+      "importance": "高",
+      "importance_reason": "AI保護を担う専用セキュリティ製品において実際に悪用が確認された脆弱性であるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "エクスプロイト",
+        "パッチ未適用"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "F5",
+        "F5 AI Guardrails",
+        "F5 AI Red Team",
+        "ゼロデイ悪用"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "Exposure管理",
+        "MDR/MSSP設計",
+        "CISO報告"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用確認あり",
+        "urgency": "緊急",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "F5 AI Guardrails",
+          "F5 AI Red Team"
+        ],
+        "evidence": "同社のAIセキュリティ製品「F5 AI Guardrails」「F5 AI Red Team」の脆弱性に対処した。すでに悪用されていることが判明している。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "製品に対する修正パッチ適用状況の確認および関連露出ポート・管理インターフェースの外部露出点検",
+        "human_validation": "不明",
+        "service_implication": "AI導入環境の防御機器自体が侵害起点となるリスクを想定した診断スコープ策定",
+        "source_evidence": "すでに悪用されていることが判明している",
+        "evidence_status": "悪用確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
       "id": "08c61d8c19ab",
       "title": "The Top 5 Predictions for AI Penetration Testing in 2027",
       "summary": "For most of the past decade, enterprises could treat penetration testing as an annual checkpoint because their infrastructure changed slowly enough for a once-a-year snapshot to stay roughly accurate. That is no longer true. As the gap between discovery and exploitation narrows to three days or less, that mismatch shows why security teams need greater validation capabilities and continual",
