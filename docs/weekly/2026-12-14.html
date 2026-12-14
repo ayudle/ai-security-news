@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>週次レポート 12/07〜12/14 | Cyber Defense Notes</title>
+<meta name="description" content="Cyber Defense Notes 週次レポート（12/07〜12/14）。106件の記事を分析したSOC/CDC設計実務者向けダイジェスト。">
+<meta property="og:title" content="Cyber Defense Notes 週次レポート 12/07〜12/14">
+<meta property="og:description" content="今週はMicrosoft IISの未認証脆弱性（NemesIIS）や主要な境界・管理アプライアンス（FortiManager、F5 BIG-IP、PAN-OS）に対する悪用が相次ぎ、侵害後のシークレット探索に自律型AIフレームワーク（ART">
+<meta property="og:url" content="https://ayudle.github.io/ai-security-news/weekly/2026-12-14.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ayudle.github.io/ai-security-news/og-image.png">
+<link rel="canonical" href="https://ayudle.github.io/ai-security-news/weekly/2026-12-14.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+:root{--bg:#ffffff;--text:#202830;--dim:#566473;--border:#d9dfe5;--accent:#245d86;--card:#f6f7f8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+header{border-bottom:1px solid var(--border);padding:16px 24px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.logo{font-size:18px;font-weight:700}
+.back{display:inline-block;padding:8px 16px;margin:16px 24px;color:var(--accent);text-decoration:none;font-size:13px}
+.back:hover{text-decoration:underline}
+.wp{max-width:720px;margin:0 auto;padding:16px 24px 60px}
+.wp-head{border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:24px}
+.wp-period{font-size:12px;color:var(--dim);margin-bottom:6px}
+.wp-title{font-size:22px;font-weight:700;color:#202830;line-height:1.4}
+.wp-meta{font-size:11px;color:var(--dim);margin-top:8px}
+.sec{margin-bottom:32px}
+.sec-title{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.btn{display:inline-block;padding:10px 16px;border-radius:4px;text-decoration:none;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:inherit;background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn:hover{border-color:var(--accent)}
+footer{text-align:center;font-size:10px;color:var(--dim);padding:20px;border-top:1px solid var(--border);margin-top:16px}
+.wr-topic{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.wr-topic-title{font-size:14px;font-weight:600;color:#202830;margin-bottom:6px}
+.wr-topic-summary{font-size:13px;color:#566473;line-height:1.7;margin-bottom:4px}
+.wr-toggle{display:inline-block;margin-top:10px;padding:5px 10px;background:none;border:1px solid var(--border);border-radius:6px;color:var(--accent);font-size:12px;cursor:pointer;font-family:inherit}
+.wr-toggle:hover{border-color:var(--accent)}
+.wr-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wr-refs{margin-top:8px}
+.wr-refs-open{margin-top:10px}
+.wr-ref{display:block;text-decoration:none;padding:5px 0;border-top:1px solid #d9dfe5}
+.wr-ref-title{font-size:12px;color:#245d86}
+.wr-ref-meta{font-size:10px;color:#566473;margin-left:8px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KV7Q7SQKZX"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KV7Q7SQKZX');
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header>
+  <a href="/ai-security-news/" style="text-decoration:none;color:inherit">
+    <div class="logo">Cyber Defense Notes</div>
+  </a>
+</header>
+
+<a href="/ai-security-news/#weekly" class="back">← 週次レポート一覧に戻る</a>
+
+<nav style="padding:8px 24px 10px;border-bottom:1px solid #d9dfe5;display:flex;flex-wrap:wrap;gap:16px;font-size:12px">
+  <a href="/ai-security-news/#today"   style="color:#245d86;text-decoration:none">本日のニュース</a>
+  <a href="/ai-security-news/#trend"   style="color:#245d86;text-decoration:none">攻撃・インシデント動向</a>
+  <a href="/ai-security-news/#archive" style="color:#245d86;text-decoration:none">記事検索</a>
+  <a href="/ai-security-news/#weekly"  style="color:#245d86;text-decoration:none">週次レポート一覧</a>
+</nav>
+
+<div class="wp">
+  <div class="wp-head">
+    <div class="wp-period">週次レポート</div>
+    <h1 class="wp-title">週次ダイジェスト</h1>
+    <div class="wp-meta">12/07〜12/14（106件の記事を分析）</div>
+  </div>
+
+  <section class="sec">
+    <h3 class="sec-title">エグゼクティブサマリー</h3>
+    <div style="background:#f2f6fa;border-left:3px solid #245d86;padding:14px 18px;border-radius:4px;font-size:14px;line-height:1.85;color:#202830">今週はMicrosoft IISの未認証脆弱性（NemesIIS）や主要な境界・管理アプライアンス（FortiManager、F5 BIG-IP、PAN-OS）に対する悪用が相次ぎ、侵害後のシークレット探索に自律型AIフレームワーク（ARTEX）が実戦投入されるなど、攻撃プロセスの自動化と高速化が観測された。同時に、ARTEX自体の脆弱性を突くArtexPotやエージェント誘導型欺瞞技術の研究が進み、自律探索ループそのものを阻害する新たな防御アプローチの可能性が示唆されている。一方で、文字コード解釈差を突いたLLMガードレール回避（PoisonedChar）や悪意あるMCPサーバーの流通など、AI連携基盤自体の入力検証と依存関係の脆弱性が顕在化した。SOC/MDR運用においては、シグネチャ監視だけでなく、インメモリ実行や窃取された鍵情報を悪用した横展開の捕捉、ならびにAI実行基盤を信頼境界外とみなすアーキテクチャ再設計が急務である。</div>
+  </section>
+
+  <section class="sec">
+    <h3 class="sec-title">今週の重要トピック TOP3</h3>
+    <div class="wr-topic"><div class="wr-topic-title">攻撃型AIエージェントの台頭と欺瞞防御</div><div class="wr-topic-summary">IIS脆弱性侵害後のシークレット探索にAIフレームワークARTEXが悪用されるなど、攻撃チェーンの自動化が現実の脅威となっています。これに対し、エージェントの目的指向性を逆手に取ってリソースを浪費させるハニーポット（ArtexPot）や欺瞞防御が提示されており、SOC/MDR側も自律探索特有の挙動を検知・誘導する技術検証が求められます。</div><button class="wr-toggle" aria-expanded="false" aria-controls="wr-refs-0">関連ニュース 4件を表示</button><div class="wr-refs" id="wr-refs-0" hidden><a href="../article/13ea3e675177.html" class="wr-ref"><span class="wr-ref-title">→ 攻撃者がASP.NETのNemesIIS脆弱性を悪用しAIフレームワーク「ARTEX」でシークレットを探索</span><span class="wr-ref-meta">The Hacker News / 2026-12-12</span></a><a href="../article/852cc5b16f35.html" class="wr-ref"><span class="wr-ref-title">→ AIエージェントを用いた.NET Framework脆弱性（CVE-2026-142748）の悪用事例</span><span class="wr-ref-meta">JPCERT/CC 分析 / 2026-12-14</span></a><a href="../article/3e58bd171863.html" class="wr-ref"><span class="wr-ref-title">→ AIペネトレーションテストフレームワークARTEXの脆弱性を逆手に取るハニーポット「ArtexPot」が登場</span><span class="wr-ref-meta">Bleeping Computer / 2026-12-07</span></a><a href="../article/1b32cee26481.html" class="wr-ref"><span class="wr-ref-title">→ AI自律型攻撃フレームワーク「ARTEX」によるサイバー攻撃の加速と防御の課題</span><span class="wr-ref-meta">Microsoft Security / 2026-12-12</span></a></div></div><div class="wr-topic"><div class="wr-topic-title">境界・管理基盤の未認証悪用と鍵窃取</div><div class="wr-topic-summary">Microsoft IIS、FortiManager、F5 BIG-IP、PAN-OSなど境界および管理プレーンでの悪用確認済み脆弱性が集中しました。攻撃者がパッチ適用前に認証情報やASP.NETマシンキーを窃取している懸念があるため、単なる修正パッチ適用に留まらず、鍵のローテーションと過去ログに対する遡及的侵害調査（IoCハンティング）が不可欠です。</div><button class="wr-toggle" aria-expanded="false" aria-controls="wr-refs-1">関連ニュース 5件を表示</button><div class="wr-refs" id="wr-refs-1" hidden><a href="../article/10c3ca699820.html" class="wr-ref"><span class="wr-ref-title">→ Microsoft IISおよびASP.NETに悪用確認済みの深刻な未認証脆弱性「NemesIIS」</span><span class="wr-ref-meta">Palo Alto Unit 42 / 2026-12-12</span></a><a href="../article/2602a41fbe85.html" class="wr-ref"><span class="wr-ref-title">→ Microsoftが警告するASP.NETおよびIISの重大な脆弱性と悪用実態</span><span class="wr-ref-meta">Microsoft Security / 2026-12-12</span></a><a href="../article/a3db76767a68.html" class="wr-ref"><span class="wr-ref-title">→ F5「BIG-IP APM」に深刻な脆弱性、すでに悪用を確認</span><span class="wr-ref-meta">Security NEXT / 2026-12-11</span></a><a href="../article/9dd9fdfc21bc.html" class="wr-ref"><span class="wr-ref-title">→ Fortinetの「FortiManager」「FortiAnalyzer」に複数脆弱性、一部で悪用を確認</span><span class="wr-ref-meta">Security NEXT / 2026-12-11</span></a><a href="../article/0e47177d64a3.html" class="wr-ref"><span class="wr-ref-title">→ PAN-OSに複数の脆弱性、未認証での悪用も確認され修正版を提供開始</span><span class="wr-ref-meta">Security NEXT / 2026-12-11</span></a></div></div><div class="wr-topic"><div class="wr-topic-title">AI基盤・MCP環境の入力検証と依存性評価</div><div class="wr-topic-summary">文字コード処理の差異を突いて入力ガードレールを迂回するPoisonedChar攻撃や、悪意あるMCPサーバーパッケージの検知限界が明らかになりました。AI防御ツールやエージェント連携層の信頼性を盲信せず、API入力の前処理正規化と調査シグナルに基づく人間の監査プロセスを確立する必要があります。</div><button class="wr-toggle" aria-expanded="false" aria-controls="wr-refs-2">関連ニュース 4件を表示</button><div class="wr-refs" id="wr-refs-2" hidden><a href="../article/637d6984186d.html" class="wr-ref"><span class="wr-ref-title">→ 文字コード処理の差異を悪用したLLMパイプラインに対するスマーグリング攻撃（PoisonedChar）</span><span class="wr-ref-meta">arXiv cs.CR / 2026-12-08</span></a><a href="../article/9953f506aafc.html" class="wr-ref"><span class="wr-ref-title">→ 悪意あるMCPサーバーパッケージの特徴付け：観測可能なシグナルとセキュリティスキャナーの評価</span><span class="wr-ref-meta">arXiv cs.CR / 2026-12-11</span></a><a href="../article/3aec5ce186e7.html" class="wr-ref"><span class="wr-ref-title">→ F5のAI防御製品「AI Guardrails」「AI Red Team」で悪用確認の脆弱性</span><span class="wr-ref-meta">Security NEXT / 2026-12-11</span></a><a href="../article/f9c9f790c3e7.html" class="wr-ref"><span class="wr-ref-title">→ 今週のセキュリティ動向まとめ：Exchangeゼロデイから偽MCPサーバーまで</span><span class="wr-ref-meta">The Hacker News / 2026-12-08</span></a></div></div>
+  </section>
+
+  <section class="sec">
+    <h3 class="sec-title">6階層別 今週のトレンド</h3>
+    <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #d9dfe5;align-items:flex-start"><div style="min-width:90px;font-size:11px;font-weight:700;color:#639922;padding-top:2px;flex-shrink:0">デバイス/エッジ</div><div style="font-size:13px;color:#566473;line-height:1.65">東芝テック製複合機の設定不備やキーエンス製ツールのメモリ不備、航空計器・太陽光ロガー等の組込・OT機器でコード実行や認証不備が報告され、内部機器に対する構成監査と分離制御が求められている。</div></div><div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #d9dfe5;align-items:flex-start"><div style="min-width:90px;font-size:11px;font-weight:700;color:#245d86;padding-top:2px;flex-shrink:0">ネットワーク</div><div style="font-size:13px;color:#566473;line-height:1.65">FortiManagerやPAN-OS、Unboundにおける未認証悪用やDoS脆弱性が報告され、管理プレーンのアクセス制限徹底と異常トラフィック急増に対する監視閾値の再点検が必要となっている。</div></div><div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #d9dfe5;align-items:flex-start"><div style="min-width:90px;font-size:11px;font-weight:700;color:#1D9E75;padding-top:2px;flex-shrink:0">クラウド/サーバー</div><div style="font-size:13px;color:#566473;line-height:1.65">Microsoft IIS（NemesIIS）やAzure API Managementでの深刻な悪用が確認され、パッチ適用のみならずマシンキーのローテーションや過去ログへの遡及調査が重要課題となっている。</div></div><div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #d9dfe5;align-items:flex-start"><div style="min-width:90px;font-size:11px;font-weight:700;color:#BA7517;padding-top:2px;flex-shrink:0">アプリ/API</div><div style="font-size:13px;color:#566473;line-height:1.65">GitLabの認可不備やorjsonライブラリの未修正バッファオーバーフローなど、CI/CD環境や高速処理基盤における依存関係の脆弱性が相次ぎ、SCAとパイプライン権限監査の強化が急務である。</div></div><div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #d9dfe5;align-items:flex-start"><div style="min-width:90px;font-size:11px;font-weight:700;color:#7F77DD;padding-top:2px;flex-shrink:0">データ/AI</div><div style="font-size:13px;color:#566473;line-height:1.65">文字コード差異によるガードレール回避（PoisonedChar）やMCPパッケージ偽装、視覚的ダイアグラムを用いたプロンプトインジェクションが報告され、入力正規化とモデル推論層の多層検証が問われている。</div></div><div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #d9dfe5;align-items:flex-start"><div style="min-width:90px;font-size:11px;font-weight:700;color:#566473;padding-top:2px;flex-shrink:0">ガバナンス/規制</div><div style="font-size:13px;color:#566473;line-height:1.65">EUサイバーレジリエンス法（CRA）におけるトップレベルSBOMの限界や、決済代行・第三者ベンダー侵害に起因するデータ漏洩が発生し、サプライチェーン依存リスクと復旧時間（BCP）の評価が見直されている。</div></div>
+  </section>
+
+  <section class="sec">
+    <h3 class="sec-title">キーワード変動（先週比）</h3>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">CISA</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:100%;height:100%;background:#E24B4A;border-radius:3px"></div></div><div style="font-size:10px;color:#E24B4A;width:55px;text-align:right">+6件(+67%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週15件</div></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Microsoft</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:83%;height:100%;background:#E24B4A;border-radius:3px"></div></div><div style="font-size:10px;color:#E24B4A;width:55px;text-align:right">+5件(+500%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週5件</div></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">JPCERT/CC</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:83%;height:100%;background:#E24B4A;border-radius:3px"></div></div><div style="font-size:10px;color:#E24B4A;width:55px;text-align:right">+5件(+100%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週10件</div></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">LLM</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:83%;height:100%;background:#566473;border-radius:3px"></div></div><div style="font-size:10px;color:#566473;width:55px;text-align:right">-5件(83%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週1件</div></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">CVE-2026-142748</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:67%;height:100%;background:#E24B4A;border-radius:3px"></div></div><div style="font-size:10px;color:#E24B4A;width:55px;text-align:right">+4件(+400%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週4件</div></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Movable Type</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:67%;height:100%;background:#566473;border-radius:3px"></div></div><div style="font-size:10px;color:#566473;width:55px;text-align:right">-4件(100%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週0件</div></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">JVN</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:67%;height:100%;background:#E24B4A;border-radius:3px"></div></div><div style="font-size:10px;color:#E24B4A;width:55px;text-align:right">+4件(+50%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週12件</div></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:80px;font-size:11px;color:#202830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Weekly Report</div><div style="flex:1;height:5px;background:#d9dfe5;border-radius:3px;overflow:hidden"><div style="width:67%;height:100%;background:#566473;border-radius:3px"></div></div><div style="font-size:10px;color:#566473;width:55px;text-align:right">-4件(100%)</div><div style="font-size:10px;color:#566473;width:40px;text-align:right">今週0件</div></div>
+  </section>
+
+  <section class="sec">
+    <h3 class="sec-title">来週の注目ポイント</h3>
+    <div style="background:#f2f6fa;border-left:3px solid #245d8655;padding:14px 18px;border-radius:4px;font-size:14px;line-height:1.85;color:#475361">NemesIISや境界管理機器の脆弱性悪用により窃取された認証情報・秘密鍵を用いた、インメモリでの潜伏および不正APIアクセスが活発化すると予測されます。SOC/MDRチームは、署名済みトークンの不正利用やC#の動的コンパイル実行（ShadowWraith等の手口）を念頭に置いた振る舞い監視を強化すべきです。また、ARTEXをはじめとする自律型攻撃フレームワークの拡散に備え、AIエージェントの探索トラフィックを捕捉・遅延させる欺瞞ルールの初期設計に着手することが推奨されます。</div>
+  </section>
+
+  <div class="actions">
+    <button onclick="navigator.clipboard.writeText('https://ayudle.github.io/ai-security-news/weekly/2026-12-14.html').then(function(){alert('URLをコピーしました')})" class="btn">URLをコピー</button>
+  </div>
+</div>
+
+<footer>
+  各記事の著作権は原著者・掲載メディアに帰属します。本サイトは要約・リンクのみ掲載しています。<br>
+  日本語要約・タグ・示唆はLLMにより自動生成されており、誤りや不正確な情報を含む可能性があります。重要な判断には必ず元記事をご確認ください。<br>
+  <p style="margin-top:4px">Powered by Gemini API + GitHub Actions</p>
+</footer>
+<script>
+document.querySelectorAll('.wr-toggle').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var expanded=btn.getAttribute('aria-expanded')==='true';
+    var list=document.getElementById(btn.getAttribute('aria-controls'));
+    expanded=!expanded;
+    btn.setAttribute('aria-expanded',expanded?'true':'false');
+    list.hidden=!expanded;
+    btn.textContent=btn.textContent.replace(
+      expanded?'を表示':'を非表示',
+      expanded?'を非表示':'を表示'
+    );
+  });
+});
+</script>
+</body>
+</html>

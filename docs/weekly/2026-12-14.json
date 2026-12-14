@@ -1,0 +1,141 @@
+{
+  "executive_summary": "今週はMicrosoft IISの未認証脆弱性（NemesIIS）や主要な境界・管理アプライアンス（FortiManager、F5 BIG-IP、PAN-OS）に対する悪用が相次ぎ、侵害後のシークレット探索に自律型AIフレームワーク（ARTEX）が実戦投入されるなど、攻撃プロセスの自動化と高速化が観測された。同時に、ARTEX自体の脆弱性を突くArtexPotやエージェント誘導型欺瞞技術の研究が進み、自律探索ループそのものを阻害する新たな防御アプローチの可能性が示唆されている。一方で、文字コード解釈差を突いたLLMガードレール回避（PoisonedChar）や悪意あるMCPサーバーの流通など、AI連携基盤自体の入力検証と依存関係の脆弱性が顕在化した。SOC/MDR運用においては、シグネチャ監視だけでなく、インメモリ実行や窃取された鍵情報を悪用した横展開の捕捉、ならびにAI実行基盤を信頼境界外とみなすアーキテクチャ再設計が急務である。",
+  "top_topics": [
+    {
+      "title": "攻撃型AIエージェントの台頭と欺瞞防御",
+      "summary": "IIS脆弱性侵害後のシークレット探索にAIフレームワークARTEXが悪用されるなど、攻撃チェーンの自動化が現実の脅威となっています。これに対し、エージェントの目的指向性を逆手に取ってリソースを浪費させるハニーポット（ArtexPot）や欺瞞防御が提示されており、SOC/MDR側も自律探索特有の挙動を検知・誘導する技術検証が求められます。",
+      "article_ids": [
+        "13ea3e675177",
+        "852cc5b16f35",
+        "3e58bd171863",
+        "1b32cee26481"
+      ]
+    },
+    {
+      "title": "境界・管理基盤の未認証悪用と鍵窃取",
+      "summary": "Microsoft IIS、FortiManager、F5 BIG-IP、PAN-OSなど境界および管理プレーンでの悪用確認済み脆弱性が集中しました。攻撃者がパッチ適用前に認証情報やASP.NETマシンキーを窃取している懸念があるため、単なる修正パッチ適用に留まらず、鍵のローテーションと過去ログに対する遡及的侵害調査（IoCハンティング）が不可欠です。",
+      "article_ids": [
+        "10c3ca699820",
+        "2602a41fbe85",
+        "a3db76767a68",
+        "9dd9fdfc21bc",
+        "0e47177d64a3"
+      ]
+    },
+    {
+      "title": "AI基盤・MCP環境の入力検証と依存性評価",
+      "summary": "文字コード処理の差異を突いて入力ガードレールを迂回するPoisonedChar攻撃や、悪意あるMCPサーバーパッケージの検知限界が明らかになりました。AI防御ツールやエージェント連携層の信頼性を盲信せず、API入力の前処理正規化と調査シグナルに基づく人間の監査プロセスを確立する必要があります。",
+      "article_ids": [
+        "637d6984186d",
+        "9953f506aafc",
+        "3aec5ce186e7",
+        "f9c9f790c3e7"
+      ]
+    }
+  ],
+  "layer_trends": [
+    {
+      "layer_name": "デバイス/エッジ",
+      "trend_text": "東芝テック製複合機の設定不備やキーエンス製ツールのメモリ不備、航空計器・太陽光ロガー等の組込・OT機器でコード実行や認証不備が報告され、内部機器に対する構成監査と分離制御が求められている。"
+    },
+    {
+      "layer_name": "ネットワーク",
+      "trend_text": "FortiManagerやPAN-OS、Unboundにおける未認証悪用やDoS脆弱性が報告され、管理プレーンのアクセス制限徹底と異常トラフィック急増に対する監視閾値の再点検が必要となっている。"
+    },
+    {
+      "layer_name": "クラウド/サーバー",
+      "trend_text": "Microsoft IIS（NemesIIS）やAzure API Managementでの深刻な悪用が確認され、パッチ適用のみならずマシンキーのローテーションや過去ログへの遡及調査が重要課題となっている。"
+    },
+    {
+      "layer_name": "アプリ/API",
+      "trend_text": "GitLabの認可不備やorjsonライブラリの未修正バッファオーバーフローなど、CI/CD環境や高速処理基盤における依存関係の脆弱性が相次ぎ、SCAとパイプライン権限監査の強化が急務である。"
+    },
+    {
+      "layer_name": "データ/AI",
+      "trend_text": "文字コード差異によるガードレール回避（PoisonedChar）やMCPパッケージ偽装、視覚的ダイアグラムを用いたプロンプトインジェクションが報告され、入力正規化とモデル推論層の多層検証が問われている。"
+    },
+    {
+      "layer_name": "ガバナンス/規制",
+      "trend_text": "EUサイバーレジリエンス法（CRA）におけるトップレベルSBOMの限界や、決済代行・第三者ベンダー侵害に起因するデータ漏洩が発生し、サプライチェーン依存リスクと復旧時間（BCP）の評価が見直されている。"
+    }
+  ],
+  "next_week_outlook": "NemesIISや境界管理機器の脆弱性悪用により窃取された認証情報・秘密鍵を用いた、インメモリでの潜伏および不正APIアクセスが活発化すると予測されます。SOC/MDRチームは、署名済みトークンの不正利用やC#の動的コンパイル実行（ShadowWraith等の手口）を念頭に置いた振る舞い監視を強化すべきです。また、ARTEXをはじめとする自律型攻撃フレームワークの拡散に備え、AIエージェントの探索トラフィックを捕捉・遅延させる欺瞞ルールの初期設計に着手することが推奨されます。",
+  "period": {
+    "start": "2026-12-07",
+    "end": "2026-12-14"
+  },
+  "total_articles": 106,
+  "keyword_changes": [
+    {
+      "keyword": "CISA",
+      "this_week_count": 15,
+      "last_week_count": 9,
+      "change": 6,
+      "change_pct": 67
+    },
+    {
+      "keyword": "Microsoft",
+      "this_week_count": 5,
+      "last_week_count": 0,
+      "change": 5,
+      "change_pct": 500
+    },
+    {
+      "keyword": "JPCERT/CC",
+      "this_week_count": 10,
+      "last_week_count": 5,
+      "change": 5,
+      "change_pct": 100
+    },
+    {
+      "keyword": "LLM",
+      "this_week_count": 1,
+      "last_week_count": 6,
+      "change": -5,
+      "change_pct": -83
+    },
+    {
+      "keyword": "CVE-2026-142748",
+      "this_week_count": 4,
+      "last_week_count": 0,
+      "change": 4,
+      "change_pct": 400
+    },
+    {
+      "keyword": "Movable Type",
+      "this_week_count": 0,
+      "last_week_count": 4,
+      "change": -4,
+      "change_pct": -100
+    },
+    {
+      "keyword": "JVN",
+      "this_week_count": 12,
+      "last_week_count": 8,
+      "change": 4,
+      "change_pct": 50
+    },
+    {
+      "keyword": "Weekly Report",
+      "this_week_count": 0,
+      "last_week_count": 4,
+      "change": -4,
+      "change_pct": -100
+    },
+    {
+      "keyword": "AIエージェント",
+      "this_week_count": 4,
+      "last_week_count": 7,
+      "change": -3,
+      "change_pct": -43
+    },
+    {
+      "keyword": "個人情報流出",
+      "this_week_count": 1,
+      "last_week_count": 4,
+      "change": -3,
+      "change_pct": -75
+    }
+  ],
+  "generated_at": "2026-12-14T18:50:15.611274+09:00"
+}
