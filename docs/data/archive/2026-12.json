@@ -2,6 +2,1255 @@
   "month": "2026-12",
   "articles": [
     {
+      "id": "8b3fec335cf8",
+      "title": "VulDelta: Difference-Centric Pairwise Vulnerability Detection via Joint Role Attribution",
+      "summary": "arXiv:2612.23102v1 Announce Type: new \nAbstract: Paired vulnerability detection asks which of two highly similar code snippets is vulnerable andwhich ispatched.Existing detectors fail for three reasons:independent scoring causes label collapse on near-identical code, identical code bulk dilutes the few decisive lines, and knowledge retrieval often serves asalabel shortcut rather than directional evidence. We present Vul Delta, a difference-centric framework that formulates paired detection as joint role attribution. Vul Delta resolves these issues via one decision structure and two support-ing representations:a symmetric four-way hypothesis space for joint role attribution, a difference-centric profile (diff, bilateral behaviors, and shared context), and a two-layer knowledge graph for symmetric evidence retrieval. On the Prime Vul benchmark, Vul Delta achieves 84.60% pair accuracy: +12.9 pp over a single joint-prompt baseline (C1: 71.72%) and +64.4pp over retrieval-and debate-basedpaired detectors (Vul-RAGand Vul Trial: 20.23%each), at 6.7x token cost. Ablations confirm joint attribution as the dominant, sta-tistically significant gain. Error analysis reveals that 97.0% of remaining errors are direction reversals, pinpointing directional security semantics as the next frontier.",
+      "url": "https://arxiv.org/abs/2612.23102",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価",
+        "評価基盤・データセット"
+      ],
+      "business_score": 12,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-16T14:00:00+09:00",
+      "title_ja": "VulDelta: 差分中心の共同役割帰属によるペアコード脆弱性検出フレームワーク",
+      "summary_ja": "類似する修正前後のコードにおいてどちらが脆弱かを判定するタスクでは、独立評価による同一判定や重要行の埋没が課題となっていた。本論文は差分、双方向挙動、共有コンテキストを重視し、4方向の仮説空間と2層知識グラフを用いて判定するVulDeltaを提案している。PrimeVulベンチマークにおいて84.60%のペア精度を達成し既存手法を大幅に上回ったが、誤分類の97%は脆弱・修正の方向性の誤認であることが示された。",
+      "insight": "SASTやAIコードレビューにおいて、修正差分が脆弱性を解消したかを評価する再診断プロセスの自動化への寄与が期待されます。一方で、高精度化しても残存エラーの多くが「どちらが安全か」という方向性の誤判定である点は、人間の検証やテストコードによる動作確認が依然として不可欠であることを示唆しています。静的解析パイプラインに組み込む際、安全判定の逆転リスクを前提とした二重チェック機構をどう設計するかが論点となります。",
+      "importance": "中",
+      "importance_reason": "ソースコード診断および再診断におけるAI活用の精度向上と、その構造的限界を具体的に検証しているため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "SAST",
+        "ソースコード診断",
+        "再診断"
+      ],
+      "affected_layers": [
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "VulDelta",
+        "PrimeVul",
+        "SAST",
+        "ペア脆弱性検出",
+        "知識グラフ"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Exposure管理",
+        "AI for Security"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "修正・緩和",
+          "再診断"
+        ],
+        "assessments": [
+          "ソースコード診断",
+          "SAST"
+        ],
+        "products": [
+          "VulDelta"
+        ],
+        "evidence": "arXiv研究論文による脆弱性検出手法の提案であり、実環境での悪用や日本国内への言及はない。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "研究論文によるコード検出技術の評価であり、攻撃やインシデントに関する記述はない。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "0eb87a78dcda",
+      "title": "VulRef: Historical Fixes as References Help LLMs Tell Vulnerable Code from Its Patch",
+      "summary": "arXiv:2612.23103v1 Announce Type: new \nAbstract: Large language models (LLMs)often fail to dis-tinguish vulnerable functions from their patched versions. On 435 Prime Vul test pairs, Qwen3.8-Max with chain-of-thought prompting fags both versions in 329 pairs (76%). We present Vu LREF, a two-stage vulnerability detector that uses historical fixes as references. An LLM-free index built from code property graphs retrieves three training fixes by matching patch-modified operations to operations in the target function. Each retrieved fix islinked to the matching target operation and I presented to the LLM as a code diff. The LLM audits the target using these fixes,and a second-stage protection check re-examines each flagged function. In a preregistered same-model evaluation, Vu LREF cor-rectly distinguishes 96 of 435 Prime Vul pairs (22.1%), compared with 55 (12.6%) for chain-of-thought prompting (95% CI for the 9.4-point difference:5.7-13.2; significant in all three runs). It raises MCC from 0.122 to 0.204 with 1.81 LLM calls per function,thehighest MCC among the compared detectors; the multi-agent and retrieval-augmented baselines need 2.2andabout12 times as many calls. On Pair Vul, Vu LREF correctly distinguishes 183of 586 pairs (31.2%), compared with 107 (18.3%), a statistically significant improvement.",
+      "url": "https://arxiv.org/abs/2612.23103",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価"
+      ],
+      "business_score": 11,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-16T14:00:00+09:00",
+      "title_ja": "VulRef: 過去の修正履歴を参照して脆弱コードとパッチを識別するLLMベース手法",
+      "summary_ja": "LLMは脆弱な関数とそのパッチ適用版を区別することが難しく、高頻度で両方を脆弱と判定してしまう問題がある。VulRefはコードプロパティグラフから過去の修正履歴を検索し、対象コードの操作と対応付けてLLMへ差分として提示する2段階の検出手法を提案した。PrimeVulテストで正解率22.1%を達成し、CoTプロンプトの12.6%から有意に改善、少ないLLM呼び出し回数で最高水準のMCCを記録した。",
+      "insight": "AIを活用したコードレビューや脆弱性修正判定において、過去の修正コンテキストを差分として注入することが誤検知低減に有効であると示されています。ただし最高精度でも正解率は3割前後に留まるため、SASTツールの完全自動置換には程遠く、開発支援のスクリーニング補助としての位置付けが現実的です。診断実務では、AIによる修正判定を過信せず、差分に対する回帰試験の整備を必須とする運用の確立が求められます。",
+      "importance": "中",
+      "importance_reason": "LLMを用いた脆弱性修正判定の具体的な精度限界と、コンテキスト注入による改善効果を定量的に示しているため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "SAST",
+        "ソースコード診断",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "VulRef",
+        "Code Property Graph",
+        "Qwen3.8-Max",
+        "PrimeVul",
+        "PairVul"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Exposure管理",
+        "AI for Security"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "修正・緩和",
+          "再診断"
+        ],
+        "assessments": [
+          "ソースコード診断",
+          "SAST"
+        ],
+        "products": [
+          "VulRef",
+          "Qwen3.8-Max"
+        ],
+        "evidence": "PrimeVulおよびPairVulデータセットを用いた学術的なベンチマーク評価論文であり、悪用事例の記載はない。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "学術論文であり攻撃の実態やインシデントに関する記述は含まれない。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "94e50b02cf28",
+      "title": "CovAgent: Overcoming the 30% Curse of Mobile Application Coverage with Agentic AI and Dynamic Instrumentation",
+      "summary": "arXiv:2601.21253v2 Announce Type: replace \nAbstract: Automated GUI testing is crucial for ensuring the quality and reliability of Android apps. However, the efficacy of existing UI testing techniques is often limited, especially in terms of coverage. Recent studies, including the state-of-the-art, struggle to achieve more than 30% activity coverage in real-world apps. This limited coverage can be attributed to a combination of factors such as failing to generate complex user inputs, unsatisfied activation conditions regarding device configurations and external resources, and hard-to-reach code paths that are not easily accessible through the GUI. To overcome these limitations, we propose CovAgent, a novel agentic AI-powered approach to enhance Android app UI testing. Our fuzzer-agnostic framework comprises an AI agent that inspects the app's decompiled Smali code and component transition graph, and reasons about unsatisfied activation conditions within the app code logic that prevent access to the activities that are unreachable by standard and widely adopted GUI fuzzers. Then, another agent generates dynamic instrumentation scripts that satisfy activation conditions required for successful transitions to those activities. We found that augmenting existing fuzzing approaches with our framework achieves 133.0% and 19.5% higher activity coverage over APE and Fastbot, respectively, on the real-world apps of Akinotcho et al. In direct comparison with another framework that also augments existing tools, LLMDroid, CovAgent-Fastbot outperforms LLMDroid-Fastbot by 16.7%. CovAgent also outperforms all the baselines in other metrics such as class, method, and line coverage. We further conduct ablation studies isolating the contribution of activation-condition inference and script-validation feedback, and show that CovAgent's design generalizes across different LLM backbones (DeepSeek V4 Pro and Gemini 3.1 Flash Lite).",
+      "url": "https://arxiv.org/abs/2601.21253",
+      "ai_score": 3,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": true,
+      "business_topics": [
+        "AIエージェント",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価"
+      ],
+      "business_score": 11,
+      "source_region": "global",
+      "source_name": "arXiv cs.SE",
+      "source_tier": "C",
+      "published": "2026-12-16T14:00:00+09:00",
+      "title_ja": "CovAgent: エージェントAIと動的計装によるAndroidアプリカバレッジ30%の壁の突破",
+      "summary_ja": "従来のAndroidアプリ向けGUI自動テストは、到達条件の複雑さ等によりアクティビティカバレッジが30%以下に留まる制約を抱えていた。CovAgentは逆コンパイルコードから未充足の到達条件を推論するAIエージェントと、動的計装スクリプトを生成するエージェントを組み合わせたフレームワークである。実アプリを用いた評価で既存のファジングツール（APEやFastbot）のカバレッジを大幅に向上させ、LLMモデル非依存の有効性を示した。",
+      "insight": "モバイルアプリの動的診断（DAST）やペネトレーションテストにおいて、多要素認証や特殊設定による到達困難画面の自動検証を大幅に効率化できる技術です。AIエージェントがコードから条件を推論しFrida等の動的計装コードを生成するアプローチは、診断スクリプト自動化の有力なモデルケースとなり得ます。一方で、動的変更を伴うテストがアプリ側の不正検知やバックエンド連携に与える影響の統制が新たな評価項目となります。",
+      "importance": "中",
+      "importance_reason": "モバイルアプリのブラックボックス・動的診断における網羅性向上に直結するAIエージェントの適用成果であるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "DAST",
+        "ブラックボックス診断",
+        "ペネトレーションテスト"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "CovAgent",
+        "Androidテスト",
+        "動的計装",
+        "ファジング",
+        "GUIテスト"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "サービス企画",
+        "AI for Security"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ブラックボックス診断",
+          "DAST",
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "CovAgent",
+          "Fastbot",
+          "APE"
+        ],
+        "evidence": "AndroidアプリのGUIテスト自動化とコードカバレッジ向上を目的とした学術研究論文。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "テスト手法およびカバレッジ向上の研究であり、攻撃事象は扱っていない。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "デバイス・エンドポイント",
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "5a1f8cb4a2db",
+      "title": "「VMware vCenter」と「ONLYOFFICE」の脆弱性を悪用に注意",
+      "summary": "「VMware vCenter Server」や「ONLYOFFICE Workspace」の脆弱性がサイバー攻撃に悪用されているとして、米当局が注意を呼びかけている。",
+      "url": "https://www.security-next.com/194258",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 8,
+      "source_region": "JP",
+      "source_name": "Security NEXT",
+      "source_tier": "B",
+      "published": "2026-12-16T09:21:12+09:00",
+      "title_ja": "米当局、VMware vCenterおよびONLYOFFICEの脆弱性悪用に注意喚起",
+      "summary_ja": "米サイバーセキュリティ当局は、VMware vCenter ServerおよびONLYOFFICE Workspaceの脆弱性がサイバー攻撃で悪用されているとして注意を呼びかけました。攻撃者がこれらを標的として侵入や制御を試みている状況が示されています。影響を受けるシステムを運用する組織に対し、速やかなアップデートや緩和策の適用が求められます。",
+      "insight": "インフラ基盤やコラボレーションツールといった境界周辺・内部中核資産の脆弱性が実際に悪用されているため、外部からの露出管理と社内ネットワーク内の到達性評価が急務となります。診断実務においては、対象バージョンの確実な検出と再診断による適用確認プロセスが重要です。自組織の露出状況を正確に棚卸しできているかを検証すべきです。",
+      "importance": "高",
+      "importance_reason": "VMware vCenterなど重要インフラ製品の脆弱性が実際にサイバー攻撃で悪用されていると米当局から注意喚起されたため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "優先順位付け",
+        "エクスプロイト",
+        "Exposure管理"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "アプリ/API",
+        "ネットワーク"
+      ],
+      "related_keywords": [
+        "VMware vCenter",
+        "ONLYOFFICE Workspace",
+        "米当局注意喚起",
+        "脆弱性悪用"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用確認あり",
+        "urgency": "緊急",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ペネトレーションテスト",
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "VMware vCenter Server",
+          "ONLYOFFICE Workspace"
+        ],
+        "evidence": "「VMware vCenter Server」や「ONLYOFFICE Workspace」の脆弱性がサイバー攻撃に悪用されているとして、米当局が注意を呼びかけている。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "サイバー攻撃への悪用",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "外部公開または内部到達可能なvCenterおよびONLYOFFICEインスタンスを特定し、悪用可能な脆弱性の存在を検証する",
+        "human_validation": "不明",
+        "service_implication": "悪用が確認された資産に対する緊急Exposure評価およびペネトレーションテストによる攻撃経路の検証",
+        "source_evidence": "「VMware vCenter Server」や「ONLYOFFICE Workspace」の脆弱性がサイバー攻撃に悪用されているとして、米当局が注意を呼びかけている。",
+        "evidence_status": "悪用確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "インフラ・ネットワーク"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "86f556fc0f57",
+      "title": "Creators, Turtles and Puppeteers: Three Axes of Runtime Reflection for Simpler, Safer Computing",
+      "summary": "arXiv:2612.24412v1 Announce Type: cross \nAbstract: Orthogonal persistence, migration of running processes across machines and processor architectures, live reoptimization, dynamic software upgrades and security based on fine-grained capabilities---these features have each been separately achieved before through heroic engineering. I argue that a reflective architecture can automatically provide all these features together to every program, thereby significantly simplifying software development. To describe this architecture, I distinguish three well-defined axes of reflection often conflated under the prefix \"meta\": evaluation stages (ante/post: what prepares a computation), implementation layers (hypo/hyper: what implements it), and control planes (back/front: who controls it). I introduce a general concept of migration, wherein a back-computation changes its front-computation's hypo-computation while preserving observable behavior. Not only can back-computations and migration provide the features listed above, but they can also enable a much safer division of authority between components than libraries do, improve performance and flexibility compared to service-oriented architecture, and empower users to adapt and control their own computations in ways unforeseen by the original programmers. I outline formal concepts of observability and faithful implementation on which the system's soundness rests, and explain why AI-generated code checked with formal methods makes such systems newly affordable, and newly necessary. Finally, I propose Bagatelle, a deliberately minimal prototype, to answer the question: can a computation be interrupted at an arbitrary point under one implementation and resumed under a very different one, with mechanically checked guarantees? Join me in building it to find out.",
+      "url": "https://arxiv.org/abs/2612.24412",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "生成コードの安全性評価"
+      ],
+      "business_score": 8,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-16T14:00:00+09:00",
+      "title_ja": "ランタイムリフレクションによる安全でシンプルな計算基盤の提唱とAI生成コードの検証",
+      "summary_ja": "論文において、評価ステージ・実装レイヤー・制御プレーンという3軸のランタイムリフレクションを活用したアーキテクチャが提案されました。この構造により、プロセスの移行や動的アップグレード、細粒度ケーパビリティによる安全性が統合的に提供されると論じられています。さらに、形式手法で検証されたAI生成コードがこうした安全なシステムの実現に寄与する点およびプロトタイプBagatelleが示されています。",
+      "insight": "AI生成コードを形式検証と組み合わせて安全に実行するアーキテクチャ設計は、将来のAIエージェント実行環境やサンドボックスの堅牢化に寄与する可能性があります。権限分離をライブラリ依存からシステム機構へ移すアプローチは、権限濫用やインジェクション対策の評価視点として参考になります。AIコードの安全性を静的・動的にどのように担保すべきかという問いを投げかけています。",
+      "importance": "中",
+      "importance_reason": "AI生成コードの安全性担保や実行環境のケーパビリティ制御に関する先端的な学術研究であるため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "権限・認可",
+        "LLMセキュリティ"
+      ],
+      "affected_layers": [
+        "データ/AI",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "ランタイムリフレクション",
+        "形式手法",
+        "AI生成コード",
+        "ケーパビリティ",
+        "Bagatelle"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Security for AI",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ソースコード診断"
+        ],
+        "products": [
+          "Bagatelle"
+        ],
+        "evidence": "arXivの学術論文によるリフレクティブアーキテクチャおよびプロトタイプBagatelleの提案であり、実攻撃の報告ではない。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "AIエージェントのコード実行基盤に対する形式検証およびケーパビリティ分離モデルの評価",
+        "source_evidence": "研究論文（arXiv:2612.24412v1）であり攻撃やインシデントに関する記述はない。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "データ・AI・AIエージェント",
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "2f60fce913d7",
+      "title": "Siemens Polarion",
+      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-349-08.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Polarion before V2512 is affected by multiple vulnerabilities that could allow attackers to extract data, cause denial of service or execute arbitrary code. Siemens has released a new version for Polarion V2506 and recommends to update to the latest version.</strong></p>\n<p>The following versions of Siemens Polarion are affected:</p",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-08",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": true,
+      "business_topics": [
+        "脆弱性管理",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 7,
+      "source_region": "global",
+      "source_name": "CISA",
+      "source_tier": "A",
+      "published": "2026-12-15T21:00:00+09:00",
+      "title_ja": "Siemens Polarionに任意コード実行等の複数脆弱性（CISA勧告）",
+      "summary_ja": "CISAはSiemens Polarionに関するアドバイザリを公開しました。V2512より前のPolarionには複数の脆弱性が存在し、攻撃者によるデータ窃取、サービス運用妨害（DoS）、任意コード実行を許す可能性があります。SiemensはV2506向けの新バージョンをリリースしており、最新版へのアップデートを推奨しています。",
+      "insight": "ALM基盤であるPolarionにおける任意コード実行やデータ漏洩リスクは、開発パイプラインやソフトウェアサプライチェーン全体の完全性に影響を及ぼす懸念があります。診断実務では、Webインターフェースに対するアクセス制御の検証や、未認証・低権限からの悪用可能性を精査することが求められます。修正パッチ適用後の機能検証と回帰テストの計画が不可欠です。",
+      "importance": "高",
+      "importance_reason": "制御・開発環境等で用いられるSiemens Polarionにおいて任意コード実行やデータ漏洩が可能な脆弱性が公表されたため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "修正・緩和",
+        "CISA勧告"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "Siemens",
+        "Polarion",
+        "CISAアドバイザリ",
+        "任意コード実行",
+        "ICS-CERT"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "Siemens Polarion"
+        ],
+        "evidence": "Polarion before V2512 is affected by multiple vulnerabilities that could allow attackers to extract data, cause denial of service or execute arbitrary code."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "データ抽出、DoS、任意コード実行の可能性",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "Polarionインスタンスに対するAPI・Webインターフェース経由での任意コード実行および情報抽出の可能性の検証",
+        "human_validation": "不明",
+        "service_implication": "サプライチェーン開発ツール（Polarion）に対するDASTおよびWeb/API脆弱性診断の実施",
+        "source_evidence": "could allow attackers to extract data, cause denial of service or execute arbitrary code. Siemens has released a new version for Polarion V2506 and recommends to update to the latest version.",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API",
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "eb554f2b3a17",
+      "title": "Siemens COMOS",
+      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-349-07.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>COMOS is affected by multiple heap-based buffer overflows in the third-party component PDFium. An attacker could exploit these vulnerabilities to achieve arbitrary code execution by tricking a user into importing or opening a crafted PDF file. Siemens has released a new version for COMOS and recommends to update to the latest versio",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-07",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": true,
+      "business_topics": [
+        "脆弱性管理",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 7,
+      "source_region": "global",
+      "source_name": "CISA",
+      "source_tier": "A",
+      "published": "2026-12-15T21:00:00+09:00",
+      "title_ja": "Siemens COMOSにおけるサードパーティ製コンポーネントPDFiumに起因するヒープバッファオーバーフローの脆弱性",
+      "summary_ja": "Siemens COMOSにサードパーティ製コンポーネントであるPDFiumの複数のヒープベースのバッファオーバーフロー脆弱性が影響することが判明しました。攻撃者は細工されたPDFファイルをユーザーにインポートまたは開かせることで、任意のコードを実行できる可能性があります。Siemensは対策として修正バージョンをリリースし、最新版へのアップデートを推奨しています。",
+      "insight": "サードパーティ製ライブラリを内包するリッチクライアント型製品では、SCA等による依存関係の継続的な追跡が肝要となります。ファイルインポート機能を備えるアプリケーションの動的診断では、不正フォーマットの入力耐性をテストケースに含める設計が求められます。自社で利用中の産業用エンジニアリングツールにおいて、同種の外部コンポーネント管理が網羅されているかを問いとして点検する必要があります。",
+      "importance": "中",
+      "importance_reason": "任意のコード実行につながる脆弱性であり、産業用エンジニアリングソフトウェアにおけるサプライチェーン依存の典型例であるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "修正・緩和",
+        "エクスプロイト"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "デバイス/エッジ"
+      ],
+      "related_keywords": [
+        "Siemens",
+        "COMOS",
+        "PDFium",
+        "ヒープバッファオーバーフロー",
+        "CISA"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "SCA"
+        ],
+        "products": [
+          "Siemens COMOS",
+          "PDFium"
+        ],
+        "evidence": "COMOS is affected by multiple heap-based buffer overflows in the third-party component PDFium."
+      },
+      "attack": {
+        "initial_access": "ソーシャルエンジニアリング等による細工されたPDFファイルのインポートやオープン",
+        "observed_impact": "任意コード実行",
+        "japan_observation": "不明",
+        "assessment_preconditions": "ユーザーによる細工されたPDFファイルの読み込み処理の実行",
+        "test_scenario": "不正なヒープ操作を誘発するPDFファイルをインポートさせた際のクラッシュ・挙動異常の検証",
+        "human_validation": "不明",
+        "service_implication": "クライアント側ファイル処理アプリケーションを対象とする動的・ファジングテストの要件検討",
+        "source_evidence": "An attacker could exploit these vulnerabilities to achieve arbitrary code execution by tricking a user into importing or opening a crafted PDF file.",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "デバイス・エンドポイント",
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "Heap-based Buffer Overflow"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "6e22977cd379",
+      "title": "Siemens WIBU CodeMeter Runtime",
+      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-349-17.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>WIBU Systems published information about multiple vulnerabilities and associated fix releases of CodeMeter Runtime, a product provided by WIBU Systems and used in several Siemens industrial products. Siemens has released new versions for several of the affected products and recommends updating to the latest versions.</strong></p>\n<p",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": true,
+      "business_topics": [
+        "脆弱性管理",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 7,
+      "source_region": "global",
+      "source_name": "CISA",
+      "source_tier": "A",
+      "published": "2026-12-15T21:00:00+09:00",
+      "title_ja": "Siemens製品に組み込まれたWIBU CodeMeter Runtimeにおける複数の脆弱性",
+      "summary_ja": "WIBU Systems社が提供し、複数のSiemens産業用製品で利用されているライセンス管理コンポーネントCodeMeter Runtimeに複数の脆弱性が報告されました。WIBU Systemsによる修正版の公開に伴い、Siemensも影響を受ける自社製品向けに対策アップデートをリリースしました。Siemensは対象製品を最新バージョンへ更新することを推奨しています。",
+      "insight": "ライセンス管理ミドルウェアのような共有コンポーネントは、複数のOT/産業制御製品に横断的な脆弱性リスクをもたらします。ペネトレーションテストや構成診断においては、稼働中のサードパーティ製バックグラウンドサービスのバージョン同定が重要な評価項目となります。自社ネットワーク内に潜むCodeMeter等の共通ライセンスモジュールのインベントリが正確に把握できているかを検討すべきです。",
+      "importance": "中",
+      "importance_reason": "多数の産業用製品に共通して組み込まれているライセンスランタイムの脆弱性であり、広範な機器への影響が懸念されるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "修正・緩和",
+        "サプライチェーン攻撃"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "Siemens",
+        "WIBU Systems",
+        "CodeMeter Runtime",
+        "ICS",
+        "CISA"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "SCA"
+        ],
+        "products": [
+          "Siemens industrial products",
+          "WIBU CodeMeter Runtime"
+        ],
+        "evidence": "WIBU Systems published information about multiple vulnerabilities and associated fix releases of CodeMeter Runtime, a product provided by WIBU Systems and used in several Siemens industrial products."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "CodeMeter Runtimeを使用する環境における対象サービスの探索とバージョン確認",
+        "human_validation": "不明",
+        "service_implication": "OT/産業制御環境および管理端末における共通コンポーネントのバージョン識別プロセスの確立",
+        "source_evidence": "WIBU Systems published information about multiple vulnerabilities and associated fix releases of CodeMeter Runtime",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "デバイス・エンドポイント",
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "b729d40de32c",
+      "title": "Hinemosにおける認証不備の脆弱性",
+      "summary": "株式会社NTTデータ先端技術が提供するHinemosには、認証不備の脆弱性が存在します。",
+      "url": "https://jvn.jp/jp/JVN11272932/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-16T16:00:00+09:00",
+      "title_ja": "NTTデータ先端技術のHinemosにおける認証不備の脆弱性",
+      "summary_ja": "株式会社NTTデータ先端技術が提供する統合運用管理ソフトウェアHinemosに認証不備の脆弱性が存在することが公表されました。JVNにて注意喚起が行われています。詳細な悪用条件や修正状況については公表情報を基に確認と対応が求められます。",
+      "insight": "Hinemos等の統合運用管理基盤における認証不備は、システム全体への不正介入リスクに直結しやすい領域です。ブラックボックス診断やAPI診断においては、認証シーケンスの整合性やトークン・セッションの検証不備を重点的にテストするシナリオが想定されます。基盤管理ツールにおける認証境界の堅牢性を自社で定期的に評価・再診断できているかを点検する契機となります。",
+      "importance": "中",
+      "importance_reason": "国内で広く利用される統合運用管理ツールの認証不備に関するJVN公表案件であるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "認証バイパス",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "Hinemos",
+        "NTTデータ先端技術",
+        "認証不備",
+        "JVN",
+        "統合運用管理"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "Identity/ITDR"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ブラックボックス診断",
+          "API診断"
+        ],
+        "products": [
+          "Hinemos"
+        ],
+        "evidence": "株式会社NTTデータ先端技術が提供するHinemosには、認証不備の脆弱性が存在します。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "Hinemosの認証処理エンドポイントへのアクセス",
+        "test_scenario": "Hinemos認証フローにおける認証バイパスやパラメータ操作に関する動的検証",
+        "human_validation": "不明",
+        "service_implication": "運用管理ソフトウェアに対する認証機構のブラックボックス診断項目の網羅性確認",
+        "source_evidence": "株式会社NTTデータ先端技術が提供するHinemosには、認証不備の脆弱性が存在します。",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API",
+          "認証・ID"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "認証不備"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "dc45b1dc7f7d",
+      "title": "Berri AI製LiteLLMにおけるアクセス制限不備の脆弱性",
+      "summary": "Berri AIが提供するLiteLLMには、アクセス制限不備の脆弱性が存在します。",
+      "url": "https://jvn.jp/jp/JVN57289356/",
+      "ai_score": 2,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-16T12:00:15+09:00",
+      "title_ja": "LiteLLMにおけるアクセス制限不備の脆弱性",
+      "summary_ja": "Berri AIが提供するLiteLLMにアクセス制限不備の脆弱性が存在することが公表されました。本脆弱性により、適切なアクセス制御が行われないリスクが懸念されます。影響を受けるバージョンの詳細や修正対応についてはJVNアドバイザリの確認が推奨されます。",
+      "insight": "AIゲートウェイやLLM統合プロキシ層におけるアクセス制御不備は、背後のモデルやAPIへの不正アクセスの起点となる懸念があります。診断実務においては、プロキシやゲートウェイレベルでの認証認可バイパス検査シナリオの組み込みが検討課題となります。当該コンポーネントの権限分離やアクセス制限が意図通り機能しているか、再診断を含めた検証プロセスの設計が求められます。",
+      "importance": "中",
+      "importance_reason": "AIシステムやLLM統合環境で広く利用されるLiteLLMにおけるアクセス制御の不備であるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "設定ミス",
+        "API診断",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "LiteLLM",
+        "Berri AI",
+        "アクセス制限不備",
+        "JVN",
+        "AIゲートウェイ"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "Security for AI"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "API診断",
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "LiteLLM"
+        ],
+        "evidence": "Berri AIが提供するLiteLLMには、アクセス制限不備の脆弱性が存在します。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "LiteLLM経由のエンドポイントに対するアクセス制限および認可バイパスの可否を検証するシナリオが考えられるが、詳細は記事に記載なし",
+        "human_validation": "不明",
+        "service_implication": "AIゲートウェイ層のアクセス制御検証項目をAPI診断や構成レビューに追加することが考えられる",
+        "source_evidence": "LiteLLMには、アクセス制限不備の脆弱性が存在します。",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API",
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "アクセス制限不備"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "b755fb046b42",
+      "title": "Apache Tomcatの脆弱性に関するアップデート（2026年12月15日）",
+      "summary": "The Apache Software Foundationから、Apache Tomcatの17件の脆弱性に関するアドバイザリが公開されました。",
+      "url": "https://jvn.jp/vu/JVNVU92029921/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-16T11:00:40+09:00",
+      "title_ja": "Apache Tomcatにおける17件の脆弱性に関するアップデート",
+      "summary_ja": "The Apache Software Foundationより、Apache Tomcatに関する17件の脆弱性のアドバイザリが公開されました。多数の脆弱性が含まれており、対象環境への潜在的な影響が懸念されます。JVNおよび公式情報を参照し、対象バージョンの特定とアップデート等の対応が求められます。",
+      "insight": "Tomcatのような基盤的Webアプリケーションサーバにおける多数の脆弱性公表は、広範なシステムのバージョン管理およびパッチ適用運用に直接影響します。診断業務においては、ブラックボックス診断時のバナー情報や挙動からのバージョン特定、およびSCAでの依存関係特定が重要となります。修正適用後の回帰テストや稼働確認の体制が整っているかを再確認する契機となります。",
+      "importance": "高",
+      "importance_reason": "広く利用されているWebアプリケーションサーバにおいて計17件の脆弱性が公表されたため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "優先順位付け",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "Apache Tomcat",
+        "The Apache Software Foundation",
+        "JVN",
+        "脆弱性アップデート"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ブラックボックス診断",
+          "SCA"
+        ],
+        "products": [
+          "Apache Tomcat"
+        ],
+        "evidence": "The Apache Software Foundationから、Apache Tomcatの17件の脆弱性に関するアドバイザリが公開されました。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "Tomcatのバージョン特定および該当する17件の脆弱性に関するPoCや検証パケットの送出シナリオが想定されるが、具体的内容は記事に記載なし",
+        "human_validation": "不明",
+        "service_implication": "インフラ診断やWeb診断におけるサーババージョンの網羅的検知と修正優先度の提示",
+        "source_evidence": "Apache Tomcatの17件の脆弱性に関するアドバイザリが公開されました。",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "7963ff335ab9",
+      "title": "Weekly Report: Sambaに複数の脆弱性",
+      "summary": "Sambaに複数の脆弱性",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#1",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JPCERT/CC",
+      "source_tier": "A",
+      "published": "2026-12-16T09:09:00+09:00",
+      "title_ja": "Sambaにおける複数の脆弱性に関する注意喚起",
+      "summary_ja": "JPCERT/CCのWeekly Reportにおいて、Sambaに複数の脆弱性が存在することが報告されました。ファイル共有やドメイン環境で使用されるSamba環境への不正アクセスや障害のリスクが懸念されます。管理者は提供元の情報を確認し、適切なアップデートや設定確認を行うことが推奨されます。",
+      "insight": "Sambaは社内インフラや境界ネットワークで頻繁に利用されるため、ペネトレーションテストやインフラ診断で重点的に調査される対象です。認証連携や共有設定に起因する脆弱性は、ネットワーク内部でのラテラルムーブメントに悪用されるリスクがあります。組織における露出度評価およびSambaサービスのアクセス制御見直しが必要です。",
+      "importance": "中",
+      "importance_reason": "社内ネットワークやインフラで広く利用されるSambaにおける複数脆弱性の報告であるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "優先順位付け",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "ネットワーク",
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "Samba",
+        "JPCERT/CC",
+        "Weekly Report",
+        "ファイル共有"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ペネトレーションテスト",
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "Samba"
+        ],
+        "evidence": "Sambaに複数の脆弱性"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "Sambaポートに対するバージョン調査および脆弱性検証手順の実施が検討されるが、詳細は記事に記載なし",
+        "human_validation": "不明",
+        "service_implication": "内部ネットワーク診断やペネトレーションテストにおけるSamba脆弱性の検知・評価",
+        "source_evidence": "Sambaに複数の脆弱性",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "インフラ・ネットワーク"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "c7ff622adec9",
+      "title": "Weekly Report: MongoDBに複数の脆弱性",
+      "summary": "MongoDBに複数の脆弱性",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#2",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JPCERT/CC",
+      "source_tier": "A",
+      "published": "2026-12-16T09:09:00+09:00",
+      "title_ja": "MongoDBにおける複数の脆弱性",
+      "summary_ja": "JPCERT/CCのWeekly Reportにおいて、データベース管理システムMongoDBに複数の脆弱性が存在することが報告された。抜粋情報からは対象バージョンや具体的な影響、悪用状況の詳細は記載されていない。利用環境におけるバージョン確認と修正版への更新要否の確認が求められる。",
+      "insight": "データベース層の脆弱性はデータ漏えいやサービス停止に直結するリスクがある。提供情報がタイトルと概要のみで詳細が不明であるため、一次情報やベンダーアドバイザリを確認して対象CVEの特定と影響範囲を評価する必要がある。SOCや運用側では自社環境で利用されているMongoDBのバージョン特定が完了しているかを問い直す契機となる。",
+      "importance": "中",
+      "importance_reason": "広く利用されるデータベース製品に関する報告であるが、抜粋内の詳細が不明なため中程度と判断。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "MongoDB",
+        "JPCERT/CC",
+        "Weekly Report",
+        "データベース脆弱性"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "MongoDB"
+        ],
+        "evidence": "JPCERT/CC Weekly Reportに「MongoDBに複数の脆弱性」と記載。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "抜粋には「MongoDBに複数の脆弱性」とあるのみで攻撃手法や影響の記載なし。",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "6d31cfeb17de",
+      "title": "Weekly Report: PaperCut NG/MFに複数の脆弱性",
+      "summary": "PaperCut NG/MFに複数の脆弱性",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#3",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JPCERT/CC",
+      "source_tier": "A",
+      "published": "2026-12-16T09:09:00+09:00",
+      "title_ja": "PaperCut NG/MFにおける複数の脆弱性",
+      "summary_ja": "JPCERT/CCのWeekly Reportにて、プリント管理ソリューションであるPaperCut NGおよびPaperCut MFに複数の脆弱性が報告された。過去にも同製品は攻撃対象となってきた経緯があるが、今回の抜粋では具体的な脆弱性の種別や悪用情報は明記されていない。運用担当者はベンダー情報を確認し迅速な影響調査を行うことが望まれる。",
+      "insight": "プリント管理サーバーは社内ネットワークや認証情報と密接に関わるため、侵害された場合の水平展開リスクが高い。抜粋からは詳細な脆弱性タイプが読み取れないため、外部公開の有無やアクセス制御状況の点検が先決である。診断実務においては、イントラネット内の管理コンソールが適切に保護されているかを検証項目に含める検討が必要となる。",
+      "importance": "中",
+      "importance_reason": "企業インフラで広く使われる印刷管理ソフトウェアの脆弱性報告であるが、抜粋内の詳細が不明なため中程度と判断。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "ネットワーク"
+      ],
+      "related_keywords": [
+        "PaperCut NG",
+        "PaperCut MF",
+        "JPCERT/CC",
+        "印刷管理"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "PaperCut NG",
+          "PaperCut MF"
+        ],
+        "evidence": "JPCERT/CC Weekly Reportに「PaperCut NG/MFに複数の脆弱性」と記載。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "抜粋には「PaperCut NG/MFに複数の脆弱性」とあるのみで詳細は不明。",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "9508ea2363b5",
+      "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
+      "summary": "Ransomware gangs are now actively exploiting a VMware Tools authentication bypass flaw, the US Cybersecurity and Infrastructure Security Agency (CISA) warned on Tuesday. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
+      "source_tier": "B",
+      "published": "2026-12-16T17:29:14+09:00",
+      "title_ja": "CISA警告: ランサムウェアグループによるVMware Tools認証バイパス脆弱性の悪用",
+      "summary_ja": "米CISAは、ランサムウェア攻撃グループがVMware Toolsの認証バイパス脆弱性を現在活発に悪用していると警告を発した。仮想化基盤を支えるコンポーネントの認証回避により、攻撃者に仮想マシンやホスト環境への不正アクセスの足がかりを与える恐れがある。実攻撃での悪用が確認されているため、VMware環境を運用する組織には早急なパッチ適用などの緩和策が求められる。",
+      "insight": "ハイパーバイザおよび仮想マシン間の連携ツールにおける認証バイパスは、仮想基盤全体を巻き込む大規模ランサムウェア展開につながる重大な脅威である。ペネトレーションテストやインフラ診断では、ゲスト・ホスト間の通信経路や管理機能の露出を重点的に評価する必要がある。SOC/CDCとしては、仮想基盤周辺の不審な認証試行やプロセス生成を検知できるログ監査体制が整っているかを検証する問いが生じる。",
+      "importance": "高",
+      "importance_reason": "CISAがランサムウェア攻撃による実際の活発な悪用を警告しているため、緊急かつ広範な影響がある。",
+      "tag_main_id": "attack",
+      "tag_main_label": "攻撃・脅威",
+      "tag_subs": [
+        "ランサムウェア",
+        "認証バイパス",
+        "CISA勧告"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "CISA",
+        "VMware Tools",
+        "認証バイパス",
+        "ランサムウェア"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用確認あり",
+        "urgency": "緊急",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "VMware Tools"
+        ],
+        "evidence": "CISA warned that Ransomware gangs are now actively exploiting a VMware Tools authentication bypass flaw."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "ランサムウェア攻撃への悪用",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "VMware Toolsの認証バイパスを突いた仮想基盤への不正アクセスの可能性をペネトレーションテストで検証するシナリオが考えられる。",
+        "human_validation": "不明",
+        "service_implication": "仮想化基盤を標的とした攻撃手法の進展に伴い、インフラ診断やペネトレーションテストにおけるVMware関連設定の診断重要度が増加する可能性。",
+        "source_evidence": "「Ransomware gangs now exploiting VMware auth bypass flaw」「CISA warned」と明記。",
+        "evidence_status": "悪用確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "インフラ・ネットワーク",
+          "クラウド・コンテナ"
+        ],
+        "attack_methods": [
+          "ランサムウェア"
+        ],
+        "weaknesses": [
+          "認証バイパス"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
       "id": "f1055298fa86",
       "title": "Decide Whether to Scan, Not Which Rules: A Cost Study of Selective Static Security Analysis and LLM Selectors in CI",
       "summary": "arXiv:2612.17523v1 Announce Type: new \nAbstract: Static application security testing (SAST) tools are typically integrated into continuous integration (CI) pipelines and run all rules on every commit. Limiting execution to rules relevant to a specific change can save time; however, the cost of selecting the rules and the cost of what a skipped rule would have caught are rarely evaluated together. We measured both in an initial study of 249 security checks (139 Semgrep rules and 110 CodeQL queries) across 1,087 snapshots of 111 Java projects on CI-sized hardware. The median duration for a full scan was 1.8 minutes per commit, with 47.5% of that time representing a fixed cost that rule selection cannot eliminate. An ideal, cost-free selector that runs only the rules that generate warnings on changed files would reduce scan time by 49.7% through rule selection, but by 87.1% by deciding whether to run each tool at all. We benchmarked four commercial large language models (LLMs), open models, a keyword rule, and a fine-tuned 0.5B model, accounting for each selector's time and cost. When LLMs selected individual rules, they missed far more scanner warnings than when the same outputs were used only to enable or disable entire tools (Claude Opus: 205 versus 125 of 350 commits with warnings). Moving the model out of the commit path costs little: a decision generated by Opus once per group of projects, implemented as a small program or scan policy, missed the warnings of 66 to 92 of these 350 commits and saved 74 to 101 seconds per commit, with no model call at commit time. Selection pays off when it decides whether to scan, not which rules to execute.",
