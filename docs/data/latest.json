@@ -1,175 +1,84 @@
 {
-  "updated": "2026-12-19T09:25:40.119977+09:00",
-  "today": "2026-12-19",
+  "updated": "2026-12-20T08:57:23.183146+09:00",
+  "today": "2026-12-20",
   "articles": [
     {
-      "id": "1d3444fa1926",
-      "title": "ContextForge: On-Demand Context Acquisition via Iterative Tool Generation for Multi-Agent Vulnerability Detectio",
-      "summary": "arXiv:2612.28403v1 Announce Type: new \nAbstract: Accurate vulnerability detection often requires a detailed understanding of program context. Many existing approaches gather context using predefined static analysis rules or a fixed set of retrieval tools. Yet the evidence needed to assess a potential vulnerability varies from case to case and can change as the analysis progresses. This mismatch can leave models without crucial evidence while distracting them with irrelevant information. We argue that context should be assembled on demand rather than fixed in advance. We present ContextForge, a multi-agent framework for vulnerability detection that acquires context on demand through iterative tool generation. Rather than restricting large language models to a fixed set of tools, ContextForge uses their code generation capabilities to create retrieval tools tailored to the information needed at each stage. The agents start from a vulnerability hypothesis and identify the evidence needed to assess it. They then explore two complementary sources of context: project-level documentation and configuration, and the source code itself. The agents generate and execute retrieval tools, using feedback from each round to guide the next. A tiered adjudication process uses the collected evidence to reach a final verdict. We compared ContextForge with existing baselines using a dataset of 168 function versions from 30 open-source projects. ContextForge achieved the highest accuracy and F1 score among the methods evaluated, demonstrating the potential of on-demand context acquisition for multi-agent vulnerability detection.",
-      "url": "https://arxiv.org/abs/2612.28403",
-      "ai_score": 3,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理",
-        "診断サービス",
-        "診断技術・評価"
-      ],
-      "engineering_topics": [
-        "診断性能の評価",
-        "生成コードの安全性評価",
-        "評価基盤・データセット"
-      ],
-      "business_score": 16,
-      "source_region": "global",
-      "source_name": "arXiv cs.SE",
-      "source_tier": "C",
-      "published": "2026-12-18T14:00:00+09:00",
-      "title_ja": "ContextForge: マルチエージェントの脆弱性検出に向けたオンデマンド・コンテキスト収集",
-      "summary_ja": "プログラムのコンテキストを正確に理解するため、固定のルールやツールに依存せず、動的に検索ツールを生成・実行するマルチエージェントフレームワーク「ContextForge」が提案された。エージェントは脆弱性の仮説から出発し、プロジェクト文書やソースコードから必要な証拠を反復的に収集する。30のオープンソースプロジェクトにおける168の関数バージョンを用いた評価で、ContextForgeは既存のベースライン手法を上回る最高精度とF1スコアを記録した。",
-      "insight": "ソースコード診断やSASTにおいて、静的なルールや固定ツールセットの限界を打破するアプローチとして注目される。AIエージェントによる動的なツール生成と検証の組み合わせは、複雑な脆弱性検出の精度向上に寄与する可能性がある。一方で、動的なコード生成と実行を伴う仕組みの安全性や、実業務コードへの適用コストに関する検証が求められる。",
-      "importance": "中",
-      "importance_reason": "LLMを活用した脆弱性検出の精度向上に関する重要な研究成果であり、ソースコード診断の高度化トレンドを示しているため",
-      "tag_main_id": "biz_tech",
-      "tag_main_label": "ビジネス・技術動向",
-      "tag_subs": [
-        "研究・論文",
-        "ソースコード診断",
-        "SAST"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "データ/AI"
-      ],
-      "related_keywords": [
-        "ContextForge",
-        "マルチエージェント",
-        "脆弱性検出",
-        "LLM",
-        "コード生成"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "AI for Security",
-        "サービス企画"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "情報収集",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "不明"
-        ],
-        "products": [
-          "不明"
-        ],
-        "evidence": "We compared ContextForge with existing baselines using a dataset of 168 function versions from 30 open-source projects. ContextForge achieved the highest accuracy and F1 score among the methods evaluated"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "不明",
-        "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "研究論文における脆弱性検出精度の評価であり、実際の攻撃やインシデントに関する記述はない。",
-        "evidence_status": "研究報告のみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "ソースコード・ソフトウェア供給網"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "7f0ec33f6d77",
-      "title": "LLM-Based Automated Penetration Testing",
-      "summary": "arXiv:2612.28153v1 Announce Type: new \nAbstract: Large Language Model (LLM)-based Automated Penetration Testing (AutoPT) is growing rapidly, but its progress cannot be assessed: frameworks are architecturally heterogeneous and evaluated on incompatible testbeds, so their end-to-end capability claims are not comparable. This paper presents the systematization of knowledge of the AutoPT field. First, we map the AutoPT design space along three dimensions: agent design, execution grounding, and evaluation methodology. Second, we build a unified benchmark that draws four complementary real-vulnerability attack surfaces, web applications, chained multi-host, active directory, and cloud, into a common evaluation framework. Third, we add a suite of baselines that serve as common reference points for measuring the surveyed frameworks, ranging from a bare tool-calling LLM, through agents built on mature coding agents, to a concurrent swarm coordinated through a shared blackboard. Fourth, we evaluate 20 frameworks and four baselines across four LLMs and manually audit more than 5,500 execution logs, identifying a set of findings that aim to provide a foundation for subsequent research in this critical area.",
-      "url": "https://arxiv.org/abs/2612.28153",
-      "ai_score": 3,
+      "id": "6d30b1ed849b",
+      "title": "Tycon Systems TPDIN-SC48-20",
+      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-09.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and execute arbitrary code.</strong></p>\n<p>The following versions of Tycon Systems TPDIN-SC48-20 are affected:</p>\n<ul>\n<li>TPDIN-SC48-20 ",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
+      "ai_score": 1,
       "cdc_pre_score": 1,
       "vulnerability_focus": true,
       "operations_focus": true,
       "business_topics": [
         "脆弱性管理",
-        "診断サービス",
-        "診断技術・評価"
+        "企業インシデント"
       ],
-      "engineering_topics": [
-        "診断性能の評価",
-        "評価基盤・データセット"
-      ],
-      "business_score": 15,
+      "engineering_topics": [],
+      "business_score": 7,
       "source_region": "global",
-      "source_name": "arXiv cs.CR",
-      "source_tier": "C",
-      "published": "2026-12-18T14:00:00+09:00",
-      "title_ja": "LLMベースの自動ペネトレーションテスト（AutoPT）の体系化と評価",
-      "summary_ja": "急速に発展するLLMベースの自動ペネトレーションテスト（AutoPT）分野について、アーキテクチャや評価手法の混在を整理するため知識の体系化が行われた。エージェント設計、実行基盤、評価手法の3次元で設計空間をマッピングし、4つの実脆弱性攻撃サーフェスを統合した共通ベンチマークが構築された。4つのLLMを用いた20のフレームワークと4つのベースラインの評価を通じて、今後の研究の基礎となる知見が導き出された。",
-      "insight": "ペネトレーションテストの自動化やAIエージェントの攻撃適用能力を評価する上で、統一的なベンチマークと客観的な比較手法の確立は極めて重要である。実務においては、AI駆動型ツールの実力を過信せず、評価基準に基づいた検証を行う視点が求められる。自動化ツールが内包するリスクや判定の再現性について、今後の実証データの蓄積を注視する必要がある。",
-      "importance": "高",
-      "importance_reason": "自動ペネトレーションテストツールの現状と評価手法を体系的に整理した網羅的な研究であり、セキュリティ評価の動向把握に直結するため",
-      "tag_main_id": "biz_tech",
-      "tag_main_label": "ビジネス・技術動向",
+      "source_name": "CISA",
+      "source_tier": "A",
+      "published": "2026-12-17T21:00:00+09:00",
+      "title_ja": "Tycon Systems TPDIN-SC48-20における任意コード実行および不正操作の脆弱性",
+      "summary_ja": "CISAはTycon Systems製の電源コントローラー「TPDIN-SC48-20」に関するICSアドバイザリ（ICSA-26-351-09）を公開しました。本脆弱性が悪用された場合、攻撃者によってリレーやポート給電の不正操作、保存された認証情報の漏えい、DoS状態の誘発、さらには任意のコード実行が行われる可能性があります。影響を受けるのはTPDIN-SC48-20の対象バージョンです。",
+      "insight": "OT・産業用給電機器においてリモートからの任意コード実行や認証情報漏えいが可能な脆弱性が報告されており、物理機器の停止や制御侵害につながる恐れがあります。ファームウェア診断や動的診断環境での認証処理・ハードコードされた認証情報の検証が重要となります。管理ネットワークの分離が徹底されているか、外部から不正アクセス可能な経路が存在しないかを確認する必要があります。",
+      "importance": "中",
+      "importance_reason": "産業用給電コントローラーにおける任意コード実行および物理リレー不正操作のリスクが存在するため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
       "tag_subs": [
-        "研究・論文",
-        "ペネトレーションテスト",
-        "LLMセキュリティ"
+        "CVE",
+        "優先順位付け",
+        "修正・緩和"
       ],
       "affected_layers": [
-        "アプリ/API",
-        "データ/AI",
+        "デバイス/エッジ",
         "ネットワーク"
       ],
       "related_keywords": [
-        "AutoPT",
-        "ペネトレーションテスト",
-        "LLM",
-        "ベンチマーク",
-        "エージェント設計"
+        "Tycon Systems",
+        "TPDIN-SC48-20",
+        "CISA ICS Advisory",
+        "任意コード実行",
+        "DoS"
       ],
-      "cdc_relevance": 2,
+      "cdc_relevance": 1,
       "cdc_context": [
-        "AI for Security",
-        "サービス企画"
+        "Exposure管理",
+        "MDR/MSSP設計"
       ],
       "views": 0,
       "business": {
-        "japan_relevance": "関連あり",
+        "japan_relevance": "不明",
         "exploitation": "悪用未確認と明記",
-        "urgency": "情報収集",
+        "urgency": "早期評価",
         "lifecycle": [
-          "不明"
+          "修正・緩和"
         ],
         "assessments": [
-          "不明"
+          "ブラックボックス診断",
+          "ペネトレーションテスト"
         ],
         "products": [
-          "不明"
+          "Tycon Systems TPDIN-SC48-20"
         ],
-        "evidence": "We build a unified benchmark that draws four complementary real-vulnerability attack surfaces, web applications, chained multi-host, active directory, and cloud... We evaluate 20 frameworks and four baselines across four LLMs"
+        "evidence": "CISA ICSA-26-351-09において悪用の可能性（could allow an attacker）が記載されているが実悪用報告の記載なし"
       },
       "attack": {
         "initial_access": "不明",
-        "observed_impact": "不明",
+        "observed_impact": "リレーやポート給電の不正操作、認証情報漏えい、DoS、任意コード実行の恐れ",
         "japan_observation": "不明",
         "assessment_preconditions": "不明",
-        "test_scenario": "不明",
+        "test_scenario": "当該機器の管理インターフェースに対する入力値検証および認証バイパスの確認",
         "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "複数のAutoPTフレームワークの比較評価に関する研究であり、特定のインシデントや実被害の報告ではない。",
+        "service_implication": "OTネットワーク内診断における給電制御機器の特定およびアクセス制限の確認",
+        "source_evidence": "Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and execute arbitrary code.",
         "evidence_status": "研究報告のみ",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
-          "Web・API",
+          "デバイス・エンドポイント",
           "インフラ・ネットワーク"
         ],
         "attack_methods": [],
@@ -178,269 +87,10 @@
       }
     },
     {
-      "id": "e64dae8cd1ae",
-      "title": "Rethinking LLM-based Web Vulnerability Scanning with Bounded Agency",
-      "summary": "arXiv:2612.13578v2 Announce Type: replace \nAbstract: A web vulnerability scanner cannot find flaws in functionality it never visits. In today's web applications, much of the security-critical behavior sits behind multi-step, state-dependent interactions that automated tools fail to navigate reliably, as traditional crawling strategies frequently break down on them. Large language models can reason about what a particular application does and how it is meant to be used, but turning that ability into a working scanner means tying such reasoning together across three tasks: finding workflows, recovering when their execution fails, and testing for vulnerabilities in a state-aware manner.\n  We introduce Scannolo, an LLM-driven scanner built around application workflows, designed to deliberately limit the model's autonomy. LLM-based components are consulted only for judgments that depend on application semantics, whereas orchestration of the scan as a whole stays in explicit control logic. One component proposes workflows the application supports, a second chooses the browser actions needed to carry them out, and a third judges the outcome of each execution. A central scan loop combines their decisions and handles scheduling, state management, recovery, execution trace recording, and vulnerability testing.\n  Our evaluation compares Scannolo with 10 classical scanners drawn from commercial, open-source, and academic sources, as well as two agentic penetration-testing tools, on 17 instances of 8 real-world web applications. Scannolo explores more thoroughly than every competitor: it places first in both code and form coverage on 11 instances, reaches more known vulnerable endpoints than any other tool, and finds 24.62% more unique forms than the runner-up. Of the 73 confirmed true positives reported across all scanners, Scannolo accounts for 49; 13 of these are previously unknown vulnerabilities, and 34 were detected by no other tool.",
-      "url": "https://arxiv.org/abs/2612.13578",
-      "ai_score": 3,
-      "cdc_pre_score": 1,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理",
-        "AIエージェント",
-        "診断技術・評価"
-      ],
-      "engineering_topics": [
-        "診断ハーネス",
-        "診断性能の評価"
-      ],
-      "business_score": 15,
-      "source_region": "global",
-      "source_name": "arXiv cs.CR",
-      "source_tier": "C",
-      "published": "2026-12-18T14:00:00+09:00",
-      "title_ja": "制限された自律性を持つLLM駆動型Web脆弱性スキャナー「Scannolo」",
-      "summary_ja": "従来のクローラーが攻略困難な多段階の状態依存型ワークフローに対応するため、LLMの自律性を意図的に制限したWeb脆弱性スキャナー「Scannolo」が提案された。アプリケーションのセマンティクス依存の判断にのみLLMを使用し、スキャンの全体オーケストレーションは明示的な制御ロジックで維持する仕組みを採用している。商用・オープンソース等の10の古典的スキャナーとの比較評価において、Scannoloはより多くのコード・フォームをカバーし、13件の未知の脆弱性を含む多数の脆弱性を検出した。",
-      "insight": "ブラックボックス診断やDASTにおいて、完全な自律型エージェントではなく制御ロジックとLLMを組み合わせる「制限された自律性」の設計思想は、誤検知を抑えつつ複雑なWebアプリケーションを網羅的にスキャンする上で有効なアプローチである。Web・API診断のツール選定や自社開発において、セマンティクス理解と決定論的制御のバランスを考慮する示唆となる。",
-      "importance": "高",
-      "importance_reason": "Web脆弱性スキャンの効率と網羅性を大幅に向上させる新しいアプローチを示しており、DASTやブラックボックス診断の実務に直接影響を与えるため",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "DAST",
-        "ブラックボックス診断",
-        "API診断"
-      ],
-      "affected_layers": [
-        "アプリ/API"
-      ],
-      "related_keywords": [
-        "Scannolo",
-        "Web脆弱性スキャナー",
-        "LLM",
-        "ワークフロー",
-        "DAST"
-      ],
-      "cdc_relevance": 3,
-      "cdc_context": [
-        "AI for Security",
-        "サービス企画"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "不明"
-        ],
-        "products": [
-          "不明"
-        ],
-        "evidence": "Our evaluation compares Scannolo with 10 classical scanners... Scannolo explores more thoroughly than every competitor... finds 24.62% more unique forms... 13 of these are previously unknown vulnerabilities"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "不明",
-        "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "セキュリティスキャナーの性能評価および未知の脆弱性発見に関する研究報告であり、実際の悪用やインシデントの記述ではない。",
-        "evidence_status": "研究報告のみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "Web・API"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "c6b01c222fa4",
-      "title": "Breaking the Harness Ceiling: Formalizing Crash Capabilities with API Recomposition",
-      "summary": "arXiv:2612.27850v1 Announce Type: new \nAbstract: Fuzzing is an effective method for finding memory safety bugs, but determining their security impacts from crashes remains challenging. Existing approaches assess crash capabilities by varying inputs within a fixed fuzzing harness. However, input variation cannot reveal security consequences that require API calls the harness never invokes. In C/C++ libraries, such calls can change which objects and data a faulty memory access reaches or how the accessed data is subsequently used. We present CapLift, a framework for assessing memory corruption bugs that breaks this harness ceiling through capability formalization and API recomposition. We formalize crash capabilities using an eight-attribute profile that relates the target memory access to its observed effects under a given API usage. This formulation turns capability assessment into a search for API sequences and inputs that satisfy specified access and effect conditions. To construct these sequences, CapLift composes API calls using the dependencies, state updates, and data-flow relations recovered by path-sensitive analysis. For each resulting sequence, CapLift generates a harness and combines constraint solving with execution feedback to find inputs that satisfy these conditions. Our evaluation on CVE-reported vulnerabilities in real-world libraries shows that CapLift uncovers crash capabilities beyond the reach of the original harnesses.",
-      "url": "https://arxiv.org/abs/2612.27850",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理",
-        "診断技術・評価"
-      ],
-      "engineering_topics": [
-        "診断ハーネス",
-        "診断性能の評価"
-      ],
-      "business_score": 12,
-      "source_region": "global",
-      "source_name": "arXiv cs.CR",
-      "source_tier": "C",
-      "published": "2026-12-18T14:00:00+09:00",
-      "title_ja": "CapLift：API再構成によるファジングハーネスの限界突破とクラッシュ影響評価",
-      "summary_ja": "C/C++ライブラリのファジングにおいて、固定されたハーネス下での入力変更だけではクラッシュがもたらす重大なセキュリティ影響を網羅できない課題がありました。本研究ではAPI呼び出し列を動的に再構成し、メモリ破損バグの影響能力を評価するフレームワーク「CapLift」を提案しています。パス依存性解析に基づきAPIシーケンスを生成し、制約解消と実行フィードバックを組み合わせて特定条件を満たす入力を探索します。実際のCVE報告された脆弱性での評価により、CapLiftは既存ハーネスでは到達不能な潜在的攻撃能力を特定可能であることを実証しました。",
-      "insight": "ファジングによるクラッシュ検出にとどまらず、API呼び出し順序の再構成により脆弱性の真の影響度（Capablity）を評価する技術は、脆弱性管理における優先順位付けの精度向上に寄与します。静的診断やDASTと連動させたPoC生成およびトリアージの自動化フレームワークとして注目されます。診断チームはクラッシュログ単体ではなく、外部呼び出しパターンによるリスク発現の変化をどのように評価プロセスに組み込むべきかが問われます。",
-      "importance": "中",
-      "importance_reason": "既存の固定ハーネス型ファジングの限界を超え、API再構成により脆弱性の実質的リスクを評価する新しい手法を提示しているため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "優先順位付け",
-        "エクスプロイト",
-        "CVE"
-      ],
-      "affected_layers": [
-        "アプリ/API"
-      ],
-      "related_keywords": [
-        "CapLift",
-        "API再構成",
-        "ファジングハーネス",
-        "メモリ破損",
-        "パス依存性解析"
-      ],
-      "cdc_relevance": 1,
-      "cdc_context": [
-        "Exposure管理",
-        "サービス企画"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "情報収集",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "ソースコード診断",
-          "DAST"
-        ],
-        "products": [
-          "C/C++ライブラリ"
-        ],
-        "evidence": "CVE-reported vulnerabilities in real-world libraries shows that CapLift uncovers crash capabilities beyond the reach of the original harnesses."
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "C/C++ライブラリへのAPIアクセスおよび依存関係解析が可能な環境",
-        "test_scenario": "API呼び出しシーケンスを再構成し、メモリ破壊を誘発する入力制約を充足できるかの検証",
-        "human_validation": "不明",
-        "service_implication": "ハーネス作成やトリアージ自動化ツールとしての診断支援サービスへの組み込み検討",
-        "source_evidence": "arXiv:2612.27850の学術研究論文。実攻撃の報告はなし。",
-        "evidence_status": "研究報告のみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "ソースコード・ソフトウェア供給網",
-          "Web・API"
-        ],
-        "attack_methods": [],
-        "weaknesses": [
-          "メモリ破損"
-        ],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "5f15546cf010",
-      "title": "SysWeaver: Mining User-space Utilities for Kernel Fuzzing",
-      "summary": "arXiv:2612.27584v1 Announce Type: cross \nAbstract: Kernel subsystems are inherently stateful, and traversing their state machines often requires well-formed syscall sequences that satisfy complex temporal and relational constraints. Although a domain-specific language (DSL) such as Syzlang can comprehensively describe individual syscalls, it is limited in expressing meaningful syscall sequences. In contrast, a fuzzing harness written in C/C++ can encode such sequences and their subtle constraints, enabling exploration of deep code paths in a kernel subsystem. But building such harnesses requires domain knowledge and manual effort. Much of the required domain knowledge, however, already exists in the userspace utilities shipped with a kernel subsystem. In this paper, we present SysWeaver, a subsystem-oriented kernel fuzzer that automatically synthesizes high-fidelity harnesses by weaving the kernel-interaction logic embedded in userspace utilities with downstream kernel code. SysWeaver extracts kernel-side manifests and performs LLM- assisted semantic slicing over userspace utilities to recover cross-interface workflows and constraints. It then uses this information to refine a reachability-first harness skeleton into mutation-friendly harnesses. We evaluate SysWeaver on diverse Linux subsystems and representative out-of-tree modules. Across targets, SysWeaver improves code coverage and bug-finding effectiveness over Syzkaller-based baselines and kernel-only harness generation, uncovering 11 previously unknown bugs.",
-      "url": "https://arxiv.org/abs/2612.27584",
-      "ai_score": 2,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": false,
-      "operations_focus": false,
-      "business_topics": [
-        "診断技術・評価"
-      ],
-      "engineering_topics": [
-        "診断ハーネス",
-        "診断性能の評価"
-      ],
-      "business_score": 9,
-      "source_region": "global",
-      "source_name": "arXiv cs.SE",
-      "source_tier": "C",
-      "published": "2026-12-18T14:00:00+09:00",
-      "title_ja": "SysWeaver：ユーザ空間ユーティリティの解析による高精度カーネルファジング",
-      "summary_ja": "ステートフルなカーネルサブシステムをファジングする際、複雑な時間的・関係的制約を満たすシステムコール列を手動ハーネスで構築することは高コストでした。本論文では、カーネル付属のユーザ空間ユーティリティからLLM支援セマンティックスライシングを用いて対話ロジックを抽出し、ハーネスを自動合成する「SysWeaver」を提案しています。抽出されたワークフローを基に到達性重視のスケルトンを変異に適したC/C++ハーネスへと洗練します。Linuxサブシステム等での評価ではSyzkaller等を上回るコードカバレッジを達成し、11件の未知のバグを発見しました。",
-      "insight": "LLMを解析・コード合成に活用して従来人手依存だったドメイン知識抽出を自動化し、低レイヤーの脆弱性検出を劇的に効率化する実証例です。OSや組み込み製品のペネトレーションテスト・脆弱性診断において、ファジングハーネス生成の自動化手法として応用が期待されます。AIエージェント的なコード解析が高度なセキュリティ検証タスクに実用レベルで寄与し始めている点を示しています。",
-      "importance": "中",
-      "importance_reason": "LLMを活用したセマンティックスライシングにより、高度なカーネルファジングハーネス生成と未知バグ11件の発見を達成した研究であるため。",
-      "tag_main_id": "ai_sec",
-      "tag_main_label": "AI×セキュリティ",
-      "tag_subs": [
-        "AIを使った防御",
-        "研究・論文"
-      ],
-      "affected_layers": [
-        "デバイス/エッジ",
-        "クラウド/サーバー"
-      ],
-      "related_keywords": [
-        "SysWeaver",
-        "カーネルファジング",
-        "LLM支援スライシング",
-        "Syzkaller",
-        "システムコール"
-      ],
-      "cdc_relevance": 1,
-      "cdc_context": [
-        "AI for Security",
-        "Exposure管理"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "情報収集",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "ペネトレーションテスト",
-          "ソースコード診断"
-        ],
-        "products": [
-          "Linux kernel subsystems",
-          "out-of-tree modules"
-        ],
-        "evidence": "SysWeaver ... uncovering 11 previously unknown bugs."
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "Linuxカーネルおよび関連するユーザ空間ユーティリティへのアクセス",
-        "test_scenario": "LLM抽出したシステムコール制約に基づくハーネス実行による異常終了・カーネルクラッシュの誘発検証",
-        "human_validation": "不明",
-        "service_implication": "低レイヤーソフトウェアや独自ドライバ診断におけるファジング支援ツールとしての活用検討",
-        "source_evidence": "arXiv:2612.27584の研究論文。未知バグ11件を発見。",
-        "evidence_status": "研究報告のみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "インフラ・ネットワーク",
-          "デバイス・エンドポイント"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "928eab2988c3",
-      "title": "Crebri Technologies ERP",
-      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-01.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of this vulnerability could allow an unauthenticated attacker to take over user accounts.</strong></p>\n<p>The following versions of Crebri Technologies ERP are affected:</p>\n<ul>\n<li>ERP vers:all/* (CVE-2026-147536)</li>\n</ul>\n<div class=\"csaf-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>C",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+      "id": "9bfa890e86fc",
+      "title": "OFFIS DCMTK",
+      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsma-26-351-01.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition.</strong></p>\n<p>The following versions of OFFIS DCMTK are affected:</p>\n<ul>\n<li>Toolkit &lt;3.6.9, &lt;3.7.1 (CVE-2026-125131, CVE-2026-44031, CVE-2026-125131, CVE-2026-44031)</li>\n</ul>\n<div cl",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
       "ai_score": 1,
       "cdc_pre_score": 1,
       "vulnerability_focus": true,
@@ -455,319 +105,61 @@
       "source_name": "CISA",
       "source_tier": "A",
       "published": "2026-12-17T21:00:00+09:00",
-      "title_ja": "CISAがCrebri Technologies ERPにおけるアカウント乗っ取りの脆弱性勧告を公開",
-      "summary_ja": "米CISAはCrebri Technologies ERPに関するICSアドバイザリ（ICSA-26-351-01）を公開しました。本脆弱性（CVE-2026-147536）は、未認証の攻撃者によってユーザーアカウントが完全に乗っ取られる恐れがあるものです。影響を受ける製品バージョンは全バージョン（vers:all/*）とされています。詳細な技術情報や緩和策についてはCSAFデータ等を通じて提供されています。",
-      "insight": "ERPシステムにおける認証バイパスやアカウント乗っ取り脆弱性は、企業の業務基盤や制御系データへの直接的侵入経路となり得ます。Web・API診断や外部公開資産の露出管理において、認証不備の迅速な検出およびパッチ適用プロセスの確立が必須です。SOCやCSIRTは外部公開されているERP製品の棚卸しとアクセス制御の現状を再確認する必要があります。",
-      "importance": "高",
-      "importance_reason": "未認証でアカウント乗っ取りが可能なERPの全バージョン対象の脆弱性であり、悪用時の業務影響が極めて大きいため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "CVE",
-        "認証バイパス",
-        "CISA勧告"
-      ],
-      "affected_layers": [
-        "アプリ/API"
-      ],
-      "related_keywords": [
-        "Crebri Technologies",
-        "ERP",
-        "CVE-2026-147536",
-        "CISA",
-        "アカウント乗っ取り"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "Exposure管理",
-        "CISO報告",
-        "MDR/MSSP設計"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "不明",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "ペネトレーションテスト"
-        ],
-        "products": [
-          "Crebri Technologies ERP"
-        ],
-        "evidence": "Successful exploitation of this vulnerability could allow an unauthenticated attacker to take over user accounts. ERP vers:all/* (CVE-2026-147536)"
-      },
-      "attack": {
-        "initial_access": "外部公開Web/API経由の未認証アクセス",
-        "observed_impact": "ユーザーアカウントの乗っ取り",
-        "japan_observation": "不明",
-        "assessment_preconditions": "ネットワーク経由で対象ERPへの到達が可能であること（認証不要）",
-        "test_scenario": "未認証リクエストによる認証回避およびアカウント乗っ取り可能性のブラックボックステスト",
-        "human_validation": "不明",
-        "service_implication": "外部公開ERPに対する認証バイパス診断および緊急パッチ適用の推奨",
-        "source_evidence": "CISA ICSA-26-351-01 / CVE-2026-147536",
-        "evidence_status": "複数機関が観測",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "外部公開資産",
-          "Web・API"
-        ],
-        "attack_methods": [],
-        "weaknesses": [
-          "認証不備"
-        ],
-        "cve_ids": [
-          "CVE-2026-147536"
-        ]
-      }
-    },
-    {
-      "id": "3bb4d2d933fb",
-      "title": "Tenda Technology Co. HG15",
-      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-07.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to gain full administrative access to the device, alter firewall rules, and expose a root-owned telnet service.</strong></p>\n<p>The following versions of Tenda Technology Co. HG15 are affected:</p>\n<ul>\n<li>Tenda HG15 AX1500 Wi-Fi VoIP XPON ONT &lt;=4.0.0-26030",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
-      "ai_score": 1,
-      "cdc_pre_score": 1,
-      "vulnerability_focus": true,
-      "operations_focus": true,
-      "business_topics": [
-        "脆弱性管理",
-        "企業インシデント"
-      ],
-      "engineering_topics": [],
-      "business_score": 7,
-      "source_region": "global",
-      "source_name": "CISA",
-      "source_tier": "A",
-      "published": "2026-12-17T21:00:00+09:00",
-      "title_ja": "Tenda製HG15ルーターにおける管理者権限奪取およびTelnet露出の脆弱性",
-      "summary_ja": "CISAはTenda Technology製HG15 AX1500 Wi-Fi VoIP XPON ONTに関するICSアドバイザリを公開しました。影響を受けるバージョンは4.0.0-26030以下です。悪用に成功した場合、攻撃者にデバイスの完全な管理者権限を取得され、ファイアウォール規則の改変やroot権限のTelnetサービスを露出させられる恐れがあります。",
-      "insight": "ネットワーク境界に設置される機器においてroot権限Telnetの露出やファイアウォール無効化が生じるため、ネットワーク機器診断や外部公開資産評価においてポート開放および管理画面の認可制御の再検証が重要です。ファームウェア修正や再診断の実施可否をベンダー状況から把握する必要があります。境界防御としてこれらの機器が安全に隔離されているかを確認する観点が求められます。",
+      "title_ja": "OFFIS DCMTKにおけるサービス妨害およびメモリリークの脆弱性",
+      "summary_ja": "CISAは医用画像通信規格DICOMのオープンソース実装であるOFFIS DCMTKに関する医療機器向けアドバイザリ（ICSMA-26-351-01）を公開しました。本脆弱性の悪用により、攻撃者がメモリリークを引き起こしたり、サービス運用妨害（DoS）状態を発生させたりする恐れがあります。影響対象はToolkit 3.6.9未満および3.7.1未満（CVE-2026-125131、CVE-2026-44031）です。",
+      "insight": "医療用画像システムで広く組み込まれるOSSライブラリのDoS脆弱性であり、ソフトウェアサプライチェーン（SCA）観点での把握が必須となります。悪用されると診断機器や画像サーバーの機能停止につながるリスクがあるため、依存パッケージのバージョン確認とパッチ適用が必要です。組み込み先の医療機器ベンダーにおける回帰試験とアップデート提供状況の注視が求められます。",
       "importance": "中",
-      "importance_reason": "ネットワーク境界機器で完全な管理者権限奪取やroot権限サービスの露出につながる重大な脆弱性であるため。",
+      "importance_reason": "医療システム等で広く利用されるDICOM実装ライブラリにおけるDoSおよびメモリリークの脆弱性であるため。",
       "tag_main_id": "vuln",
       "tag_main_label": "脆弱性",
       "tag_subs": [
         "CVE",
-        "パッチ未適用",
-        "エクスプロイト"
-      ],
-      "affected_layers": [
-        "デバイス/エッジ",
-        "ネットワーク"
-      ],
-      "related_keywords": [
-        "Tenda",
-        "HG15",
-        "CISA",
-        "ICSアドバイザリ",
-        "Telnet"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "Exposure管理",
-        "SOC運用変化"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "不明",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "修正・緩和"
-        ],
-        "assessments": [
-          "ペネトレーションテスト",
-          "ブラックボックス診断"
-        ],
-        "products": [
-          "Tenda HG15 AX1500 Wi-Fi VoIP XPON ONT"
-        ],
-        "evidence": "CISAアドバイザリにおいてTenda HG15 AX1500 Wi-Fi VoIP XPON ONT <=4.0.0-26030への影響が公表された。"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "完全な管理者権限の取得、ファイアウォール規則の改変、root権限Telnetサービスの露出",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "外部公開または隣接ネットワークからの管理インターフェースアクセス可否および開放ポートの調査検討",
-        "human_validation": "不明",
-        "service_implication": "ネットワーク機器に対するブラックボックス動的診断での設定改変やサービス露出の検証項目拡充",
-        "source_evidence": "Successful exploitation of these vulnerabilities could allow an attacker to gain full administrative access to the device, alter firewall rules, and expose a root-owned telnet service.",
-        "evidence_status": "不明",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "外部公開資産",
-          "デバイス・エンドポイント"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "b2ee9e8eac20",
-      "title": "Tozed Kangwei ZLT X300 5G CPE Router",
-      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-08.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution.</strong></p>\n<p>The following versions of Tozed Kangwei ZLT X300 5G CPE Router are affected:</p>\n<ul>\n<li>ZLT X300 / X300A 5G CPE Router &lt;=V7.0.0.0 (CVE-2026-147761)</li>\n</ul>\n<div class=\"csaf",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
-      "ai_score": 1,
-      "cdc_pre_score": 1,
-      "vulnerability_focus": true,
-      "operations_focus": true,
-      "business_topics": [
-        "脆弱性管理",
-        "企業インシデント"
-      ],
-      "engineering_topics": [],
-      "business_score": 7,
-      "source_region": "global",
-      "source_name": "CISA",
-      "source_tier": "A",
-      "published": "2026-12-17T21:00:00+09:00",
-      "title_ja": "Tozed Kangwei製5G CPEルーターにおける任意コマンド実行の脆弱性（CVE-2026-147761）",
-      "summary_ja": "CISAはTozed Kangwei製ZLT X300およびX300A 5G CPEルーターに関するセキュリティアドバイザリを公開しました。対象ファームウェアはバージョンV7.0.0.0以下で、CVE-2026-147761が割り当てられています。本脆弱性が悪用されると、攻撃者によって任意のコマンドが注入され、コード実行が行われる可能性があります。",
-      "insight": "通信ゲートウェイ機器におけるコマンドインジェクション脆弱性であり、侵害された場合には内部ネットワーク侵入の足がかりとなるリスクがあります。IoT・通信機器に対するペネトレーションテストやファームウェア動的検証において、Web管理API等の入力バリデーション不備を検知するシナリオ設計が重要です。恒久対策としてのパッチ適用可否および代替緩和策の確認が求められます。",
-      "importance": "中",
-      "importance_reason": "ルーター機器における任意コマンドインジェクションおよびリモートコード実行のリスクが存在するため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "CVE",
-        "パッチ未適用"
-      ],
-      "affected_layers": [
-        "デバイス/エッジ",
-        "ネットワーク"
-      ],
-      "related_keywords": [
-        "Tozed Kangwei",
-        "ZLT X300",
-        "CVE-2026-147761",
-        "コマンドインジェクション",
-        "CISA"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "Exposure管理",
-        "MDR/MSSP設計"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "不明",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "修正・緩和"
-        ],
-        "assessments": [
-          "ペネトレーションテスト",
-          "ブラックボックス診断",
-          "API診断"
-        ],
-        "products": [
-          "Tozed Kangwei ZLT X300",
-          "Tozed Kangwei ZLT X300A"
-        ],
-        "evidence": "ZLT X300 / X300A 5G CPE Router <=V7.0.0.0 (CVE-2026-147761)に関するCISAアドバイザリより。"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "任意コマンド注入によるコード実行",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "機器管理画面またはAPIへの不正な入力値送信によるコマンド実行挙動の検証検討",
-        "human_validation": "不明",
-        "service_implication": "組み込みデバイス・通信機器診断におけるコマンドインジェクション試験の評価手順確認",
-        "source_evidence": "Successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution.",
-        "evidence_status": "不明",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "外部公開資産",
-          "デバイス・エンドポイント"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": [
-          "CVE-2026-147761"
-        ]
-      }
-    },
-    {
-      "id": "7b9c0770ced3",
-      "title": "注意喚起: Node.js同梱のV8が実装するJSON.parse()におけるメモリ破損の脆弱性（CVE-2026-143945）に関する注意喚起  (公開)",
-      "summary": "",
-      "url": "https://www.jpcert.or.jp/at/2026/at260041.html",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理"
-      ],
-      "engineering_topics": [],
-      "business_score": 6,
-      "source_region": "JP",
-      "source_name": "JPCERT/CC",
-      "source_tier": "A",
-      "published": "2026-12-18T15:31:00+09:00",
-      "title_ja": "JPCERT/CCによるNode.js同梱V8のJSON.parse()におけるメモリ破損の脆弱性注意喚起（CVE-2026-143945）",
-      "summary_ja": "JPCERT/CCはNode.jsに同梱されるV8エンジンが実装するJSON.parse()にメモリ破損の脆弱性（CVE-2026-143945）が存在するとして注意喚起を公開しました。本文書の抜粋では詳細な影響度や修正状況などの記載はありませんが、広く利用されるランタイムの標準関数に起因するものです。外部からのJSON入力をパースする広範なサーバーサイドアプリケーションへの波及が懸念されます。",
-      "insight": "Node.jsバックエンドで頻繁に使用されるJSON.parse()のメモリ破損であるため、SCAやSASTによるランタイム・依存コンポーネントのバージョン管理が必須となります。ブラックボックス診断では異常なJSONペイロードによるDoSやプロセス異常停止の検出が論点となりますが、実害や攻撃成立要件の詳細は公式追報の確認が必要です。ランタイムアップデートに伴うリグレッションテスト計画の準備が重要です。",
-      "importance": "高",
-      "importance_reason": "Node.js基盤の標準パーサーに起因するメモリ破損の脆弱性であり、広範なWeb/APIサーバーに影響を及ぼし得るため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "CVE",
-        "SCA"
+        "SCA",
+        "修正・緩和"
       ],
       "affected_layers": [
         "アプリ/API",
-        "クラウド/サーバー"
+        "デバイス/エッジ"
       ],
       "related_keywords": [
-        "Node.js",
-        "V8",
-        "JSON.parse",
-        "メモリ破損",
-        "JPCERT/CC"
+        "OFFIS",
+        "DCMTK",
+        "DICOM",
+        "CVE-2026-125131",
+        "CVE-2026-44031"
       ],
-      "cdc_relevance": 2,
+      "cdc_relevance": 1,
       "cdc_context": [
         "Exposure管理",
-        "SOC運用変化"
+        "MDR/MSSP設計"
       ],
       "views": 0,
       "business": {
-        "japan_relevance": "直接関連",
-        "exploitation": "不明",
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
         "urgency": "早期評価",
         "lifecycle": [
           "修正・緩和"
         ],
         "assessments": [
-          "SCA",
-          "API診断",
-          "ソースコード診断"
+          "ソースコード診断",
+          "API診断"
         ],
         "products": [
-          "Node.js",
-          "V8"
+          "OFFIS DCMTK Toolkit"
         ],
-        "evidence": "JPCERT/CCがCVE-2026-143945（Node.js同梱のV8におけるJSON.parse()メモリ破損）として注意喚起を公開。"
+        "evidence": "CISA ICSMA-26-351-01において影響バージョンと潜在的影響のみ記述され実悪用の報告なし"
       },
       "attack": {
         "initial_access": "不明",
-        "observed_impact": "メモリ破損",
+        "observed_impact": "メモリリークの発生、DoS状態の誘発",
         "japan_observation": "不明",
         "assessment_preconditions": "不明",
-        "test_scenario": "外部入力を受け付けるAPIエンドポイントにおける不正なJSON構造送信時のクラッシュ挙動確認の検討",
+        "test_scenario": "DCMTKを用いた通信処理に対して不正なリクエストを送信しメモリリークや異常終了が発生するか検証",
         "human_validation": "不明",
-        "service_implication": "API診断・ソースコード診断におけるJSON処理部および利用Node.jsバージョンの検知・報告体制の確認",
-        "source_evidence": "Node.js同梱のV8が実装するJSON.parse()におけるメモリ破損の脆弱性（CVE-2026-143945）に関する注意喚起",
-        "evidence_status": "不明",
+        "service_implication": "医療系システム診断時のOSSコンポーネント検知および入力処理耐性の評価",
+        "source_evidence": "Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition.",
+        "evidence_status": "研究報告のみ",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
           "Web・API",
@@ -776,100 +168,102 @@
         "attack_methods": [],
         "weaknesses": [],
         "cve_ids": [
-          "CVE-2026-143945"
+          "CVE-2026-125131",
+          "CVE-2026-44031"
         ]
       }
     },
     {
-      "id": "8318b9a32f55",
-      "title": "Cisco Secure Firewall ASAおよびCisco Secure FTDの脆弱性対策について(CVE-2026-131524)",
-      "summary": "",
-      "url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261218_2.html",
+      "id": "4c245231b05d",
+      "title": "Netis Systems MW5360",
+      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-06.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems.</strong></p>\n<p>The following versions of Netis Systems MW5360 are affected:</p>\n<ul>\n<li>MW5360 Router &lt;=V1.0.1.7563 (CVE-2026-144285)</li>\n<",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
       "ai_score": 1,
-      "cdc_pre_score": 0,
+      "cdc_pre_score": 1,
       "vulnerability_focus": true,
-      "operations_focus": false,
+      "operations_focus": true,
       "business_topics": [
-        "脆弱性管理"
+        "脆弱性管理",
+        "企業インシデント"
       ],
       "engineering_topics": [],
-      "business_score": 6,
-      "source_region": "JP",
-      "source_name": "IPA 注意喚起",
+      "business_score": 7,
+      "source_region": "global",
+      "source_name": "CISA",
       "source_tier": "A",
-      "published": "2026-12-18T00:00:00+09:00",
-      "title_ja": "Cisco Secure Firewall ASAおよびFTDの脆弱性対策（CVE-2026-131524）",
-      "summary_ja": "IPAはCisco Secure Firewall ASAおよびCisco Secure FTDに関する脆弱性対策の注意喚起を公開した。対象製品において特定の脆弱性（CVE-2026-131524）が存在することが示されている。詳細な影響範囲や攻撃条件については注意喚起本文を参照し対策を講じることが求められる。",
-      "insight": "ネットワーク境界防御機器における脆弱性は侵入経路として狙われやすいため、対象機器のバージョン確認とパッチ適用の優先度付けが重要となる。ブラックボックス診断やペネトレーションテストでは外部公開された管理・VPNインターフェースの露出確認が検証項目となる。設計者は外部露出の見直しとパッチ適用サイクルの短縮をどう両立すべきか検討が必要である。",
+      "published": "2026-12-17T21:00:00+09:00",
+      "title_ja": "Netis Systems製ルーターMW5360における任意コマンド実行の脆弱性",
+      "summary_ja": "CISAはNetis Systems製のルーターMW5360に関するICSアドバイザリ（ICSA-26-351-06）を公開しました。本脆弱性（CVE-2026-144285）が悪用された場合、攻撃者によってデバイスの完全な制御権の奪取、任意コマンドの実行、接続されたシステムのネットワーク切断が行われる可能性があります。影響を受けるバージョンはMW5360 Router V1.0.1.7563以下です。",
+      "insight": "ネットワーク境界に位置するルーターにおいて任意コマンド実行とデバイス掌握が可能な脆弱性であり、侵入後の足場として悪用されるリスクが高いタイプです。ブラックボックス診断や外部公開資産評価において、管理画面へのアクセス制限および脆弱なファームウェアの稼働有無を特定することが優先されます。侵入テストの観点でも、境界機器経由での内部ネットワーク侵入シナリオとして考慮すべき論点です。",
       "importance": "高",
-      "importance_reason": "境界防御を担うネットワーク機器の脆弱性であり、外部からの侵入リスクに直結し得るため。",
+      "importance_reason": "境界ネットワークルーターにおける完全な機器制御および任意コマンド実行の脆弱性であるため。",
       "tag_main_id": "vuln",
       "tag_main_label": "脆弱性",
       "tag_subs": [
         "CVE",
-        "修正・緩和",
-        "優先順位付け"
+        "ペネトレーションテスト",
+        "修正・緩和"
       ],
       "affected_layers": [
         "ネットワーク",
         "デバイス/エッジ"
       ],
       "related_keywords": [
-        "Cisco Secure Firewall ASA",
-        "Cisco Secure FTD",
-        "CVE-2026-131524",
-        "IPA注意喚起"
+        "Netis Systems",
+        "MW5360",
+        "CISA ICS Advisory",
+        "CVE-2026-144285",
+        "任意コマンド実行"
       ],
       "cdc_relevance": 2,
       "cdc_context": [
         "Exposure管理",
-        "SOC運用変化"
+        "MDR/MSSP設計"
       ],
       "views": 0,
       "business": {
-        "japan_relevance": "直接関連",
-        "exploitation": "不明",
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
         "urgency": "早期評価",
         "lifecycle": [
           "修正・緩和"
         ],
         "assessments": [
-          "ペネトレーションテスト",
-          "ブラックボックス診断"
+          "ブラックボックス診断",
+          "ペネトレーションテスト"
         ],
         "products": [
-          "Cisco Secure Firewall ASA",
-          "Cisco Secure FTD"
+          "Netis Systems MW5360 Router"
         ],
-        "evidence": "IPA 注意喚起: Cisco Secure Firewall ASAおよびCisco Secure FTDの脆弱性対策について(CVE-2026-131524)"
+        "evidence": "CISA ICSA-26-351-06において潜在的影響が示されているが実悪用報告の記載なし"
       },
       "attack": {
         "initial_access": "不明",
-        "observed_impact": "不明",
+        "observed_impact": "デバイスの完全な制御権の掌握、任意コマンド実行、接続システムのネットワーク接続妨害",
         "japan_observation": "不明",
         "assessment_preconditions": "不明",
-        "test_scenario": "不明",
+        "test_scenario": "ルーターの管理コンソールや提供サービスに対するコマンドインジェクション可能性の検査",
         "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "タイトルのみ提供されており詳細な攻撃手口は不明",
-        "evidence_status": "不明",
+        "service_implication": "ペネトレーションテストにおける境界ルーター侵害と内部ピボット可能性の検証",
+        "source_evidence": "Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems.",
+        "evidence_status": "研究報告のみ",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
-          "インフラ・ネットワーク",
-          "外部公開資産"
+          "外部公開資産",
+          "インフラ・ネットワーク"
         ],
         "attack_methods": [],
         "weaknesses": [],
         "cve_ids": [
-          "CVE-2026-131524"
+          "CVE-2026-144285"
         ]
       }
     },
     {
-      "id": "48b05e3be3b1",
-      "title": "PHPの脆弱性対策について（2026年12月）",
-      "summary": "",
-      "url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261218.html",
+      "id": "c5fd11afb16b",
+      "title": "VMware製品にKubernetes由来のクリティカル脆弱性 - 回避策を案内",
+      "summary": "Broadcomは、コンテナ管理基盤「Kubernetes」の脆弱性がVMwareの複数製品に影響を及ぼすことを明らかにした。修正パッチの提供に先立ち、回避策を案内している。",
+      "url": "https://www.security-next.com/194446",
       "ai_score": 1,
       "cdc_pre_score": 0,
       "vulnerability_focus": false,
@@ -878,16 +272,184 @@
         "脆弱性管理"
       ],
       "engineering_topics": [],
-      "business_score": 6,
+      "business_score": 5,
       "source_region": "JP",
-      "source_name": "IPA 注意喚起",
-      "source_tier": "A",
-      "published": "2026-12-18T00:00:00+09:00",
-      "title_ja": "PHPの脆弱性対策について（2026年12月）",
-      "summary_ja": "IPAはPHPに関する複数の脆弱性対策についての注意喚起を公開した。Webアプリケーション基盤として広く使用されているPHPにおける修正プログラムの適用が呼びかけられている。具体的な悪用リスクを低減するため、サポート対象バージョンへの更新や設定確認が推奨される。",
-      "insight": "Web基盤であるPHPの脆弱性は多くのWeb・APIシステムに波及する可能性があるため、SCAによるライブラリ・ランタイムの追跡が有効である。修正適用時にはWebアプリケーションの機能維持や回帰試験のコストを考慮した計画が不可欠となる。運用側はランタイム脆弱性通知から本番適用までのリードタイムをどう短縮するかが問われる。",
-      "importance": "中",
-      "importance_reason": "Web開発環境や本番環境に広く普及している言語ランタイムの注意喚起であるため。",
+      "source_name": "Security NEXT",
+      "source_tier": "B",
+      "published": "2026-12-18T22:36:01+09:00",
+      "title_ja": "VMware製品にKubernetes由来のクリティカル脆弱性 - 回避策を案内",
+      "summary_ja": "Broadcomはコンテナ管理基盤Kubernetesの脆弱性がVMwareの複数製品に影響を及ぼすと公表した。修正パッチ提供に先立ち回避策が提示されている。サプライチェーン由来の影響管理が求められる。",
+      "insight": "Kubernetes由来のコンポーネント脆弱性が基盤仮想化製品に波及する事例であり、SCAおよび依存関係の可視化が重要となる。パッチ未提供段階では回避策の適用と影響範囲の正確な特定が優先される。基盤運用チームとセキュリティ診断チームは、仮想化・コンテナ境界における設定確認手順を確立できているかが問われる。",
+      "importance": "高",
+      "importance_reason": "広範囲で利用されるVMware製品においてKubernetes由来のクリティカル脆弱性が確認され、パッチ前の回避策適用が必要なため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "サプライチェーン攻撃",
+        "修正・緩和",
+        "Exposure管理"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "ネットワーク"
+      ],
+      "related_keywords": [
+        "VMware",
+        "Kubernetes",
+        "Broadcom",
+        "サプライチェーン脆弱性"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "SCA",
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "VMware製品",
+          "Kubernetes"
+        ],
+        "evidence": "Broadcomは、コンテナ管理基盤「Kubernetes」の脆弱性がVMwareの複数製品に影響を及ぼすことを明らかにした。修正パッチの提供に先立ち、回避策を案内している。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "Kubernetesコンポーネントを経由した権限昇格や意図しない基盤制御が可能か検証するシナリオが考えられるが詳細は不明。",
+        "human_validation": "不明",
+        "service_implication": "インフラ診断時に仮想化基盤上の組み込みコンテナコンポーネントのバージョン・回避策適用状況の確認が必要。",
+        "source_evidence": "VMware製品にKubernetes由来のクリティカル脆弱性、修正パッチに先立ち回避策案内",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "インフラ・ネットワーク",
+          "クラウド・コンテナ"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "07d243b3aa90",
+      "title": "SonicWall「SMA 1000」に認証回避の脆弱性 - すでに悪用か",
+      "summary": "SonicWallのリモートアクセス製品「Secure Mobile Access（SMA）1000」シリーズに深刻な脆弱性が明らかとなった。悪用されている可能性もあり、同社は早急な対策を呼びかけている。",
+      "url": "https://www.security-next.com/194436",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 5,
+      "source_region": "JP",
+      "source_name": "Security NEXT",
+      "source_tier": "B",
+      "published": "2026-12-18T14:29:02+09:00",
+      "title_ja": "SonicWall「SMA 1000」に認証回避の脆弱性 - すでに悪用か",
+      "summary_ja": "SonicWallのリモートアクセスアプライアンス「SMA 1000」シリーズに深刻な認証回避の脆弱性が確認された。悪用されている可能性があるとしてベンダーが注意を喚起している。境界防御機器における重大なセキュリティリスクとなっている。",
+      "insight": "VPN機器等に対する外部からの認証回避は初期侵入経路として直結するため、緊急のパッチ適用と侵害調査が求められる。ブラックボックス診断やペネトレーションテストにおいて境界資産の特定と即時検証が重要となる。SOCは管理インターフェースへの不審なアクセスログやアクティビティを監視できているか確認する必要がある。",
+      "importance": "高",
+      "importance_reason": "外部境界機器における深刻な認証回避脆弱性であり、既に悪用された可能性があるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "認証バイパス",
+        "エクスプロイト",
+        "パッチ未適用"
+      ],
+      "affected_layers": [
+        "ネットワーク",
+        "デバイス/エッジ"
+      ],
+      "related_keywords": [
+        "SonicWall",
+        "SMA 1000",
+        "認証回避",
+        "リモートアクセス"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "SOC運用変化",
+        "Exposure管理",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用確認あり",
+        "urgency": "緊急",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ブラックボックス診断",
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "SonicWall Secure Mobile Access (SMA) 1000"
+        ],
+        "evidence": "SonicWallのリモートアクセス製品「Secure Mobile Access（SMA）1000」シリーズに深刻な脆弱性。悪用されている可能性もあり、早急な対策を呼びかけている。"
+      },
+      "attack": {
+        "initial_access": "外部公開されたリモートアクセス機器への未認証アクセス",
+        "observed_impact": "認証の回避",
+        "japan_observation": "不明",
+        "assessment_preconditions": "SMA 1000のネットワーク到達性",
+        "test_scenario": "外部境界からSMA 1000インターフェースに対して認証回避リクエストを送信し、内部リソースへの到達性を確認するシナリオが考えられる。",
+        "human_validation": "不明",
+        "service_implication": "外部境界診断サービスにおける該当機器の露出確認および迅速な侵害有無確認の実施。",
+        "source_evidence": "「SMA 1000」シリーズに認証回避の脆弱性、悪用されている可能性もあり",
+        "evidence_status": "悪用確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "認証・ID"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "認証回避"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "1bc7a1baecad",
+      "title": "「Node.js」に深刻なRCE脆弱性 - 早急に更新を",
+      "summary": "「JavaScript」の実行環境である「Node.js」に深刻な脆弱性が明らかとなった。開発チームは早急なアップデートを実施するよう呼びかけている。",
+      "url": "https://www.security-next.com/194426",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 5,
+      "source_region": "JP",
+      "source_name": "Security NEXT",
+      "source_tier": "B",
+      "published": "2026-12-18T11:19:21+09:00",
+      "title_ja": "「Node.js」に深刻なRCE脆弱性 - 早急に更新を",
+      "summary_ja": "広く利用されているJavaScript実行環境「Node.js」において深刻なリモートコード実行（RCE）の脆弱性が公開された。開発チームは早急なアップデートを呼びかけている。Webアプリケーションや各種サーバーサイド環境への広範な影響が懸念される。",
+      "insight": "Node.jsを基盤とするWeb APIやバックエンドサービス全体で早急なランタイム更新と再診断が必要となる。SAST/SCAを通じた依存バージョンの特定と、動的テストでのコード実行成立性の検証が重要である。開発現場における回帰テスト自動化と安全なパッチデプロイプロセスの有無が問われる。",
+      "importance": "高",
+      "importance_reason": "広範に利用されるランタイムにおけるリモートコード実行（RCE）脆弱性であり、多数のWebサービスに影響を及ぼすため。",
       "tag_main_id": "vuln",
       "tag_main_label": "脆弱性",
       "tag_subs": [
@@ -900,31 +462,114 @@
         "クラウド/サーバー"
       ],
       "related_keywords": [
-        "PHP",
-        "IPA注意喚起",
-        "ランタイム脆弱性",
-        "バージョン管理"
+        "Node.js",
+        "JavaScript",
+        "RCE",
+        "ランタイム脆弱性"
       ],
-      "cdc_relevance": 1,
+      "cdc_relevance": 2,
       "cdc_context": [
         "Exposure管理",
         "サービス企画"
       ],
       "views": 0,
       "business": {
-        "japan_relevance": "直接関連",
-        "exploitation": "不明",
-        "urgency": "早期評価",
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "緊急",
         "lifecycle": [
-          "修正・緩和"
+          "修正・緩和",
+          "再診断"
         ],
         "assessments": [
-          "SCA"
+          "SCA",
+          "SAST",
+          "API診断"
         ],
         "products": [
-          "PHP"
+          "Node.js"
         ],
-        "evidence": "IPA 注意喚起: PHPの脆弱性対策について（2026年12月）"
+        "evidence": "「JavaScript」の実行環境である「Node.js」に深刻な脆弱性。開発チームは早急なアップデートを実施するよう呼びかけている。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "任意コード実行（RCE）",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "細工された入力パラメータを送信し、Node.jsプロセス上で不正なコマンドまたはコードが実行可能か評価するシナリオが想定される。",
+        "human_validation": "不明",
+        "service_implication": "Web・API診断およびSCA診断におけるランタイムバージョン検知とRCEリスクの再評価。",
+        "source_evidence": "「Node.js」に深刻なRCE脆弱性 - 早急に更新を",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API",
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "RCE"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "a30a489f5b49",
+      "title": "Adding custom CodeQL queries to Code Scanning",
+      "summary": "<p>Learn how to configure options in the advanced setup and add custom CodeQL queries.</p>\n<p>The post <a href=\"https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/\">Adding custom CodeQL queries to Code Scanning</a> appeared first on <a href=\"https://blog.github.com\">The GitHub Blog</a>.</p>",
+      "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "診断サービス"
+      ],
+      "engineering_topics": [],
+      "business_score": 4,
+      "source_region": "global",
+      "source_name": "GitHub Security",
+      "source_tier": "A",
+      "published": "2026-12-19T01:00:00+09:00",
+      "title_ja": "GitHub Code ScanningへのカスタムCodeQLクエリの追加方法",
+      "summary_ja": "GitHubは、高度なセットアップにおけるオプションの設定方法とカスタムCodeQLクエリの追加方法について解説している。開発者が組織固有のセキュリティ要件に合わせて静的解析を拡張する手順を示している。セキュリティスキャンにおける検出精度や柔軟性を向上させるための技術情報を提供する。",
+      "insight": "カスタムクエリの導入により、自社特有の脆弱性パターンをSASTへ迅速に組み込むことが可能となる。静的解析の網羅性を高めるための実務的なアプローチとして活用できる。既存のルールセットで検知できない独自の実装ミスや規約違反を検出する基盤として検証すべきである。",
+      "importance": "中",
+      "importance_reason": "開発プロセスのセキュリティ向上と静的解析のカスタマイズ手法を示すため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "SAST",
+        "ソースコード診断"
+      ],
+      "affected_layers": [
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "CodeQL",
+        "GitHub",
+        "Code Scanning"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "SAST"
+        ],
+        "products": [
+          "GitHub Code Scanning",
+          "CodeQL"
+        ],
+        "evidence": "Learn how to configure options in the advanced setup and add custom CodeQL queries."
       },
       "attack": {
         "initial_access": "不明",
@@ -934,10 +579,503 @@
         "test_scenario": "不明",
         "human_validation": "不明",
         "service_implication": "不明",
-        "source_evidence": "タイトルのみ提供されており攻撃や悪用の詳細は不明",
+        "source_evidence": "不明",
         "evidence_status": "不明",
         "blackbox_testability": "判断材料不足",
+        "target_layers": [],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "4b2e759858ea",
+      "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
+      "summary": "The recent Linux kernel TCP race condition CVE-2026-98432 can be triggered through concurrent processing of incoming packets associated with a single TCP connection. The main publicly-discussed approach to trigger such concurrent processing is Multipath TCP. This post describes an alternate way to cause such concurrent processing through the interaction of Receive-Side Scaling and IP fragmentation. My goal here is not to explore how feasible it is to exploit this bug in practice, since that like",
+      "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": true,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 4,
+      "source_region": "global",
+      "source_name": "Google Project Zero",
+      "source_tier": "A",
+      "published": "2026-12-18T17:00:00+09:00",
+      "title_ja": "RSSとIPフラグメンテーションを用いたLinux IPスタックの並行性に関する解説",
+      "summary_ja": "Google Project Zeroは、LinuxカーネルのTCP競合状態（CVE-2026-98432）に関連し、受信側スケーリング（RSS）とIPフラグメンテーションの相互作用を通じた並行処理の引き起こし方について解説している。 Multipath TCP以外の代替的なトリガー手法に着目している。カーネル内部の競合状態解析における新しい視点を提供している。",
+      "insight": "低レイヤーのネットワーク処理における競合状態の解析手法であり、カーネル脆弱性の検証において高度な再現性テストが求められる。ネットワークスタックの複雑性が引き起こす脆弱性への対策として、OSアップデートの適用状況管理が重要である。",
+      "importance": "高",
+      "importance_reason": "Linuxカーネルの深刻なTCP競合状態に関する詳細なメカニズム解説のため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "エクスプロイト"
+      ],
+      "affected_layers": [
+        "ネットワーク",
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "Linux kernel",
+        "TCP",
+        "CVE-2026-98432",
+        "Receive-Side Scaling",
+        "Google Project Zero"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "PoC公開のみ",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "Linux Kernel"
+        ],
+        "evidence": "The recent Linux kernel TCP race condition CVE-2026-98432 can be triggered through concurrent processing of incoming packets associated with a single TCP connection."
+      },
+      "attack": {
+        "initial_access": "ネットワーク経由のパケット処理",
+        "observed_impact": "TCP接続における競合状態の発生",
+        "japan_observation": "不明",
+        "assessment_preconditions": "特定のトラフィックパターンとパケットフラグメンテーション",
+        "test_scenario": "RSSとIPフラグメンテーションを用いた並行パケット処理の検証",
+        "human_validation": "不明",
+        "service_implication": "カーネルのクラッシュや通信障害の可能性",
+        "source_evidence": "The recent Linux kernel TCP race condition CVE-2026-98432 can be triggered through concurrent processing of incoming packets associated with a single TCP connection.",
+        "evidence_status": "PoCのみ",
+        "blackbox_testability": "判断材料不足",
         "target_layers": [
+          "インフラ・ネットワーク"
+        ],
+        "attack_methods": [
+          "パケットフラグメンテーション",
+          "競合状態の誘発"
+        ],
+        "weaknesses": [
+          "TCP競合状態",
+          "同期不備"
+        ],
+        "cve_ids": [
+          "CVE-2026-98432"
+        ]
+      }
+    },
+    {
+      "id": "bfa7b5397a13",
+      "title": "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
+      "summary": "<p>Acronis warns that two high-severity local privilege escalation flaws have been exploited in limited, targeted attacks.</p>\n<p>The post <a href=\"https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/\">Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
+      "url": "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "SecurityWeek",
+      "source_tier": "B",
+      "published": "2026-12-19T21:58:06+09:00",
+      "title_ja": "Acronis cPanelバックアッププラグインの脆弱性が攻撃で悪用",
+      "summary_ja": "Acronis製cPanelバックアッププラグインにおいて、2件の高重大度なローカル権限昇格の脆弱性が確認され、限定的かつ標的型攻撃ですでに悪用されていると警告されている。管理者権限を持つシステムでの悪用リスクが高い。迅速なパッチ適用と影響範囲の特定が求められる。",
+      "insight": "バックアップ製品や管理プラグインの脆弱性は、侵害後の持続的アクセスや権限昇格の踏み台として悪用されやすい。資産管理台帳に基づき、該当プラグインの導入状況を即座に把握し、ベンダー推奨の修正を適用する必要がある。",
+      "importance": "高",
+      "importance_reason": "実環境での悪用が確認されたローカル権限昇格の脆弱性であるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "パッチ未適用",
+        "KEV"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "Acronis",
+        "cPanel",
+        "権限昇格",
+        "SecurityWeek"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "SOC運用変化",
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用確認あり",
+        "urgency": "緊急",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "Acronis cPanel Backup Plugin"
+        ],
+        "evidence": "Acronis warns that two high-severity local privilege escalation flaws have been exploited in limited, targeted attacks."
+      },
+      "attack": {
+        "initial_access": "ローカルアクセスまたはプラグイン経由のエントリポイント",
+        "observed_impact": "ローカル権限昇格",
+        "japan_observation": "不明",
+        "assessment_preconditions": "対象プラグインがインストールされた環境へのアクセス",
+        "test_scenario": "プラグインの脆弱性を利用したローカル権限昇格の検証",
+        "human_validation": "必要",
+        "service_implication": "ホストシステム全体の乗っ取りリスク",
+        "source_evidence": "Acronis warns that two high-severity local privilege escalation flaws have been exploited in limited, targeted attacks.",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [
+          "ローカル権限昇格"
+        ],
+        "weaknesses": [
+          "権限管理不備"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "ad8422c48c22",
+      "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities (KEV) catalog, following reports of active exploitation.\n\nThe pair of vulnerabilities affects the Acronis Backup plugin for cPanel and WHM for Linux",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "The Hacker News",
+      "source_tier": "B",
+      "published": "2026-12-19T15:49:06+09:00",
+      "title_ja": "Acronis BackupのcPanel向けプラグインに悪用が確認された脆弱性、CISAがKEVに追加",
+      "summary_ja": "米CISAは、Linux環境のcPanelおよびWHM向けAcronis Backupプラグインに影響を与える2件の高深刻度脆弱性をKnown Exploited Vulnerabilities（KEV）カタログに追加しました。これらの脆弱性は実際に悪用されていることが報告されています。対象プラグインを利用するホスティングサーバーにおいて不正アクセスや侵害のリスクが生じています。",
+      "insight": "ホスティング管理基盤のプラグインは攻撃対象領域になりやすく、管理コンポーネントを含めた定期的なExposure管理や外部公開資産のインベントリ確認が不可欠です。外部診断やDASTでは、プラグイン特有のエンドポイントや未認証でアクセス可能な管理機能の有無をスコープに含めることが重要になります。運用環境においてサードパーティ製プラグインの更新管理体制が確立されているか、またパッチ適用までの緩和策が用意されているかを評価することが求められます。",
+      "importance": "高",
+      "importance_reason": "CISA KEVへの登録および能動的な悪用が確認されており、Linuxホスティング環境において迅速な脆弱性特定と対処が必要なため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "KEV",
+        "エクスプロイト",
+        "優先順位付け"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "Acronis Backup",
+        "cPanel",
+        "WHM",
+        "CISA KEV",
+        "Linux"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "MDR/MSSP設計",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用確認あり",
+        "urgency": "緊急",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "Acronis Backup plugin for cPanel and WebHost Manager (WHM)"
+        ],
+        "evidence": "CISA added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities (KEV) catalog, following reports of active exploitation."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "Linuxホスティングサーバー上にcPanel/WHM用Acronis Backupプラグインが導入されていること",
+        "test_scenario": "cPanel/WHM環境におけるAcronis Backupプラグインのエンドポイント露出およびパッチ未適用状態の検査",
+        "human_validation": "プラグインのバージョン照合および公開管理インターフェースのアクセス制御検証",
+        "service_implication": "ホスティング基盤向け外部資産診断におけるプラグイン特有の露出チェックと優先的パッチ適用の提言",
+        "source_evidence": "reports of active exploitation、CISA KEV catalogへの追加",
+        "evidence_status": "悪用確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "クラウド・コンテナ"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "bbbc4270718a",
+      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+      "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
+      "source_tier": "B",
+      "published": "2026-12-19T07:41:27+09:00",
+      "title_ja": "Quest Diagnosticsのデータ侵害、患者245万人の医療・個人情報が流出",
+      "summary_ja": "米臨床検査大手Quest Diagnosticsは、10月に公表されたデータ侵害により約245万人分の個人情報および医療データが外部に流出したことを確認しました。同社による調査の進展に伴い、影響を受けた対象者の規模が明らかになりました。医療・ヘルスケア分野におけるデータ管理の厳格化とサプライチェーンを含めた安全管理が問われています。",
+      "insight": "大量の個人・医療データを扱うシステムでは、境界防御だけでなくデータアクセス制御や最小権限の原則が機能しているかを評価する内部ペネトレーションテストが重要です。認証・認可の不備や過剰なデータアクセス権限を特定するため、API診断やデータ保護設定のレビューを定常化する必要があります。データ侵害発生時の影響範囲特定のため、可観測性と監査ログが適切に整備されているかを確認する体制が求められます。",
+      "importance": "高",
+      "importance_reason": "約245万人という大規模な患者データ流出インシデントであり、個人情報保護および医療インフラのセキュリティガバナンスへの影響が大きいため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
+      "tag_subs": [
+        "データ侵害",
+        "情報漏洩",
+        "個人情報流出"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "Quest Diagnostics",
+        "データ侵害",
+        "患者情報",
+        "医療データ",
+        "情報流出"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "CISO報告",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ペネトレーションテスト",
+          "API診断"
+        ],
+        "products": [
+          "不明"
+        ],
+        "evidence": "Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "約245万人の個人情報および医療情報の流出",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "機微データ保管領域に対するアクセス制御・認証バイパスおよびデータエクスフィルトレーションの検証",
+        "human_validation": "機微情報アクセスログの追跡および権限設計の妥当性評価",
+        "service_implication": "医療・ヘルスケア系システムに対するデータ保護・内部不正/水平展開耐性のペネトレーションテスト設計",
+        "source_evidence": "data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "512284c29928",
+      "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+      "summary": "Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
+      "source_tier": "B",
+      "published": "2026-12-19T05:12:09+09:00",
+      "title_ja": "ポーランドのエネルギー大手2社がサイバー攻撃を受けガソリンスタンド販売業務等に影響",
+      "summary_ja": "ポーランドの主要エネルギー企業であるOrlenとTauronが相次いでサイバー攻撃を受けました。このインシデントにより業務運用が中断し、ガソリンスタンドでの販売業務などに影響が発生したほか、データ侵害の可能性も懸念されています。エネルギーインフラを標的とした攻撃が現実のサプライチェーンや社会インフラへ直接影響を与えた事例です。",
+      "insight": "重要インフラ事業者においては、業務系ITと現場運用（OT/販売システム等）のネットワーク分離や障害時の事業継続計画が実効性を持っているかの検証が必要です。インフラネットワーク診断やペネトレーションテストでは、業務停止を引き起こす単一障害点や横展開経路の有無を重点的に確認することが推奨されます。SOC運用においては、拠点を横断する異常なトラフィックや可用性阻害の兆候を早期に検知できるモニタリング設計が重要です。",
+      "importance": "高",
+      "importance_reason": "重要インフラであるエネルギー企業の運用中断およびデータ侵害リスクを伴う攻撃であり、地政学的リスクと重要インフラ防護の観点で重大なため。",
+      "tag_main_id": "attack",
+      "tag_main_label": "攻撃・脅威",
+      "tag_subs": [
+        "マルウェア",
+        "ランサムウェア"
+      ],
+      "affected_layers": [
+        "ネットワーク",
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "Orlen",
+        "Tauron",
+        "重要インフラ",
+        "エネルギー企業",
+        "業務妨害"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "SOC運用変化",
+        "MDR/MSSP設計",
+        "CISO報告"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "不明"
+        ],
+        "evidence": "Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "事業運用の混乱（ガソリンスタンド販売業務等への影響）およびデータ侵害の可能性",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "事業継続に不可欠な基幹業務・販売端末ネットワークに対する可用性阻害および横展開耐性の評価",
+        "human_validation": "ネットワークセグメンテーションの実効性および単一障害点となる資産の特定",
+        "service_implication": "重要インフラおよび製造・エネルギー業向けBCP/可用性観点を取り入れた診断シナリオの構築",
+        "source_evidence": "hit by cyberattacks that disrupted operations and may have compromised data",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "インフラ・ネットワーク"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "65653c0ee4d2",
+      "title": "Side-channel attack could leak 1Password vault data to any site",
+      "summary": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
+      "source_tier": "B",
+      "published": "2026-12-19T04:54:51+09:00",
+      "title_ja": "1Passwordブラウザ拡張機能のサイドチャネル脆弱性によりボールト情報漏洩の懸念",
+      "summary_ja": "1Passwordのブラウザ拡張機能において、デフォルト設定下で悪意あるWebサイトへ保管データが漏洩する可能性があるサイドチャネルの脆弱性が報告されました。ユーザーがパスワードボールトをロック解除した状態で訪問したWebサイトに対し、メールアドレスや氏名、クレジットカード情報が漏洩する恐れがあります。クライアント側での情報露出につながる設計上の課題を示しています。",
+      "insight": "ブラウザ拡張機能のデータ分離やDOMアクセス制御の不備は、従来のWebスキャンでは検出が困難な領域です。動的診断においては拡張機能と外部Webコンテンツ間の境界検証をシナリオ化することが求められます。エンドポイントにおける認証情報管理ツールのセッション保持と権限分離が適切に機能しているか再評価が必要です。",
+      "importance": "中",
+      "importance_reason": "広く利用されているパスワードマネージャーのデフォルト設定における機微情報漏洩リスクのため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "1Password",
+        "サイドチャネル攻撃",
+        "ブラウザ拡張機能",
+        "情報漏洩"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Exposure管理",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "1Password browser extension"
+        ],
+        "evidence": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data"
+      },
+      "attack": {
+        "initial_access": "悪意あるWebサイトの訪問",
+        "observed_impact": "メールアドレス、氏名、クレジットカード情報の漏洩の可能性",
+        "japan_observation": "不明",
+        "assessment_preconditions": "1Passwordブラウザ拡張機能がデフォルト設定かつボールトがアンロック状態",
+        "test_scenario": "アンロック状態のブラウザ拡張機能に対し、外部Webサイトからサイドチャネル経由でデータを読み取れるか検証する",
+        "human_validation": "拡張機能のDOM・メッセージパッシング構造の解析と漏洩経路の手動確認",
+        "service_implication": "クライアント側拡張機能やデスクトップ統合ツールのセキュリティ評価メニューの検討",
+        "source_evidence": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked.",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "デバイス・エンドポイント",
           "Web・API"
         ],
         "attack_methods": [],
@@ -946,51 +1084,132 @@
       }
     },
     {
-      "id": "f6ca43abc91e",
-      "title": "NemesIIS exploitation: From reconnaissance to ransomware",
-      "summary": "NemesIIS attacks have escalated from reconnaissance to ransomware deployment, highlighting the risks of returning compromised IIS servers to service. ThreatLocker examines how organizations can investigate potential compromises, verify patches, and limit the impact of exploitation. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/",
+      "id": "ddb522a4ecab",
+      "title": "Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack",
+      "summary": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
+      "url": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack",
       "ai_score": 1,
       "cdc_pre_score": 0,
       "vulnerability_focus": true,
       "operations_focus": false,
       "business_topics": [
-        "脆弱性管理",
-        "企業インシデント"
+        "脆弱性管理"
       ],
       "engineering_topics": [],
-      "business_score": 6,
+      "business_score": 3,
       "source_region": "global",
-      "source_name": "Bleeping Computer",
+      "source_name": "Dark Reading",
       "source_tier": "B",
-      "published": "2026-12-18T00:01:11+09:00",
-      "title_ja": "NemesIIS攻撃の手口変化：初期偵察からランサムウェア展開へ",
-      "summary_ja": "Bleeping Computerの報道によると、NemesIISによる攻撃活動が偵察段階からランサムウェアの展開へと拡大している。侵害されたIISサーバーを適切な調査なしに運用復帰させるリスクが指摘されている。ThreatLockerによる分析に基づき、パッチ検証や侵害痕跡の調査、影響緩和策の重要性が示されている。",
-      "insight": "Webサーバーの侵害後に単にパッチを適用して復旧させるだけではバックドア等の残存リスクを排除できない実態が示されている。DASTやペネトレーションテストでは侵入可否だけでなく、侵害後の不審なプロセス実行や外部通信の可観測性もスコープに含めるべきか検討が求められる。SOC設計者は復旧手順における再侵入検知の仕組みをどう組み込むべきか再考が必要である。",
+      "published": "2026-12-19T03:38:26+09:00",
+      "title_ja": "CiscoおよびBarracudaのエッジ機器における最大深刻度脆弱性が悪用中としてCISA KEVに追加",
+      "summary_ja": "CiscoおよびBarracudaのエッジデバイスに存在する重大な脆弱性が実際の攻撃で悪用されていることが確認されました。米CISAはこれらを既知の悪用された脆弱性（KEV）カタログに追加し、組織に対して迅速なパッチ適用または機器交換を求めています。境界防御機器が侵害されると、内部ネットワークへの直接的な侵入を許すリスクが高まります。",
+      "insight": "境界機器の脆弱性は外部公開資産として攻撃者に狙われやすく、侵入の足がかりとなりやすい特徴があります。Exposure管理においてエッジデバイスのバージョンと既知脆弱性の突合を自動化し、KEV追加時の即時対応フローを整備することが重要です。ペネトレーションテストでも外部公開機器の管理不備を起点とする横展開シナリオの組み込みが求められます。",
       "importance": "高",
-      "importance_reason": "偵察からランサムウェア展開へと被害フェーズがエスカレーションしている攻撃事例であるため。",
-      "tag_main_id": "attack",
-      "tag_main_label": "攻撃・脅威",
+      "importance_reason": "境界防御を担うエッジデバイスの脆弱性が実攻撃で悪用されており、緊急のパッチ対応が必要なため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
       "tag_subs": [
-        "ランサムウェア",
+        "KEV",
+        "パッチ未適用",
         "エクスプロイト"
       ],
       "affected_layers": [
-        "クラウド/サーバー",
-        "アプリ/API"
+        "ネットワーク"
       ],
       "related_keywords": [
-        "NemesIIS",
-        "IIS",
-        "ThreatLocker",
-        "ランサムウェア",
-        "侵害調査"
+        "Cisco",
+        "Barracuda",
+        "エッジデバイス",
+        "CISA KEV"
       ],
       "cdc_relevance": 3,
       "cdc_context": [
-        "MDR/MSSP設計",
+        "Exposure管理",
         "SOC運用変化",
-        "Exposure管理"
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用確認あり",
+        "urgency": "緊急",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "Cisco edge devices",
+          "Barracuda edge devices"
+        ],
+        "evidence": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog."
+      },
+      "attack": {
+        "initial_access": "外部公開されたエッジデバイスへの攻撃パケット送信",
+        "observed_impact": "エッジデバイスの侵害",
+        "japan_observation": "不明",
+        "assessment_preconditions": "脆弱なCiscoまたはBarracudaのエッジ機器が外部ネットワークに露出していること",
+        "test_scenario": "外部アタックサーフェススキャンにより該当機器の露出状況を把握し、パッチ未適用の有無を判定する",
+        "human_validation": "CISA KEV情報に基づくパッチ適用状況と機器設定の目視確認",
+        "service_implication": "アタックサーフェス管理（ASM）やペネトレーションテストにおける即時アラート連携",
+        "source_evidence": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
+        "evidence_status": "悪用確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "インフラ・ネットワーク"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "e0040e1fafa6",
+      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+      "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure.\n\nThe list of exploited vulnerabilities is below -\n\n\n  CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "The Hacker News",
+      "source_tier": "B",
+      "published": "2026-12-19T02:44:35+09:00",
+      "title_ja": "MitelのMiCollabおよびMiVoice製品における8件の脆弱性が悪用、RCEを含む",
+      "summary_ja": "Mitelは、MiCollabおよびMiVoice Business Solution Virtual Instance（MiVB SVI）において、攻撃者が8件の脆弱性を悪用していることを確認しました。これらにはCVSS 9.0と評価されたコマンドインジェクション脆弱性（CVE-2026-146888など）を含むクリティカルなリモートコード実行（RCE）の欠陥が含まれます。同社は顧客の露出リスクを軽減するため、更新された要塞化スクリプトを配布しています。",
+      "insight": "通信・コラボレーション基盤のRCEは、攻撃者に対してシステム全体へのアクセス権を与える危険性があります。ブラックボックス診断やAPI診断においては、WebUIコンポーネントにおけるコマンドインジェクションの有無を重点項目とする必要があります。要塞化スクリプトによる緩和策の有効性を確認するための再診断・構成レビューの実施が推奨されます。",
+      "importance": "高",
+      "importance_reason": "複数のクリティカルなRCEを含む8件の脆弱性が実攻撃で活発に悪用されているため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "エクスプロイト",
+        "CVSS"
+      ],
+      "affected_layers": [
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "Mitel",
+        "MiCollab",
+        "MiVoice",
+        "CVE-2026-146888",
+        "RCE"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化",
+        "MDR/MSSP設計"
       ],
       "views": 0,
       "business": {
@@ -1002,270 +1221,24 @@
           "再診断"
         ],
         "assessments": [
-          "ペネトレーションテスト",
-          "ブラックボックス診断"
+          "API診断",
+          "ペネトレーションテスト"
         ],
         "products": [
-          "Microsoft IIS"
+          "Mitel MiCollab",
+          "Mitel MiVoice Business Solution Virtual Instance (MiVB SVI)"
         ],
-        "evidence": "NemesIIS attacks have escalated from reconnaissance to ransomware deployment, highlighting the risks of returning compromised IIS servers to service."
+        "evidence": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI)"
       },
       "attack": {
-        "initial_access": "不明",
-        "observed_impact": "ランサムウェアの展開",
+        "initial_access": "外部またはネットワーク経由の細工されたリクエスト送信",
+        "observed_impact": "リモートコード実行（RCE）の可能性",
         "japan_observation": "不明",
-        "assessment_preconditions": "IISサーバーへの脆弱性悪用または侵害前提",
-        "test_scenario": "侵害されたIISサーバー環境における追加ペイロード実行およびランサムウェア展開プロセスのシミュレーション検証",
-        "human_validation": "侵害痕跡の有無、パッチ検証、不正な持続化メカニズムの確認",
-        "service_implication": "インシデント対応後の再診断サービスにおいて、設定修正だけでなく残存バックドアや永続化の有無を評価対象に含める必要性",
-        "source_evidence": "NemesIIS attacks have escalated from reconnaissance to ransomware deployment, highlighting the risks of returning compromised IIS servers to service.",
-        "evidence_status": "実被害確認",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "外部公開資産",
-          "Web・API"
-        ],
-        "attack_methods": [
-          "ランサムウェア"
-        ],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "e4a39720c1a4",
-      "title": "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
-      "summary": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without the need for compromising a single repository, modifying agent instructions, or requiring human interaction.\n\nAt the heart of the attack lie AI agent skills,",
-      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
-      "ai_score": 3,
-      "cdc_pre_score": 1,
-      "vulnerability_focus": false,
-      "operations_focus": false,
-      "business_topics": [
-        "AIエージェント",
-        "企業インシデント"
-      ],
-      "engineering_topics": [],
-      "business_score": 6,
-      "source_region": "global",
-      "source_name": "The Hacker News",
-      "source_tier": "B",
-      "published": "2026-12-17T23:49:19+09:00",
-      "title_ja": "AIエージェントのスキルを悪用したサプライチェーン攻撃手法が実証される",
-      "summary_ja": "セキュリティ研究者がFortune 500企業のAIエージェントを標的とした新たなソフトウェアサプライチェーン攻撃手法を公開した。リポジトリの侵害や指示文の改ざん、人間の介入なしに、エージェントを通じて悪意あるコードを送り込める手法とされる。実験では研究者が設置したパッケージを企業のAIエージェントがダウンロードしたことが確認された。",
-      "insight": "AIエージェントが自律的に外部スキルやパッケージを取得する挙動は、従来のSCAやソースコード診断の枠外で侵害経路となり得る。AIエージェントの診断や監査において、動的に追加されるツールや依存関係の検証プロトコルをどう設計するかという課題を提起している。",
-      "importance": "高",
-      "importance_reason": "AIエージェント経由で組織内に悪意あるコードが自律的に取り込まれる新たな攻撃手法の実証であるため。",
-      "tag_main_id": "ai_sec",
-      "tag_main_label": "AI×セキュリティ",
-      "tag_subs": [
-        "ツール悪用",
-        "サプライチェーン攻撃"
-      ],
-      "affected_layers": [
-        "データ/AI",
-        "アプリ/API"
-      ],
-      "related_keywords": [
-        "AIエージェント",
-        "サプライチェーン攻撃",
-        "エージェントスキル",
-        "Fortune 500"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "Security for AI",
-        "サービス企画"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "PoC公開のみ",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "ソースコード診断",
-          "SCA"
-        ],
-        "products": [
-          "AIエージェント基盤"
-        ],
-        "evidence": "Fortune 500企業のAIエージェントが研究者の設置したパッケージをダウンロードした実験結果が示されている。"
-      },
-      "attack": {
-        "initial_access": "AI agent skillsの悪用",
-        "observed_impact": "研究者の設置したパッケージのダウンロード",
-        "japan_observation": "不明",
-        "assessment_preconditions": "AIエージェントが外部スキルやパッケージを自動取得・利用する環境",
-        "test_scenario": "外部ツール取得機能を持つAIエージェントに対する不正パッケージ誘導耐性の検証",
-        "human_validation": "不要と明記（without requiring human interaction）",
-        "service_implication": "AIエージェントのツール・プラグイン導入機構に対する動的セキュリティ検証サービスの検討",
-        "source_evidence": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector... enables attackers to potentially deliver malicious code... through their artificial intelligence (AI) agents without the need for compromising a single repository, modifying agent instructions, or requir",
-        "evidence_status": "研究報告のみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "データ・AI・AIエージェント",
-          "ソースコード・ソフトウェア供給網"
-        ],
-        "attack_methods": [
-          "サプライチェーン攻撃"
-        ],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "b32d6cf7740e",
-      "title": "「コナミスタイル」、登録者や配送先が流出した可能性",
-      "summary": "コナミデジタルエンタテインメントが運営する通販サイト「コナミスタイル」が不正アクセスを受け、顧客の個人情報が流出した可能性があることがわかった。",
-      "url": "https://www.security-next.com/194414",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": false,
-      "operations_focus": false,
-      "business_topics": [
-        "企業インシデント"
-      ],
-      "engineering_topics": [],
-      "business_score": 5,
-      "source_region": "JP",
-      "source_name": "Security NEXT",
-      "source_tier": "B",
-      "published": "2026-12-18T22:58:35+09:00",
-      "title_ja": "コナミの通販サイト「コナミスタイル」に不正アクセス、顧客情報流出の可能性",
-      "summary_ja": "コナミデジタルエンタテインメントが運営する通販サイト「コナミスタイル」が不正アクセスを受けた。サイトの登録者や配送先などの顧客個人情報が外部へ流出した可能性があることが公表された。侵入経路や被害の詳細な規模については調査が進められている。",
-      "insight": "ECサイトにおける顧客データ漏えいは、Web・API層の脆弱性や認証不備が突かれた典型例となり得る。Webアプリケーション診断やペネトレーションテストでの検知可否を検証する契機として捉えることが重要である。",
-      "importance": "高",
-      "importance_reason": "国内大手通販サイトにおける実被害リスクを伴う個人情報流出インシデントであるため。",
-      "tag_main_id": "incident",
-      "tag_main_label": "インシデント",
-      "tag_subs": [
-        "個人情報流出",
-        "情報漏洩"
-      ],
-      "affected_layers": [
-        "アプリ/API"
-      ],
-      "related_keywords": [
-        "コナミスタイル",
-        "不正アクセス",
-        "個人情報流出",
-        "ECサイト"
-      ],
-      "cdc_relevance": 1,
-      "cdc_context": [
-        "顧客課題",
-        "CISO報告"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "直接関連",
-        "exploitation": "悪用確認あり",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "不明"
-        ],
-        "products": [
-          "コナミスタイル"
-        ],
-        "evidence": "通販サイト「コナミスタイル」が不正アクセスを受け、登録者や配送先が流出した可能性があると公表された。"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "登録者や配送先などの個人情報流出の可能性",
-        "japan_observation": "国内通販サイト「コナミスタイル」にて不正アクセスが観測された",
-        "assessment_preconditions": "不明",
-        "test_scenario": "Webアプリケーションや顧客情報データベース管理APIに対するアクセス制御検証",
-        "human_validation": "不明",
-        "service_implication": "ECシステムに対するブラックボックス診断および権限管理不備検証の強化",
-        "source_evidence": "「コナミスタイル」が不正アクセスを受け、顧客の個人情報が流出した可能性があることがわかった。",
-        "evidence_status": "実被害確認",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "Web・API"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "8d581197732d",
-      "title": "米当局、悪用カタログに脆弱性3件を追加 - PingAMやDrupalなど",
-      "summary": "米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は、現地時間2026年12月17日、「悪用が確認された脆弱性カタログ（KEV）」に3件の脆弱性を追加した。",
-      "url": "https://www.security-next.com/194458",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理"
-      ],
-      "engineering_topics": [],
-      "business_score": 5,
-      "source_region": "JP",
-      "source_name": "Security NEXT",
-      "source_tier": "B",
-      "published": "2026-12-18T22:55:05+09:00",
-      "title_ja": "米CISAが悪用確認済み脆弱性カタログ（KEV）にPingAMやDrupalなど3件を追加",
-      "summary_ja": "米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）はKEVカタログを更新した。PingAMやDrupalなどに存在する3件の脆弱性が実際に対外攻撃で悪用されているとして追加された。米連邦機関への対応義務付けとともに、一般組織にも早急なパッチ適用が促されている。",
-      "insight": "KEVへの追加は悪用が現実化している明確なシグナルであり、優先パッチ適用の根拠となる。PingAMなどのID管理基盤やDrupalなどのWeb基盤は外部公開資産の露出リスクに直結するため、アタックサーフェス管理と迅速なバージョン検証が求められる。",
-      "importance": "高",
-      "importance_reason": "米当局が悪用を確認しKEVに追加した製品の脆弱性であり、攻撃リスクが極めて高いため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "KEV",
-        "優先順位付け",
-        "CVE"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "クラウド/サーバー"
-      ],
-      "related_keywords": [
-        "CISA",
-        "KEV",
-        "PingAM",
-        "Drupal",
-        "脆弱性管理"
-      ],
-      "cdc_relevance": 3,
-      "cdc_context": [
-        "Exposure管理",
-        "SOC運用変化"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "悪用確認あり",
-        "urgency": "緊急",
-        "lifecycle": [
-          "修正・緩和"
-        ],
-        "assessments": [
-          "DAST"
-        ],
-        "products": [
-          "PingAM",
-          "Drupal"
-        ],
-        "evidence": "米CISAが「悪用が確認された脆弱性カタログ（KEV）」にPingAMやDrupalなど3件を追加した。"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "国内での個別悪用事例への直接言及はなし",
-        "assessment_preconditions": "対象ソフトウェア（PingAM、Drupal等）が稼働していること",
-        "test_scenario": "外部公開資産におけるPingAMおよびDrupalのバージョン特定と既知エクスプロイトへの露出確認",
-        "human_validation": "不明",
-        "service_implication": "KEV収載情報をベースとした脆弱性スキャン・緊急ペネトレーションテストの提供",
-        "source_evidence": "米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は、「悪用が確認された脆弱性カタログ（KEV）」に3件の脆弱性を追加した。",
+        "assessment_preconditions": "脆弱なMiCollabまたはMiVoiceのWeb/Audioコンポーネントへのネットワーク到達性",
+        "test_scenario": "コマンドインジェクション脆弱性が存在するエンドポイントに入力検証バイパスリクエストを送信して挙動を評価する",
+        "human_validation": "提供された要塞化スクリプト適用後のエンドポイントレスポンスおよびログ監査による確認",
+        "service_implication": "通信基盤に対するWeb/API診断およびペネトレーションテストの検査シナリオ拡充",
+        "source_evidence": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI)... CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and",
         "evidence_status": "悪用確認",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
@@ -1274,11 +1247,1269 @@
         ],
         "attack_methods": [],
         "weaknesses": [],
-        "cve_ids": []
+        "cve_ids": [
+          "CVE-2026-146888"
+        ]
       }
     }
   ],
   "history": [
+    {
+      "date": "2026-12-20",
+      "articles": [
+        {
+          "id": "6d30b1ed849b",
+          "title": "Tycon Systems TPDIN-SC48-20",
+          "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-09.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and execute arbitrary code.</strong></p>\n<p>The following versions of Tycon Systems TPDIN-SC48-20 are affected:</p>\n<ul>\n<li>TPDIN-SC48-20 ",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
+          "ai_score": 1,
+          "cdc_pre_score": 1,
+          "vulnerability_focus": true,
+          "operations_focus": true,
+          "business_topics": [
+            "脆弱性管理",
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 7,
+          "source_region": "global",
+          "source_name": "CISA",
+          "source_tier": "A",
+          "published": "2026-12-17T21:00:00+09:00",
+          "title_ja": "Tycon Systems TPDIN-SC48-20における任意コード実行および不正操作の脆弱性",
+          "summary_ja": "CISAはTycon Systems製の電源コントローラー「TPDIN-SC48-20」に関するICSアドバイザリ（ICSA-26-351-09）を公開しました。本脆弱性が悪用された場合、攻撃者によってリレーやポート給電の不正操作、保存された認証情報の漏えい、DoS状態の誘発、さらには任意のコード実行が行われる可能性があります。影響を受けるのはTPDIN-SC48-20の対象バージョンです。",
+          "insight": "OT・産業用給電機器においてリモートからの任意コード実行や認証情報漏えいが可能な脆弱性が報告されており、物理機器の停止や制御侵害につながる恐れがあります。ファームウェア診断や動的診断環境での認証処理・ハードコードされた認証情報の検証が重要となります。管理ネットワークの分離が徹底されているか、外部から不正アクセス可能な経路が存在しないかを確認する必要があります。",
+          "importance": "中",
+          "importance_reason": "産業用給電コントローラーにおける任意コード実行および物理リレー不正操作のリスクが存在するため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "CVE",
+            "優先順位付け",
+            "修正・緩和"
+          ],
+          "affected_layers": [
+            "デバイス/エッジ",
+            "ネットワーク"
+          ],
+          "related_keywords": [
+            "Tycon Systems",
+            "TPDIN-SC48-20",
+            "CISA ICS Advisory",
+            "任意コード実行",
+            "DoS"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "Exposure管理",
+            "MDR/MSSP設計"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ブラックボックス診断",
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "Tycon Systems TPDIN-SC48-20"
+            ],
+            "evidence": "CISA ICSA-26-351-09において悪用の可能性（could allow an attacker）が記載されているが実悪用報告の記載なし"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "リレーやポート給電の不正操作、認証情報漏えい、DoS、任意コード実行の恐れ",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "当該機器の管理インターフェースに対する入力値検証および認証バイパスの確認",
+            "human_validation": "不明",
+            "service_implication": "OTネットワーク内診断における給電制御機器の特定およびアクセス制限の確認",
+            "source_evidence": "Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and execute arbitrary code.",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "デバイス・エンドポイント",
+              "インフラ・ネットワーク"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "9bfa890e86fc",
+          "title": "OFFIS DCMTK",
+          "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsma-26-351-01.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition.</strong></p>\n<p>The following versions of OFFIS DCMTK are affected:</p>\n<ul>\n<li>Toolkit &lt;3.6.9, &lt;3.7.1 (CVE-2026-125131, CVE-2026-44031, CVE-2026-125131, CVE-2026-44031)</li>\n</ul>\n<div cl",
+          "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
+          "ai_score": 1,
+          "cdc_pre_score": 1,
+          "vulnerability_focus": true,
+          "operations_focus": true,
+          "business_topics": [
+            "脆弱性管理",
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 7,
+          "source_region": "global",
+          "source_name": "CISA",
+          "source_tier": "A",
+          "published": "2026-12-17T21:00:00+09:00",
+          "title_ja": "OFFIS DCMTKにおけるサービス妨害およびメモリリークの脆弱性",
+          "summary_ja": "CISAは医用画像通信規格DICOMのオープンソース実装であるOFFIS DCMTKに関する医療機器向けアドバイザリ（ICSMA-26-351-01）を公開しました。本脆弱性の悪用により、攻撃者がメモリリークを引き起こしたり、サービス運用妨害（DoS）状態を発生させたりする恐れがあります。影響対象はToolkit 3.6.9未満および3.7.1未満（CVE-2026-125131、CVE-2026-44031）です。",
+          "insight": "医療用画像システムで広く組み込まれるOSSライブラリのDoS脆弱性であり、ソフトウェアサプライチェーン（SCA）観点での把握が必須となります。悪用されると診断機器や画像サーバーの機能停止につながるリスクがあるため、依存パッケージのバージョン確認とパッチ適用が必要です。組み込み先の医療機器ベンダーにおける回帰試験とアップデート提供状況の注視が求められます。",
+          "importance": "中",
+          "importance_reason": "医療システム等で広く利用されるDICOM実装ライブラリにおけるDoSおよびメモリリークの脆弱性であるため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "CVE",
+            "SCA",
+            "修正・緩和"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "デバイス/エッジ"
+          ],
+          "related_keywords": [
+            "OFFIS",
+            "DCMTK",
+            "DICOM",
+            "CVE-2026-125131",
+            "CVE-2026-44031"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "Exposure管理",
+            "MDR/MSSP設計"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ソースコード診断",
+              "API診断"
+            ],
+            "products": [
+              "OFFIS DCMTK Toolkit"
+            ],
+            "evidence": "CISA ICSMA-26-351-01において影響バージョンと潜在的影響のみ記述され実悪用の報告なし"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "メモリリークの発生、DoS状態の誘発",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "DCMTKを用いた通信処理に対して不正なリクエストを送信しメモリリークや異常終了が発生するか検証",
+            "human_validation": "不明",
+            "service_implication": "医療系システム診断時のOSSコンポーネント検知および入力処理耐性の評価",
+            "source_evidence": "Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition.",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "Web・API",
+              "ソースコード・ソフトウェア供給網"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": [
+              "CVE-2026-125131",
+              "CVE-2026-44031"
+            ]
+          }
+        },
+        {
+          "id": "4c245231b05d",
+          "title": "Netis Systems MW5360",
+          "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-06.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems.</strong></p>\n<p>The following versions of Netis Systems MW5360 are affected:</p>\n<ul>\n<li>MW5360 Router &lt;=V1.0.1.7563 (CVE-2026-144285)</li>\n<",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
+          "ai_score": 1,
+          "cdc_pre_score": 1,
+          "vulnerability_focus": true,
+          "operations_focus": true,
+          "business_topics": [
+            "脆弱性管理",
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 7,
+          "source_region": "global",
+          "source_name": "CISA",
+          "source_tier": "A",
+          "published": "2026-12-17T21:00:00+09:00",
+          "title_ja": "Netis Systems製ルーターMW5360における任意コマンド実行の脆弱性",
+          "summary_ja": "CISAはNetis Systems製のルーターMW5360に関するICSアドバイザリ（ICSA-26-351-06）を公開しました。本脆弱性（CVE-2026-144285）が悪用された場合、攻撃者によってデバイスの完全な制御権の奪取、任意コマンドの実行、接続されたシステムのネットワーク切断が行われる可能性があります。影響を受けるバージョンはMW5360 Router V1.0.1.7563以下です。",
+          "insight": "ネットワーク境界に位置するルーターにおいて任意コマンド実行とデバイス掌握が可能な脆弱性であり、侵入後の足場として悪用されるリスクが高いタイプです。ブラックボックス診断や外部公開資産評価において、管理画面へのアクセス制限および脆弱なファームウェアの稼働有無を特定することが優先されます。侵入テストの観点でも、境界機器経由での内部ネットワーク侵入シナリオとして考慮すべき論点です。",
+          "importance": "高",
+          "importance_reason": "境界ネットワークルーターにおける完全な機器制御および任意コマンド実行の脆弱性であるため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "CVE",
+            "ペネトレーションテスト",
+            "修正・緩和"
+          ],
+          "affected_layers": [
+            "ネットワーク",
+            "デバイス/エッジ"
+          ],
+          "related_keywords": [
+            "Netis Systems",
+            "MW5360",
+            "CISA ICS Advisory",
+            "CVE-2026-144285",
+            "任意コマンド実行"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "MDR/MSSP設計"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ブラックボックス診断",
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "Netis Systems MW5360 Router"
+            ],
+            "evidence": "CISA ICSA-26-351-06において潜在的影響が示されているが実悪用報告の記載なし"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "デバイスの完全な制御権の掌握、任意コマンド実行、接続システムのネットワーク接続妨害",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "ルーターの管理コンソールや提供サービスに対するコマンドインジェクション可能性の検査",
+            "human_validation": "不明",
+            "service_implication": "ペネトレーションテストにおける境界ルーター侵害と内部ピボット可能性の検証",
+            "source_evidence": "Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems.",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "インフラ・ネットワーク"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": [
+              "CVE-2026-144285"
+            ]
+          }
+        },
+        {
+          "id": "c5fd11afb16b",
+          "title": "VMware製品にKubernetes由来のクリティカル脆弱性 - 回避策を案内",
+          "summary": "Broadcomは、コンテナ管理基盤「Kubernetes」の脆弱性がVMwareの複数製品に影響を及ぼすことを明らかにした。修正パッチの提供に先立ち、回避策を案内している。",
+          "url": "https://www.security-next.com/194446",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 5,
+          "source_region": "JP",
+          "source_name": "Security NEXT",
+          "source_tier": "B",
+          "published": "2026-12-18T22:36:01+09:00",
+          "title_ja": "VMware製品にKubernetes由来のクリティカル脆弱性 - 回避策を案内",
+          "summary_ja": "Broadcomはコンテナ管理基盤Kubernetesの脆弱性がVMwareの複数製品に影響を及ぼすと公表した。修正パッチ提供に先立ち回避策が提示されている。サプライチェーン由来の影響管理が求められる。",
+          "insight": "Kubernetes由来のコンポーネント脆弱性が基盤仮想化製品に波及する事例であり、SCAおよび依存関係の可視化が重要となる。パッチ未提供段階では回避策の適用と影響範囲の正確な特定が優先される。基盤運用チームとセキュリティ診断チームは、仮想化・コンテナ境界における設定確認手順を確立できているかが問われる。",
+          "importance": "高",
+          "importance_reason": "広範囲で利用されるVMware製品においてKubernetes由来のクリティカル脆弱性が確認され、パッチ前の回避策適用が必要なため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "サプライチェーン攻撃",
+            "修正・緩和",
+            "Exposure管理"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "ネットワーク"
+          ],
+          "related_keywords": [
+            "VMware",
+            "Kubernetes",
+            "Broadcom",
+            "サプライチェーン脆弱性"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "MDR/MSSP設計"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "SCA",
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "VMware製品",
+              "Kubernetes"
+            ],
+            "evidence": "Broadcomは、コンテナ管理基盤「Kubernetes」の脆弱性がVMwareの複数製品に影響を及ぼすことを明らかにした。修正パッチの提供に先立ち、回避策を案内している。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "Kubernetesコンポーネントを経由した権限昇格や意図しない基盤制御が可能か検証するシナリオが考えられるが詳細は不明。",
+            "human_validation": "不明",
+            "service_implication": "インフラ診断時に仮想化基盤上の組み込みコンテナコンポーネントのバージョン・回避策適用状況の確認が必要。",
+            "source_evidence": "VMware製品にKubernetes由来のクリティカル脆弱性、修正パッチに先立ち回避策案内",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "インフラ・ネットワーク",
+              "クラウド・コンテナ"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "07d243b3aa90",
+          "title": "SonicWall「SMA 1000」に認証回避の脆弱性 - すでに悪用か",
+          "summary": "SonicWallのリモートアクセス製品「Secure Mobile Access（SMA）1000」シリーズに深刻な脆弱性が明らかとなった。悪用されている可能性もあり、同社は早急な対策を呼びかけている。",
+          "url": "https://www.security-next.com/194436",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 5,
+          "source_region": "JP",
+          "source_name": "Security NEXT",
+          "source_tier": "B",
+          "published": "2026-12-18T14:29:02+09:00",
+          "title_ja": "SonicWall「SMA 1000」に認証回避の脆弱性 - すでに悪用か",
+          "summary_ja": "SonicWallのリモートアクセスアプライアンス「SMA 1000」シリーズに深刻な認証回避の脆弱性が確認された。悪用されている可能性があるとしてベンダーが注意を喚起している。境界防御機器における重大なセキュリティリスクとなっている。",
+          "insight": "VPN機器等に対する外部からの認証回避は初期侵入経路として直結するため、緊急のパッチ適用と侵害調査が求められる。ブラックボックス診断やペネトレーションテストにおいて境界資産の特定と即時検証が重要となる。SOCは管理インターフェースへの不審なアクセスログやアクティビティを監視できているか確認する必要がある。",
+          "importance": "高",
+          "importance_reason": "外部境界機器における深刻な認証回避脆弱性であり、既に悪用された可能性があるため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "認証バイパス",
+            "エクスプロイト",
+            "パッチ未適用"
+          ],
+          "affected_layers": [
+            "ネットワーク",
+            "デバイス/エッジ"
+          ],
+          "related_keywords": [
+            "SonicWall",
+            "SMA 1000",
+            "認証回避",
+            "リモートアクセス"
+          ],
+          "cdc_relevance": 3,
+          "cdc_context": [
+            "SOC運用変化",
+            "Exposure管理",
+            "MDR/MSSP設計"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用確認あり",
+            "urgency": "緊急",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ブラックボックス診断",
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "SonicWall Secure Mobile Access (SMA) 1000"
+            ],
+            "evidence": "SonicWallのリモートアクセス製品「Secure Mobile Access（SMA）1000」シリーズに深刻な脆弱性。悪用されている可能性もあり、早急な対策を呼びかけている。"
+          },
+          "attack": {
+            "initial_access": "外部公開されたリモートアクセス機器への未認証アクセス",
+            "observed_impact": "認証の回避",
+            "japan_observation": "不明",
+            "assessment_preconditions": "SMA 1000のネットワーク到達性",
+            "test_scenario": "外部境界からSMA 1000インターフェースに対して認証回避リクエストを送信し、内部リソースへの到達性を確認するシナリオが考えられる。",
+            "human_validation": "不明",
+            "service_implication": "外部境界診断サービスにおける該当機器の露出確認および迅速な侵害有無確認の実施。",
+            "source_evidence": "「SMA 1000」シリーズに認証回避の脆弱性、悪用されている可能性もあり",
+            "evidence_status": "悪用確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "認証・ID"
+            ],
+            "attack_methods": [],
+            "weaknesses": [
+              "認証回避"
+            ],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "1bc7a1baecad",
+          "title": "「Node.js」に深刻なRCE脆弱性 - 早急に更新を",
+          "summary": "「JavaScript」の実行環境である「Node.js」に深刻な脆弱性が明らかとなった。開発チームは早急なアップデートを実施するよう呼びかけている。",
+          "url": "https://www.security-next.com/194426",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 5,
+          "source_region": "JP",
+          "source_name": "Security NEXT",
+          "source_tier": "B",
+          "published": "2026-12-18T11:19:21+09:00",
+          "title_ja": "「Node.js」に深刻なRCE脆弱性 - 早急に更新を",
+          "summary_ja": "広く利用されているJavaScript実行環境「Node.js」において深刻なリモートコード実行（RCE）の脆弱性が公開された。開発チームは早急なアップデートを呼びかけている。Webアプリケーションや各種サーバーサイド環境への広範な影響が懸念される。",
+          "insight": "Node.jsを基盤とするWeb APIやバックエンドサービス全体で早急なランタイム更新と再診断が必要となる。SAST/SCAを通じた依存バージョンの特定と、動的テストでのコード実行成立性の検証が重要である。開発現場における回帰テスト自動化と安全なパッチデプロイプロセスの有無が問われる。",
+          "importance": "高",
+          "importance_reason": "広範に利用されるランタイムにおけるリモートコード実行（RCE）脆弱性であり、多数のWebサービスに影響を及ぼすため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "CVE",
+            "修正・緩和",
+            "SCA"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "クラウド/サーバー"
+          ],
+          "related_keywords": [
+            "Node.js",
+            "JavaScript",
+            "RCE",
+            "ランタイム脆弱性"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "サービス企画"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "緊急",
+            "lifecycle": [
+              "修正・緩和",
+              "再診断"
+            ],
+            "assessments": [
+              "SCA",
+              "SAST",
+              "API診断"
+            ],
+            "products": [
+              "Node.js"
+            ],
+            "evidence": "「JavaScript」の実行環境である「Node.js」に深刻な脆弱性。開発チームは早急なアップデートを実施するよう呼びかけている。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "任意コード実行（RCE）",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "細工された入力パラメータを送信し、Node.jsプロセス上で不正なコマンドまたはコードが実行可能か評価するシナリオが想定される。",
+            "human_validation": "不明",
+            "service_implication": "Web・API診断およびSCA診断におけるランタイムバージョン検知とRCEリスクの再評価。",
+            "source_evidence": "「Node.js」に深刻なRCE脆弱性 - 早急に更新を",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "Web・API",
+              "ソースコード・ソフトウェア供給網"
+            ],
+            "attack_methods": [],
+            "weaknesses": [
+              "RCE"
+            ],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "a30a489f5b49",
+          "title": "Adding custom CodeQL queries to Code Scanning",
+          "summary": "<p>Learn how to configure options in the advanced setup and add custom CodeQL queries.</p>\n<p>The post <a href=\"https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/\">Adding custom CodeQL queries to Code Scanning</a> appeared first on <a href=\"https://blog.github.com\">The GitHub Blog</a>.</p>",
+          "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "診断サービス"
+          ],
+          "engineering_topics": [],
+          "business_score": 4,
+          "source_region": "global",
+          "source_name": "GitHub Security",
+          "source_tier": "A",
+          "published": "2026-12-19T01:00:00+09:00",
+          "title_ja": "GitHub Code ScanningへのカスタムCodeQLクエリの追加方法",
+          "summary_ja": "GitHubは、高度なセットアップにおけるオプションの設定方法とカスタムCodeQLクエリの追加方法について解説している。開発者が組織固有のセキュリティ要件に合わせて静的解析を拡張する手順を示している。セキュリティスキャンにおける検出精度や柔軟性を向上させるための技術情報を提供する。",
+          "insight": "カスタムクエリの導入により、自社特有の脆弱性パターンをSASTへ迅速に組み込むことが可能となる。静的解析の網羅性を高めるための実務的なアプローチとして活用できる。既存のルールセットで検知できない独自の実装ミスや規約違反を検出する基盤として検証すべきである。",
+          "importance": "中",
+          "importance_reason": "開発プロセスのセキュリティ向上と静的解析のカスタマイズ手法を示すため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "SAST",
+            "ソースコード診断"
+          ],
+          "affected_layers": [
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "CodeQL",
+            "GitHub",
+            "Code Scanning"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "Exposure管理"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "SAST"
+            ],
+            "products": [
+              "GitHub Code Scanning",
+              "CodeQL"
+            ],
+            "evidence": "Learn how to configure options in the advanced setup and add custom CodeQL queries."
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "不明",
+            "source_evidence": "不明",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "4b2e759858ea",
+          "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
+          "summary": "The recent Linux kernel TCP race condition CVE-2026-98432 can be triggered through concurrent processing of incoming packets associated with a single TCP connection. The main publicly-discussed approach to trigger such concurrent processing is Multipath TCP. This post describes an alternate way to cause such concurrent processing through the interaction of Receive-Side Scaling and IP fragmentation. My goal here is not to explore how feasible it is to exploit this bug in practice, since that like",
+          "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+          "ai_score": 1,
+          "cdc_pre_score": 1,
+          "vulnerability_focus": true,
+          "operations_focus": true,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 4,
+          "source_region": "global",
+          "source_name": "Google Project Zero",
+          "source_tier": "A",
+          "published": "2026-12-18T17:00:00+09:00",
+          "title_ja": "RSSとIPフラグメンテーションを用いたLinux IPスタックの並行性に関する解説",
+          "summary_ja": "Google Project Zeroは、LinuxカーネルのTCP競合状態（CVE-2026-98432）に関連し、受信側スケーリング（RSS）とIPフラグメンテーションの相互作用を通じた並行処理の引き起こし方について解説している。 Multipath TCP以外の代替的なトリガー手法に着目している。カーネル内部の競合状態解析における新しい視点を提供している。",
+          "insight": "低レイヤーのネットワーク処理における競合状態の解析手法であり、カーネル脆弱性の検証において高度な再現性テストが求められる。ネットワークスタックの複雑性が引き起こす脆弱性への対策として、OSアップデートの適用状況管理が重要である。",
+          "importance": "高",
+          "importance_reason": "Linuxカーネルの深刻なTCP競合状態に関する詳細なメカニズム解説のため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "CVE",
+            "エクスプロイト"
+          ],
+          "affected_layers": [
+            "ネットワーク",
+            "クラウド/サーバー"
+          ],
+          "related_keywords": [
+            "Linux kernel",
+            "TCP",
+            "CVE-2026-98432",
+            "Receive-Side Scaling",
+            "Google Project Zero"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "PoC公開のみ",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "不明"
+            ],
+            "products": [
+              "Linux Kernel"
+            ],
+            "evidence": "The recent Linux kernel TCP race condition CVE-2026-98432 can be triggered through concurrent processing of incoming packets associated with a single TCP connection."
+          },
+          "attack": {
+            "initial_access": "ネットワーク経由のパケット処理",
+            "observed_impact": "TCP接続における競合状態の発生",
+            "japan_observation": "不明",
+            "assessment_preconditions": "特定のトラフィックパターンとパケットフラグメンテーション",
+            "test_scenario": "RSSとIPフラグメンテーションを用いた並行パケット処理の検証",
+            "human_validation": "不明",
+            "service_implication": "カーネルのクラッシュや通信障害の可能性",
+            "source_evidence": "The recent Linux kernel TCP race condition CVE-2026-98432 can be triggered through concurrent processing of incoming packets associated with a single TCP connection.",
+            "evidence_status": "PoCのみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "インフラ・ネットワーク"
+            ],
+            "attack_methods": [
+              "パケットフラグメンテーション",
+              "競合状態の誘発"
+            ],
+            "weaknesses": [
+              "TCP競合状態",
+              "同期不備"
+            ],
+            "cve_ids": [
+              "CVE-2026-98432"
+            ]
+          }
+        },
+        {
+          "id": "bfa7b5397a13",
+          "title": "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
+          "summary": "<p>Acronis warns that two high-severity local privilege escalation flaws have been exploited in limited, targeted attacks.</p>\n<p>The post <a href=\"https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/\">Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
+          "url": "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "SecurityWeek",
+          "source_tier": "B",
+          "published": "2026-12-19T21:58:06+09:00",
+          "title_ja": "Acronis cPanelバックアッププラグインの脆弱性が攻撃で悪用",
+          "summary_ja": "Acronis製cPanelバックアッププラグインにおいて、2件の高重大度なローカル権限昇格の脆弱性が確認され、限定的かつ標的型攻撃ですでに悪用されていると警告されている。管理者権限を持つシステムでの悪用リスクが高い。迅速なパッチ適用と影響範囲の特定が求められる。",
+          "insight": "バックアップ製品や管理プラグインの脆弱性は、侵害後の持続的アクセスや権限昇格の踏み台として悪用されやすい。資産管理台帳に基づき、該当プラグインの導入状況を即座に把握し、ベンダー推奨の修正を適用する必要がある。",
+          "importance": "高",
+          "importance_reason": "実環境での悪用が確認されたローカル権限昇格の脆弱性であるため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "パッチ未適用",
+            "KEV"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "クラウド/サーバー"
+          ],
+          "related_keywords": [
+            "Acronis",
+            "cPanel",
+            "権限昇格",
+            "SecurityWeek"
+          ],
+          "cdc_relevance": 3,
+          "cdc_context": [
+            "SOC運用変化",
+            "Exposure管理"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用確認あり",
+            "urgency": "緊急",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "不明"
+            ],
+            "products": [
+              "Acronis cPanel Backup Plugin"
+            ],
+            "evidence": "Acronis warns that two high-severity local privilege escalation flaws have been exploited in limited, targeted attacks."
+          },
+          "attack": {
+            "initial_access": "ローカルアクセスまたはプラグイン経由のエントリポイント",
+            "observed_impact": "ローカル権限昇格",
+            "japan_observation": "不明",
+            "assessment_preconditions": "対象プラグインがインストールされた環境へのアクセス",
+            "test_scenario": "プラグインの脆弱性を利用したローカル権限昇格の検証",
+            "human_validation": "必要",
+            "service_implication": "ホストシステム全体の乗っ取りリスク",
+            "source_evidence": "Acronis warns that two high-severity local privilege escalation flaws have been exploited in limited, targeted attacks.",
+            "evidence_status": "実被害確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "ソースコード・ソフトウェア供給網"
+            ],
+            "attack_methods": [
+              "ローカル権限昇格"
+            ],
+            "weaknesses": [
+              "権限管理不備"
+            ],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "ad8422c48c22",
+          "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
+          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities (KEV) catalog, following reports of active exploitation.\n\nThe pair of vulnerabilities affects the Acronis Backup plugin for cPanel and WHM for Linux",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "The Hacker News",
+          "source_tier": "B",
+          "published": "2026-12-19T15:49:06+09:00",
+          "title_ja": "Acronis BackupのcPanel向けプラグインに悪用が確認された脆弱性、CISAがKEVに追加",
+          "summary_ja": "米CISAは、Linux環境のcPanelおよびWHM向けAcronis Backupプラグインに影響を与える2件の高深刻度脆弱性をKnown Exploited Vulnerabilities（KEV）カタログに追加しました。これらの脆弱性は実際に悪用されていることが報告されています。対象プラグインを利用するホスティングサーバーにおいて不正アクセスや侵害のリスクが生じています。",
+          "insight": "ホスティング管理基盤のプラグインは攻撃対象領域になりやすく、管理コンポーネントを含めた定期的なExposure管理や外部公開資産のインベントリ確認が不可欠です。外部診断やDASTでは、プラグイン特有のエンドポイントや未認証でアクセス可能な管理機能の有無をスコープに含めることが重要になります。運用環境においてサードパーティ製プラグインの更新管理体制が確立されているか、またパッチ適用までの緩和策が用意されているかを評価することが求められます。",
+          "importance": "高",
+          "importance_reason": "CISA KEVへの登録および能動的な悪用が確認されており、Linuxホスティング環境において迅速な脆弱性特定と対処が必要なため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "KEV",
+            "エクスプロイト",
+            "優先順位付け"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "Acronis Backup",
+            "cPanel",
+            "WHM",
+            "CISA KEV",
+            "Linux"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "MDR/MSSP設計",
+            "顧客課題"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用確認あり",
+            "urgency": "緊急",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ブラックボックス診断"
+            ],
+            "products": [
+              "Acronis Backup plugin for cPanel and WebHost Manager (WHM)"
+            ],
+            "evidence": "CISA added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities (KEV) catalog, following reports of active exploitation."
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "Linuxホスティングサーバー上にcPanel/WHM用Acronis Backupプラグインが導入されていること",
+            "test_scenario": "cPanel/WHM環境におけるAcronis Backupプラグインのエンドポイント露出およびパッチ未適用状態の検査",
+            "human_validation": "プラグインのバージョン照合および公開管理インターフェースのアクセス制御検証",
+            "service_implication": "ホスティング基盤向け外部資産診断におけるプラグイン特有の露出チェックと優先的パッチ適用の提言",
+            "source_evidence": "reports of active exploitation、CISA KEV catalogへの追加",
+            "evidence_status": "悪用確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "クラウド・コンテナ"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "bbbc4270718a",
+          "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+          "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals. [...]",
+          "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "Bleeping Computer",
+          "source_tier": "B",
+          "published": "2026-12-19T07:41:27+09:00",
+          "title_ja": "Quest Diagnosticsのデータ侵害、患者245万人の医療・個人情報が流出",
+          "summary_ja": "米臨床検査大手Quest Diagnosticsは、10月に公表されたデータ侵害により約245万人分の個人情報および医療データが外部に流出したことを確認しました。同社による調査の進展に伴い、影響を受けた対象者の規模が明らかになりました。医療・ヘルスケア分野におけるデータ管理の厳格化とサプライチェーンを含めた安全管理が問われています。",
+          "insight": "大量の個人・医療データを扱うシステムでは、境界防御だけでなくデータアクセス制御や最小権限の原則が機能しているかを評価する内部ペネトレーションテストが重要です。認証・認可の不備や過剰なデータアクセス権限を特定するため、API診断やデータ保護設定のレビューを定常化する必要があります。データ侵害発生時の影響範囲特定のため、可観測性と監査ログが適切に整備されているかを確認する体制が求められます。",
+          "importance": "高",
+          "importance_reason": "約245万人という大規模な患者データ流出インシデントであり、個人情報保護および医療インフラのセキュリティガバナンスへの影響が大きいため。",
+          "tag_main_id": "incident",
+          "tag_main_label": "インシデント",
+          "tag_subs": [
+            "データ侵害",
+            "情報漏洩",
+            "個人情報流出"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "ガバナンス/規制"
+          ],
+          "related_keywords": [
+            "Quest Diagnostics",
+            "データ侵害",
+            "患者情報",
+            "医療データ",
+            "情報流出"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "CISO報告",
+            "顧客課題"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用確認あり",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "ペネトレーションテスト",
+              "API診断"
+            ],
+            "products": [
+              "不明"
+            ],
+            "evidence": "Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals."
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "約245万人の個人情報および医療情報の流出",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "機微データ保管領域に対するアクセス制御・認証バイパスおよびデータエクスフィルトレーションの検証",
+            "human_validation": "機微情報アクセスログの追跡および権限設計の妥当性評価",
+            "service_implication": "医療・ヘルスケア系システムに対するデータ保護・内部不正/水平展開耐性のペネトレーションテスト設計",
+            "source_evidence": "data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals",
+            "evidence_status": "実被害確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "512284c29928",
+          "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+          "summary": "Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data. [...]",
+          "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "Bleeping Computer",
+          "source_tier": "B",
+          "published": "2026-12-19T05:12:09+09:00",
+          "title_ja": "ポーランドのエネルギー大手2社がサイバー攻撃を受けガソリンスタンド販売業務等に影響",
+          "summary_ja": "ポーランドの主要エネルギー企業であるOrlenとTauronが相次いでサイバー攻撃を受けました。このインシデントにより業務運用が中断し、ガソリンスタンドでの販売業務などに影響が発生したほか、データ侵害の可能性も懸念されています。エネルギーインフラを標的とした攻撃が現実のサプライチェーンや社会インフラへ直接影響を与えた事例です。",
+          "insight": "重要インフラ事業者においては、業務系ITと現場運用（OT/販売システム等）のネットワーク分離や障害時の事業継続計画が実効性を持っているかの検証が必要です。インフラネットワーク診断やペネトレーションテストでは、業務停止を引き起こす単一障害点や横展開経路の有無を重点的に確認することが推奨されます。SOC運用においては、拠点を横断する異常なトラフィックや可用性阻害の兆候を早期に検知できるモニタリング設計が重要です。",
+          "importance": "高",
+          "importance_reason": "重要インフラであるエネルギー企業の運用中断およびデータ侵害リスクを伴う攻撃であり、地政学的リスクと重要インフラ防護の観点で重大なため。",
+          "tag_main_id": "attack",
+          "tag_main_label": "攻撃・脅威",
+          "tag_subs": [
+            "マルウェア",
+            "ランサムウェア"
+          ],
+          "affected_layers": [
+            "ネットワーク",
+            "クラウド/サーバー"
+          ],
+          "related_keywords": [
+            "Orlen",
+            "Tauron",
+            "重要インフラ",
+            "エネルギー企業",
+            "業務妨害"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "SOC運用変化",
+            "MDR/MSSP設計",
+            "CISO報告"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用確認あり",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "不明"
+            ],
+            "evidence": "Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data."
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "事業運用の混乱（ガソリンスタンド販売業務等への影響）およびデータ侵害の可能性",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "事業継続に不可欠な基幹業務・販売端末ネットワークに対する可用性阻害および横展開耐性の評価",
+            "human_validation": "ネットワークセグメンテーションの実効性および単一障害点となる資産の特定",
+            "service_implication": "重要インフラおよび製造・エネルギー業向けBCP/可用性観点を取り入れた診断シナリオの構築",
+            "source_evidence": "hit by cyberattacks that disrupted operations and may have compromised data",
+            "evidence_status": "実被害確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "インフラ・ネットワーク"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "65653c0ee4d2",
+          "title": "Side-channel attack could leak 1Password vault data to any site",
+          "summary": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked. [...]",
+          "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "Bleeping Computer",
+          "source_tier": "B",
+          "published": "2026-12-19T04:54:51+09:00",
+          "title_ja": "1Passwordブラウザ拡張機能のサイドチャネル脆弱性によりボールト情報漏洩の懸念",
+          "summary_ja": "1Passwordのブラウザ拡張機能において、デフォルト設定下で悪意あるWebサイトへ保管データが漏洩する可能性があるサイドチャネルの脆弱性が報告されました。ユーザーがパスワードボールトをロック解除した状態で訪問したWebサイトに対し、メールアドレスや氏名、クレジットカード情報が漏洩する恐れがあります。クライアント側での情報露出につながる設計上の課題を示しています。",
+          "insight": "ブラウザ拡張機能のデータ分離やDOMアクセス制御の不備は、従来のWebスキャンでは検出が困難な領域です。動的診断においては拡張機能と外部Webコンテンツ間の境界検証をシナリオ化することが求められます。エンドポイントにおける認証情報管理ツールのセッション保持と権限分離が適切に機能しているか再評価が必要です。",
+          "importance": "中",
+          "importance_reason": "広く利用されているパスワードマネージャーのデフォルト設定における機微情報漏洩リスクのため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "CVE",
+            "修正・緩和"
+          ],
+          "affected_layers": [
+            "デバイス/エッジ",
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "1Password",
+            "サイドチャネル攻撃",
+            "ブラウザ拡張機能",
+            "情報漏洩"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "Exposure管理",
+            "顧客課題"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ブラックボックス診断"
+            ],
+            "products": [
+              "1Password browser extension"
+            ],
+            "evidence": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data"
+          },
+          "attack": {
+            "initial_access": "悪意あるWebサイトの訪問",
+            "observed_impact": "メールアドレス、氏名、クレジットカード情報の漏洩の可能性",
+            "japan_observation": "不明",
+            "assessment_preconditions": "1Passwordブラウザ拡張機能がデフォルト設定かつボールトがアンロック状態",
+            "test_scenario": "アンロック状態のブラウザ拡張機能に対し、外部Webサイトからサイドチャネル経由でデータを読み取れるか検証する",
+            "human_validation": "拡張機能のDOM・メッセージパッシング構造の解析と漏洩経路の手動確認",
+            "service_implication": "クライアント側拡張機能やデスクトップ統合ツールのセキュリティ評価メニューの検討",
+            "source_evidence": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked.",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "デバイス・エンドポイント",
+              "Web・API"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "ddb522a4ecab",
+          "title": "Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack",
+          "summary": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
+          "url": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "Dark Reading",
+          "source_tier": "B",
+          "published": "2026-12-19T03:38:26+09:00",
+          "title_ja": "CiscoおよびBarracudaのエッジ機器における最大深刻度脆弱性が悪用中としてCISA KEVに追加",
+          "summary_ja": "CiscoおよびBarracudaのエッジデバイスに存在する重大な脆弱性が実際の攻撃で悪用されていることが確認されました。米CISAはこれらを既知の悪用された脆弱性（KEV）カタログに追加し、組織に対して迅速なパッチ適用または機器交換を求めています。境界防御機器が侵害されると、内部ネットワークへの直接的な侵入を許すリスクが高まります。",
+          "insight": "境界機器の脆弱性は外部公開資産として攻撃者に狙われやすく、侵入の足がかりとなりやすい特徴があります。Exposure管理においてエッジデバイスのバージョンと既知脆弱性の突合を自動化し、KEV追加時の即時対応フローを整備することが重要です。ペネトレーションテストでも外部公開機器の管理不備を起点とする横展開シナリオの組み込みが求められます。",
+          "importance": "高",
+          "importance_reason": "境界防御を担うエッジデバイスの脆弱性が実攻撃で悪用されており、緊急のパッチ対応が必要なため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "KEV",
+            "パッチ未適用",
+            "エクスプロイト"
+          ],
+          "affected_layers": [
+            "ネットワーク"
+          ],
+          "related_keywords": [
+            "Cisco",
+            "Barracuda",
+            "エッジデバイス",
+            "CISA KEV"
+          ],
+          "cdc_relevance": 3,
+          "cdc_context": [
+            "Exposure管理",
+            "SOC運用変化",
+            "MDR/MSSP設計"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用確認あり",
+            "urgency": "緊急",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "Cisco edge devices",
+              "Barracuda edge devices"
+            ],
+            "evidence": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog."
+          },
+          "attack": {
+            "initial_access": "外部公開されたエッジデバイスへの攻撃パケット送信",
+            "observed_impact": "エッジデバイスの侵害",
+            "japan_observation": "不明",
+            "assessment_preconditions": "脆弱なCiscoまたはBarracudaのエッジ機器が外部ネットワークに露出していること",
+            "test_scenario": "外部アタックサーフェススキャンにより該当機器の露出状況を把握し、パッチ未適用の有無を判定する",
+            "human_validation": "CISA KEV情報に基づくパッチ適用状況と機器設定の目視確認",
+            "service_implication": "アタックサーフェス管理（ASM）やペネトレーションテストにおける即時アラート連携",
+            "source_evidence": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
+            "evidence_status": "悪用確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "インフラ・ネットワーク"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "e0040e1fafa6",
+          "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+          "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure.\n\nThe list of exploited vulnerabilities is below -\n\n\n  CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "The Hacker News",
+          "source_tier": "B",
+          "published": "2026-12-19T02:44:35+09:00",
+          "title_ja": "MitelのMiCollabおよびMiVoice製品における8件の脆弱性が悪用、RCEを含む",
+          "summary_ja": "Mitelは、MiCollabおよびMiVoice Business Solution Virtual Instance（MiVB SVI）において、攻撃者が8件の脆弱性を悪用していることを確認しました。これらにはCVSS 9.0と評価されたコマンドインジェクション脆弱性（CVE-2026-146888など）を含むクリティカルなリモートコード実行（RCE）の欠陥が含まれます。同社は顧客の露出リスクを軽減するため、更新された要塞化スクリプトを配布しています。",
+          "insight": "通信・コラボレーション基盤のRCEは、攻撃者に対してシステム全体へのアクセス権を与える危険性があります。ブラックボックス診断やAPI診断においては、WebUIコンポーネントにおけるコマンドインジェクションの有無を重点項目とする必要があります。要塞化スクリプトによる緩和策の有効性を確認するための再診断・構成レビューの実施が推奨されます。",
+          "importance": "高",
+          "importance_reason": "複数のクリティカルなRCEを含む8件の脆弱性が実攻撃で活発に悪用されているため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "CVE",
+            "エクスプロイト",
+            "CVSS"
+          ],
+          "affected_layers": [
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "Mitel",
+            "MiCollab",
+            "MiVoice",
+            "CVE-2026-146888",
+            "RCE"
+          ],
+          "cdc_relevance": 3,
+          "cdc_context": [
+            "Exposure管理",
+            "SOC運用変化",
+            "MDR/MSSP設計"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用確認あり",
+            "urgency": "緊急",
+            "lifecycle": [
+              "修正・緩和",
+              "再診断"
+            ],
+            "assessments": [
+              "API診断",
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "Mitel MiCollab",
+              "Mitel MiVoice Business Solution Virtual Instance (MiVB SVI)"
+            ],
+            "evidence": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI)"
+          },
+          "attack": {
+            "initial_access": "外部またはネットワーク経由の細工されたリクエスト送信",
+            "observed_impact": "リモートコード実行（RCE）の可能性",
+            "japan_observation": "不明",
+            "assessment_preconditions": "脆弱なMiCollabまたはMiVoiceのWeb/Audioコンポーネントへのネットワーク到達性",
+            "test_scenario": "コマンドインジェクション脆弱性が存在するエンドポイントに入力検証バイパスリクエストを送信して挙動を評価する",
+            "human_validation": "提供された要塞化スクリプト適用後のエンドポイントレスポンスおよびログ監査による確認",
+            "service_implication": "通信基盤に対するWeb/API診断およびペネトレーションテストの検査シナリオ拡充",
+            "source_evidence": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI)... CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and",
+            "evidence_status": "悪用確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "Web・API"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": [
+              "CVE-2026-146888"
+            ]
+          }
+        }
+      ],
+      "today_implication": "【本日の要点】\n・Tycon Systems TPDIN-SC48-20における任意コード実行および不正操作の脆弱性: OT・産業用給電機器においてリモートからの任意コード実行や認証情報漏えいが可能な脆弱性が報告されており、物理機器の停止や制御侵害につながる恐れがあります。ファームウェア診断や動的診断環境での認証処理・ハードコードされた認証情報の検証が重要となります。管理ネットワークの分離が徹底されているか、外部から不正アクセス可能な経路が存在しないかを確認する必要があります。\n・OFFIS DCMTKにおけるサービス妨害およびメモリリークの脆弱性: 医療用画像システムで広く組み込まれるOSSライブラリのDoS脆弱性であり、ソフトウェアサプライチェーン（SCA）観点での把握が必須となります。悪用されると診断機器や画像サーバーの機能停止につながるリスクがあるため、依存パッケージのバージョン確認とパッチ適用が必要です。組み込み先の医療機器ベンダーにおける回帰試験とアップデート提供状況の注視が求められます。\n・Netis Systems製ルーターMW5360における任意コマンド実行の脆弱性: ネットワーク境界に位置するルーターにおいて任意コマンド実行とデバイス掌握が可能な脆弱性であり、侵入後の足場として悪用されるリスクが高いタイプです。ブラックボックス診断や外部公開資産評価において、管理画面へのアクセス制限および脆弱なファームウェアの稼働有無を特定することが優先されます。侵入テストの観点でも、境界機器経由での内部ネットワーク侵入シナリオとして考慮すべき論点です。"
+    },
     {
       "date": "2026-12-19",
       "articles": [
