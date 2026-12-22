@@ -1,172 +1,88 @@
 {
-  "updated": "2026-12-21T07:21:06.748155+09:00",
-  "today": "2026-12-21",
+  "updated": "2026-12-22T10:26:38.440024+09:00",
+  "today": "2026-12-22",
   "articles": [
     {
-      "id": "82d55f3cb3de",
-      "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
-      "summary": "<div class=\"OutlineElement Ltr SCXW1462417 BCX8\">\n<p>CISA has added 10 new vulnerabilities to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p>\n<ul>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-146857\">CVE-2026-146857</a> Mitel MiCollab SQL Injection Vulnerability</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-146859\" target=\"_blank\">CVE-2026-146",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
-      "ai_score": 1,
-      "cdc_pre_score": 1,
+      "id": "0142fcadac85",
+      "title": "SynForge: Agentic AI-assisted Secured High-Level Synthesis for Integrated Circuits",
+      "summary": "arXiv:2612.30548v1 Announce Type: new \nAbstract: AI-driven chip design is reshaping electronic design automation (EDA). As Moores Law slows and 3D stacking and chiplet architectures gain traction, AI-enabled toolchains are expected to automate more of the design flow, leaving manual input to specialized tasks. Recent advances in large language models (LLMs) have accelerated hardware-design automation, especially hardware description language (HDL) generation. Yet the key challenge extends beyond code generation: designs must also be reliable, synthesizable, and secure. In cryptographic circuits, even small implementation differences can introduce unintended information leakage through side channels, including in designs intended to be protected. We present an AI-powered EDA framework that generates synthesized gate-level netlists for complex hardware designs. While most existing AI-driven tools focus on behavioral HDL generation, our framework addresses the synthesis stage. To our knowledge, it is the first to generate both generic gate-level and technology-mapped netlists targeting contemporary open-source process design kits (PDKs). Few existing tools address security-aware design, and generated HDL may still contain vulnerabilities. Our framework generates masking-enabled netlists using a retrieval-augmented generation (RAG) knowledge base and a multi-agent pipeline. Specialized agents handle security-primitive selection, synthesis planning, and technology mapping, while the knowledge base supplies security templates and implementation constraints. An iterative generate-check-refine workflow validates candidate netlists for structural correctness, masking compliance, and technology compatibility before finalization. This approach helps reduce hallucinations and enables the generation of synthesis-ready secure hardware.",
+      "url": "https://arxiv.org/abs/2612.30548",
+      "ai_score": 2,
+      "cdc_pre_score": 0,
       "vulnerability_focus": true,
       "operations_focus": false,
       "business_topics": [
-        "脆弱性管理"
+        "脆弱性管理",
+        "AIエージェント",
+        "診断技術・評価"
       ],
-      "engineering_topics": [],
-      "business_score": 4,
+      "engineering_topics": [
+        "生成コードの安全性評価"
+      ],
+      "business_score": 14,
       "source_region": "global",
-      "source_name": "CISA",
-      "source_tier": "A",
-      "published": "2026-12-18T21:00:00+09:00",
-      "title_ja": "CISAがMitel製品脆弱性など10件をKEVカタログに追加",
-      "summary_ja": "米CISAは積極的な悪用の証拠に基づき、既知の悪用された脆弱性（KEV）カタログに新たに10件の脆弱性を追加しました。一覧にはMitel MiCollabのSQLインジェクション脆弱性（CVE-2026-146857など）が含まれています。連邦機関や関連組織に対して早急なパッチ適用などの対応が求められています。",
-      "insight": "CISA KEVへの登録は、該当脆弱性が既に攻撃対象となっている事実を示しています。通信・コラボレーション基盤の外部露出度を再評価し、動的診断やペネトレーションテストにおいてSQLインジェクション等の入力検証不備が境界防御を突破する経路になっていないか確認する契機となります。外部公開資産のインベントリ更新および脆弱性優先順位付けが適切に機能しているかを点検することが重要です。",
-      "importance": "高",
-      "importance_reason": "CISAが積極的な悪用を確認しKEVカタログへの追加を警告したため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-21T14:00:00+09:00",
+      "title_ja": "SynForge: 集積回路向けエージェント型AI支援セキュア高位合成フレームワーク",
+      "summary_ja": "集積回路設計におけるAI支援が進む一方、暗号回路などでは微細な実装差異がサイドチャネル漏洩等の脆弱性を生む課題がある。本研究では、マルチエージェントパイプラインとRAG知識ベースを活用し、マスキング対応のネットリストを生成する高位合成フレームワーク「SynForge」を提案している。専門エージェント群がセキュリティプリミティブ選択や技術マッピングを分担し、反復的な検証・洗練ワークフローによりハルシネーションを抑制しながら安全なハードウェアを生成する。オープンソースのプロセス設計キット（PDK）を対象に、合成可能かつセキュアなゲートレベルネットリストの生成を実現している。",
+      "insight": "AIエージェントによる設計自動化では、コード生成のみならず合成・実装レベルの脆弱性混入が課題となる。専門特化したエージェント群と検証ループによるセキュリティ担保のアプローチは、ハードウェア設計だけでなくセキュアなソフトウェア開発エージェントの検証機構設計にも応用可能な示唆を与える。自組織のAIエージェント運用において、生成物の安全性検証をどのように独立したパイプラインとして組み込むかが論点となる。",
+      "importance": "中",
+      "importance_reason": "ハードウェア合成段階でのセキュリティ確保をマルチエージェント型AIで実現する新規アプローチを提示しているため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
       "tag_subs": [
-        "KEV",
-        "エクスプロイト",
-        "優先順位付け"
+        "AIを使った防御",
+        "ツール悪用",
+        "LLMセキュリティ"
       ],
       "affected_layers": [
+        "デバイス/エッジ",
         "アプリ/API",
-        "クラウド/サーバー",
-        "ガバナンス/規制"
+        "データ/AI"
       ],
       "related_keywords": [
-        "CISA",
-        "KEV",
-        "Mitel MiCollab",
-        "SQLインジェクション",
-        "CVE-2026-146857"
+        "SynForge",
+        "高位合成",
+        "ネットリスト",
+        "サイドチャネル攻撃",
+        "マルチエージェント"
       ],
-      "cdc_relevance": 3,
+      "cdc_relevance": 1,
       "cdc_context": [
-        "Exposure管理",
-        "SOC運用変化",
-        "CISO報告"
+        "AI for Security",
+        "Security for AI"
       ],
       "views": 0,
       "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "悪用確認あり",
-        "urgency": "緊急",
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
         "lifecycle": [
-          "修正・緩和"
+          "不明"
         ],
         "assessments": [
-          "API診断"
+          "ソースコード診断"
         ],
         "products": [
-          "Mitel MiCollab"
+          "オープンソースPDK"
         ],
-        "evidence": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation."
+        "evidence": "暗号回路のサイドチャネル情報漏洩リスクに対し、マルチエージェントとRAGでマスキング対応ネットリストを生成・検証する研究報告。"
       },
       "attack": {
         "initial_access": "不明",
         "observed_impact": "不明",
         "japan_observation": "不明",
         "assessment_preconditions": "不明",
-        "test_scenario": "Mitel MiCollabのWebインターフェースやAPIエンドポイントに対し、SQLインジェクション検出を目的とした入力値検証テストを検討する。",
+        "test_scenario": "不明",
         "human_validation": "不明",
-        "service_implication": "外部公開されているコラボレーションツールのAPI・Web診断項目に最新の脆弱性シグネチャを反映できるか検討する。",
-        "source_evidence": "based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerability",
-        "evidence_status": "悪用確認",
+        "service_implication": "不明",
+        "source_evidence": "研究論文によるセキュア高位合成フレームワークの提案であり、実攻撃やインシデントの報告はない。",
+        "evidence_status": "研究報告のみ",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
-          "外部公開資産",
-          "Web・API"
-        ],
-        "attack_methods": [
-          "SQLインジェクション"
-        ],
-        "weaknesses": [
-          "CWE-89 SQLインジェクション"
-        ],
-        "cve_ids": [
-          "CVE-2026-146857"
-        ]
-      }
-    },
-    {
-      "id": "63d960f59687",
-      "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
-      "summary": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil and gas infrastructure facilities in the United States. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": false,
-      "operations_focus": false,
-      "business_topics": [
-        "政策・地政学"
-      ],
-      "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "Bleeping Computer",
-      "source_tier": "B",
-      "published": "2026-12-21T00:26:44+09:00",
-      "title_ja": "米エネルギーインフラを標的としたロシア支援の攻撃に関与したハッカーに禁錮刑判決",
-      "summary_ja": "米国の石油およびガスインフラ施設への侵入およびシステム妨害を目的としたロシア政府支援の攻撃グループに関与したハッカーに対し、禁錮100か月の判決が言い渡されました。重要インフラを標的としたサイバー破壊活動に対する法執行機関の厳格な対処が示されています。国家主導のサイバー攻撃脅威に対する継続的な警戒が浮き彫りとなりました。",
-      "insight": "重要インフラに対する国家支援型の侵入・妨害活動は、長期的な潜伏と運用技術（OT）/IT境界の侵害を伴う傾向があります。ペネトレーションテストやレッドチーム演習では、境界防御の突破だけでなく水平展開や重要制御系への到達シナリオの検証が焦点となります。アイデンティティ管理やインフラのネットワーク分離ポリシーが実効性を持つか継続的な再評価が必要です。",
-      "importance": "中",
-      "importance_reason": "重要インフラを標的とした国家支援型攻撃への法的制裁事例であり、地政学的リスクの高まりを示しているため。",
-      "tag_main_id": "attack",
-      "tag_main_label": "攻撃・脅威",
-      "tag_subs": [
-        "APT",
-        "国家支援型攻撃"
-      ],
-      "affected_layers": [
-        "ネットワーク",
-        "クラウド/サーバー",
-        "ガバナンス/規制"
-      ],
-      "related_keywords": [
-        "ロシア国家支援",
-        "エネルギーセクター",
-        "重要インフラ",
-        "サイバー攻撃",
-        "司法省"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "CISO報告",
-        "SOC運用変化"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "悪用確認あり",
-        "urgency": "情報収集",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "ペネトレーションテスト"
-        ],
-        "products": [
-          "不明"
-        ],
-        "evidence": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil and gas infrastructure facilities in the United States."
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "石油およびガスインフラ施設のシステム侵害および業務妨害（breach and disrupt systems）",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "インフラネットワークにおける境界防御突破後のラテラルムーブメントおよび重要システムへのアクセス経路に関するペネトレーションテストを検討する。",
-        "human_validation": "不明",
-        "service_implication": "標的型攻撃を想定したインフラ・ネットワーク診断における権限昇格・水平展開の検証手法を評価する。",
-        "source_evidence": "work with a Russian state-sponsored attack group to breach and disrupt systems at oil and gas infrastructure facilities in the United States",
-        "evidence_status": "実被害確認",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "インフラ・ネットワーク"
+          "デバイス・エンドポイント",
+          "データ・AI・AIエージェント"
         ],
         "attack_methods": [],
         "weaknesses": [],
@@ -174,218 +90,475 @@
       }
     },
     {
-      "id": "f2f8c76825cb",
-      "title": "Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm",
-      "summary": "<p>CISA has added all eight defects to its KEV catalog, urging federal civilian agencies to patch them within three days.</p>\n<p>The post <a href=\"https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/\">Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
-      "url": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
+      "id": "4c7e85b7a7f8",
+      "title": "Towards an identity management solution on Arweave",
+      "summary": "arXiv:2412.13865v4 Announce Type: replace \nAbstract: Traditional identity management systems, often centralized, face challenges around privacy, data security, and user control, leaving users vulnerable to data breaches and misuse. This paper explores the potential of using the Arweave network to develop an identity management solution. We propose a novel Self-Sovereign Identity (SSI) proof of concept implementation that harnesses Arweave's permanent storage, uses Decentralized Identifiers (DIDs), Verifiable Credentials (VCs), and the BBS(+) signature scheme. We validate a Node.js prototype through automated security tests and benchmarks comparing raw BBS primitives against W3C-conforming bbs-2023 credentials. This approach integrates privacy-preserving technologies, enabling selective disclosure and ultimately enhancing user privacy and supporting compliance with European Union legislation and regulatory standards such as the General Data Protection Regulation (GDPR) by design. Our solution offers an alternative to similar solutions built on Ethereum, IPFS, Filecoin, or other existing SSI platforms.",
+      "url": "https://arxiv.org/abs/2412.13865",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断ハーネス",
+        "診断性能の評価",
+        "評価基盤・データセット"
+      ],
+      "business_score": 13,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-21T14:00:00+09:00",
+      "title_ja": "Arweaveブロックチェーンを活用した自己主権型アイデンティティ管理基盤の提案",
+      "summary_ja": "従来の中央集権型アイデンティティ管理システムにおけるデータ侵害やプライバシー侵害のリスクに対処するため、Arweaveネットワークを利用した分散型ID管理手法が検討された。本論文では、永続的ストレージ技術、Decentralized Identifiers（DID）、Verifiable Credentials（VC）、およびBBS(+)署名スキームを組み合わせた自己主権型アイデンティティ（SSI）の概念実証を行っている。Node.jsによるプロトタイプを用い、W3C準拠のbbs-2023との比較ベンチマークおよびセキュリティ自動テストを実施した。選択的開示機能によりGDPR等の欧州法規制に適合するプライバシーバイデザインの代替アーキテクチャを提示している。",
+      "insight": "永続ブロックチェーンを用いたアイデンティティ管理は改ざん耐性を高める一方、データ削除権などGDPR要件との整合性が設計上の論点となる。暗号署名による選択的開示アプローチは、認証・認可におけるゼロトラストや最小権限の原則に資する。認証基盤の分散化を進める際、監査証跡の追跡可能性とプライバシー保護を両立するアーキテクチャが求められる。",
+      "importance": "低",
+      "importance_reason": "Arweave永続ストレージとBBS(+)署名によるDID/VC実装の安全性検証と規制適合性を検証した研究であるため。",
+      "tag_main_id": "biz_tech",
+      "tag_main_label": "ビジネス・技術動向",
+      "tag_subs": [
+        "研究・論文"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "ガバナンス/規制",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "Arweave",
+        "SSI",
+        "DID",
+        "Verifiable Credentials",
+        "BBS+署名"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Identity/ITDR"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "Arweave",
+          "Node.js"
+        ],
+        "evidence": "Arweave上でDID/VCおよびBBS(+)署名を用いたSSIプロトタイプの開発とセキュリティテストの実施。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "分散型ID管理システムの設計・検証に関するPoC論文であり、攻撃観測の記述はない。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "認証・ID"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "dd7c8264e8e0",
+      "title": "Loaded but Not Fixed: An Empirical Study of Livepatch Fidelity in Linux",
+      "summary": "arXiv:2612.30076v1 Announce Type: cross \nAbstract: Linux distributions ship kernel security fixes as livepatches, which replace vulnerable functions without a reboot. A loaded livepatch reports itself enabled, but nothing checks that the running code is its fix, and to our knowledge no study has measured how often it is not. LPFid, our static checks of this property, livepatch fidelity, compare a livepatch with an independent compile of its source fix. We applied them to 681 livepatches from six distributions, 680 Oracle Ksplice updates, modules from 230 real kernel fixes, and 5,383 injected faults. Almost all shipped livepatches put their fix into effect, but four shipped security fixes do not. One is an openEuler hotpatch, since corrected by its vendor, and the details of the other three are withheld here while coordinated disclosure with their vendors is open. The openEuler hotpatch and two of the others carry the fixed code in a compiler-made clone that they never register. All three come from one kpatch-build rule, which omits the clone for every fix of this shape, 0.5% of sampled stable fixes. Each loaded and reported success, and one shipped for 19 months. LPFid flagged every fault we found, in seconds per livepatch, with no false alarm on held-out kpatch-build modules. Distributions should run such a check before signing and report a livepatch as fixed only once verified.",
+      "url": "https://arxiv.org/abs/2612.30076",
       "ai_score": 1,
       "cdc_pre_score": 0,
       "vulnerability_focus": true,
       "operations_focus": false,
       "business_topics": [
-        "脆弱性管理"
+        "脆弱性管理",
+        "診断技術・評価"
       ],
-      "engineering_topics": [],
-      "business_score": 3,
+      "engineering_topics": [
+        "修正・再診断の評価",
+        "評価基盤・データセット"
+      ],
+      "business_score": 12,
       "source_region": "global",
-      "source_name": "SecurityWeek",
-      "source_tier": "B",
-      "published": "2026-12-20T20:00:00+09:00",
-      "title_ja": "MitelがMiCollabの悪用された脆弱性8件の詳細を公開、CISAが緊急対応を要請",
-      "summary_ja": "Mitel社はMiCollab製品において悪用が確認された8件の脆弱性の詳細を公表しました。米CISAはこれら8件の欠陥をすべてKEVカタログに追加し、連邦文民機関に対して3日以内の迅速なパッチ適用を強く促しています。外部公開されているコラボレーション基盤への攻撃リスクが現実化しています。",
-      "insight": "3日以内という異例の短いパッチ適用期限は、該当製品の外部露出と悪用リスクの切迫性を反映しています。脆弱性管理実務においては、資産台帳に基づく迅速な利用実態の洗い出しと即時緩和策の適用能力が問われます。修正完了後の再診断や構成変更時の安全性確認フローが整備されているかを再点検する好機となります。",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-21T14:00:00+09:00",
+      "title_ja": "Linuxカーネルライブパッチの忠実性検証：適用成功と報告されながら修正が未反映となる欠陥",
+      "summary_ja": "Linuxディストリビューションは再起動なしで脆弱性を修正するライブパッチを提供するが、パッチ適用状態と報告されても実行コードが修正済みであるかを検証する機構が存在しなかった。研究チームは静的検査ツール「LPFid」を開発し、6ディストリビューションの681パッチやOracle Ksplice更新などを検証した。調査の結果、出荷された4件のセキュリティ修正で修正コードが反映されていないことが判明し、うち1件はopenEuler向けで既に修正され、残る3件は協調的開示中となっている。この問題はkpatch-buildが特定形式のコンパイラ生成クローンを登録から除外するルールに起因しており、最大19か月間未修正のまま出荷されていたケースも確認された。",
+      "insight": "パッチマネジメントにおいて「パッチ適用完了」のステータスが必ずしも脆弱性解消を意味しないという盲点を示している。DASTや脆弱性スキャナがカーネルバージョンや適用ログのみを参照している場合、実体として脆弱なコードが実行され続けるリスクがある。脆弱性管理実務において、静的ログ確認だけでなく実行時メモリや動的診断による実効性確認をどのように担保するかが問われる。",
       "importance": "高",
-      "importance_reason": "CISAが3日以内のパッチ適用を要請しており、積極的な悪用と切迫したリスクが存在するため。",
+      "importance_reason": "ライブパッチがロード成功と表示されながら実体として脆弱性が残存するビルド欠陥を実証し、脆弱性管理プロセスに直接影響するため。",
       "tag_main_id": "vuln",
       "tag_main_label": "脆弱性",
       "tag_subs": [
-        "KEV",
-        "エクスプロイト",
-        "パッチ未適用"
+        "パッチ未適用",
+        "修正・緩和",
+        "Exposure管理"
       ],
       "affected_layers": [
-        "アプリ/API",
         "クラウド/サーバー",
-        "ガバナンス/規制"
+        "デバイス/エッジ"
       ],
       "related_keywords": [
-        "Mitel",
-        "MiCollab",
-        "CISA",
-        "KEV",
-        "緊急パッチ"
+        "Livepatch",
+        "kpatch-build",
+        "LPFid",
+        "openEuler",
+        "Oracle Ksplice"
       ],
-      "cdc_relevance": 3,
+      "cdc_relevance": 2,
       "cdc_context": [
         "Exposure管理",
-        "SOC運用変化",
-        "CISO報告"
+        "SOC運用変化"
       ],
       "views": 0,
       "business": {
         "japan_relevance": "関連あり",
-        "exploitation": "悪用確認あり",
-        "urgency": "緊急",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
         "lifecycle": [
-          "修正・緩和",
           "再診断"
+        ],
+        "assessments": [
+          "ソースコード診断",
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "Linux Kernel",
+          "kpatch-build",
+          "openEuler",
+          "Oracle Ksplice"
+        ],
+        "evidence": "出荷された4つのLinuxセキュリティライブパッチで修正が反映されない不具合を確認。協調的開示が進行中。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "パッチ適用成功と表示されるにもかかわらず脆弱なコードが実行状態のまま維持される",
+        "japan_observation": "不明",
+        "assessment_preconditions": "kpatch-buildによって生成されたライブパッチを適用しているLinux環境",
+        "test_scenario": "静的検証ツールLPFid等を用いて、ロードされたライブパッチとソース修正バイナリを比較し、コンパイラ生成クローン関数の登録漏れがないか確認する検討課題",
+        "human_validation": "ロード成功ステータスのみに依存せず、実行時関数の解決先シンボルを検証する必要があるか確認",
+        "service_implication": "脆弱性管理サービスやホスト型診断において、パッチ適用ログの確認のみでは脆弱性残存を見落とすリスクの評価が必要",
+        "source_evidence": "出荷された4つのセキュリティパッチで修正未反映を確認し、うち1件は19か月間出荷されていたと記述。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "インフラ・ネットワーク",
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "aeec1b82b338",
+      "title": "Enhancing LLM-Based Code Translation with Calibrated Multi-Semantic Representations",
+      "summary": "arXiv:2606.11863v2 Announce Type: replace \nAbstract: Code translation aims to convert programs between programming languages while preserving functional equivalence. Large language models (LLMs) have advanced this task, but preserving program behavior and constraints across languages remains challenging. Our analysis shows that many failures fall into two major error categories: (1) dependency and logical errors and (2) data-parsing errors. We define these as intervenable errors because they can potentially be mitigated through explicit semantic guidance. However, such high-quality semantic information is often unavailable in real-world scenarios, raising two challenges: achieving complementary semantic coverage and ensuring the reliability of automatically constructed semantics. To address these challenges, we propose \\textit{Multisage}, a multi-semantic augmentation and calibration framework for LLM-based code translation. The Base Semantic Representation Parsing Module extracts structured base semantic representations through static analysis. The Multi-Semantic Augmentation Module fine-tunes an augmentation model across multiple semantic generation tasks and uses the trained model to generate complementary augmented semantics from the base representations. The Semantic Consistency Calibration Module evaluates semantic consistency across equivalent mutants and calibrates unstable semantics before translation. Experiments on HumanEval-X and TransLibEval show that \\textit{Multisage} consistently improves C++-to-Java translation success rates across LLMs of different sizes and architectures, reaching up to $2.22\\times$ the vanilla success rate on HumanEval-X and $2.80\\times$ on TransLibEval. \\textit{Multisage} also reduces intervenable errors across the evaluated models.",
+      "url": "https://arxiv.org/abs/2606.11863",
+      "ai_score": 2,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価"
+      ],
+      "business_score": 8,
+      "source_region": "global",
+      "source_name": "arXiv cs.SE",
+      "source_tier": "C",
+      "published": "2026-12-21T14:00:00+09:00",
+      "title_ja": "マルチセマンティック表現を用いたLLMコード翻訳の精度向上フレームワークMultisage",
+      "summary_ja": "LLMによる異なるプログラミング言語間のコード翻訳では機能的等価性の維持が難しく、依存関係・論理エラーやデータ解析エラーといった介入可能な不具合が生じやすい背景があります。本研究では静的解析から基本表現を抽出し、拡張および一貫性較正を行うフレームワークMultisageを提案しています。HumanEval-XおよびTransLibEvalを用いた評価実験において、C++からJavaへの翻訳成功率が従来比で最大2.22倍および2.80倍に向上し、エラーの削減が確認されました。",
+      "insight": "AI支援によるソースコード変換ツールは、変換後のコードに論理不整合や脆弱性を内在させるリスクがあるため、静的解析や単体テストによる厳密な機能維持検証が前提となります。特に自動変換パイプラインを組織で導入する場合、SASTやSCAをどのように組み込んで意味的妥当性と安全性を同時に担保するかが問われます。開発プロセスの自動化に伴い、機械翻訳されたコードを人間がどの深度で再レビュー・再診断すべきかを検討する必要があります。",
+      "importance": "中",
+      "importance_reason": "LLMを用いたソースコード変換における精度改善と静的解析連携の手法を示しており、コード生成の安全性評価に示唆を与えるため。",
+      "tag_main_id": "biz_tech",
+      "tag_main_label": "ビジネス・技術動向",
+      "tag_subs": [
+        "研究・論文"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "コード翻訳",
+        "LLM",
+        "静的解析",
+        "HumanEval-X",
+        "TransLibEval"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Security for AI",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "不明",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ソースコード診断"
+        ],
+        "products": [
+          "Multisage"
+        ],
+        "evidence": "arXivの研究論文であり、HumanEval-XおよびTransLibEvalでのベンチマーク実験結果が記載されている。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "攻撃やインシデントに関する記述はなく、コード翻訳フレームワークの研究論文である。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網",
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "a0a6f4484a1e",
+      "title": "mackerel-agentにおけるアクセス制限不備の脆弱性",
+      "summary": "株式会社はてなが提供するmackerel-agentには、アクセス制限不備の脆弱性が存在します。",
+      "url": "https://jvn.jp/vu/JVNVU96673373/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-21T12:30:00+09:00",
+      "title_ja": "mackerel-agentにおけるアクセス制限不備の脆弱性",
+      "summary_ja": "株式会社はてなが提供する監視エージェントソフトウェアmackerel-agentにおいて、アクセス制限の不備に関する脆弱性が公表されました。JVNの公表情報に基づき、対象製品の利用環境におけるアクセス制御に関する問題が指摘されています。詳細な影響範囲や悪用条件についての具体的な記述は抜粋内には含まれておらず、製品開発元からの情報確認が必要です。",
+      "insight": "監視エージェントはシステム上の特権や機密情報にアクセス可能な場合が多く、アクセス制限不備はエージェントを介した権限昇格や不正アクセスの足がかりとなる懸念があります。脆弱性診断ではローカルのパーミッション設定やエージェント間通信の認可境界を網羅的に確認する設計が求められます。運用環境におけるパッチ適用や設定見直しとともに、他の監視ツールでも同様の権限管理不備が存在しないか水平展開での検証が論点となります。",
+      "importance": "中",
+      "importance_reason": "国内で広く使われるインフラ監視エージェントにおけるアクセス制限の欠陥であり、適切な資産管理と評価が必要となるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "設定ミス",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "mackerel-agent",
+        "はてな",
+        "アクセス制限不備",
+        "JVNVU96673373"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
         ],
         "assessments": [
           "ブラックボックス診断"
         ],
         "products": [
-          "Mitel MiCollab"
+          "mackerel-agent"
         ],
-        "evidence": "CISA has added all eight defects to its KEV catalog, urging federal civilian agencies to patch them within three days."
+        "evidence": "JVNにて株式会社はてなが提供するmackerel-agentにおけるアクセス制限不備の脆弱性が報告されている。"
       },
       "attack": {
         "initial_access": "不明",
         "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "外部公開されたMitel MiCollab環境を対象に、既知の悪用パターンを模した外部動的スキャンおよび認証前後での挙動検証を検討する。",
+        "japan_observation": "国内JVNで公表されたが、実際の悪用や被害に関する直接の記述はなし。",
+        "assessment_preconditions": "mackerel-agentが導入されている環境へのアクセス権限（詳細は記事に記載なし）。",
+        "test_scenario": "ローカル環境または通信経路におけるアクセス制御設定および認可バイパスの可能性検証（推論に基づく）。",
         "human_validation": "不明",
-        "service_implication": "KEV登録済みのコラボレーション製品脆弱性に対し、即時検知可能な動的診断ルールセットや再診断プロセスの適用を検討する。",
-        "source_evidence": "CISA has added all eight defects to its KEV catalog, urging federal civilian agencies to patch them within three days.",
-        "evidence_status": "悪用確認",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "外部公開資産",
-          "Web・API"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "5ed203a9701e",
-      "title": "MDASH helps teams strengthen cryptography in source code",
-      "summary": "<p>New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography.</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/\">MDASH helps teams strengthen cryptography in source code</a> appeared first on <a href=\"https://www.microsoft.com/en-us/security/blog\">Microsoft Security Blog</a>.</p>",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "診断サービス"
-      ],
-      "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "Microsoft Security",
-      "source_tier": "B",
-      "published": "2026-12-19T02:00:00+09:00",
-      "title_ja": "Microsoft、ソースコード内の暗号実装検出とPQC移行を支援するMDASHを発表",
-      "summary_ja": "Microsoftはソースコード内の暗号実装を検出するツールMDASHの新機能を発表しました。開発チームがコード中の暗号強度を把握し、耐量子計算機暗号（PQC）への移行計画策定を支援します。安全な暗号移行とコードセキュリティ強化に寄与します。",
-      "insight": "SASTやソースコード診断において、暗号アルゴリズムの発見と棚卸しはPQC移行の準備段階として極めて重要です。診断実務では単なる脆弱な暗号の指摘にとどまらず、移行対象となる暗号資産のインベントリ化が求められます。自組織のコードベース全体で暗号利用箇所を網羅的に把握できているかを点検する契機となります。",
-      "importance": "中",
-      "importance_reason": "ソースコード診断における暗号検出技術の強化と、将来的なPQC移行への実務的アプローチを示しているため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "SAST",
-        "ソースコード診断",
-        "修正・緩和"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "ガバナンス/規制"
-      ],
-      "related_keywords": [
-        "MDASH",
-        "Microsoft",
-        "PQC",
-        "暗号検出",
-        "ソースコードセキュリティ"
-      ],
-      "cdc_relevance": 1,
-      "cdc_context": [
-        "Exposure管理",
-        "サービス企画"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "情報収集",
-        "lifecycle": [
-          "修正・緩和"
-        ],
-        "assessments": [
-          "SAST",
-          "ソースコード診断"
-        ],
-        "products": [
-          "MDASH"
-        ],
-        "evidence": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography."
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "不明",
-        "human_validation": "不明",
-        "service_implication": "ソースコード診断において、暗号資産の静的検出およびPQC移行適性を判定するルールの導入を検討する余地がある。",
-        "source_evidence": "不明（本記事は攻撃やインシデントではなく防御ツールに関する発表）",
+        "service_implication": "監視エージェントの権限設定不備は構成診断やペネトレーションテストでの重点確認項目となり得る。",
+        "source_evidence": "JVN抜粋「株式会社はてなが提供するmackerel-agentには、アクセス制限不備の脆弱性が存在します。」",
         "evidence_status": "不明",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
-          "ソースコード・ソフトウェア供給網"
+          "デバイス・エンドポイント",
+          "認証・ID"
         ],
         "attack_methods": [],
-        "weaknesses": [],
+        "weaknesses": [
+          "アクセス制限不備"
+        ],
         "cve_ids": []
       }
     },
     {
-      "id": "047707481854",
-      "title": "Fake Job Interview Led to 1Password Data Breach",
-      "summary": "<p>A threat actor targeted a 1Password developer, stole their GitHub CLI OAuth token, and used it to download data and push malicious code.</p>\n<p>The post <a href=\"https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/\">Fake Job Interview Led to 1Password Data Breach</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
-      "url": "https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/",
+      "id": "5982a2681111",
+      "title": "Cente MQTTcにおける境界外読み取りの脆弱性",
+      "summary": "DMG MORI Digital株式会社が開発し、NXTech株式会社が提供するCente MQTTcには、境界外読み取りの脆弱性が存在します。",
+      "url": "https://jvn.jp/vu/JVNVU99894117/",
       "ai_score": 1,
       "cdc_pre_score": 0,
       "vulnerability_focus": false,
       "operations_focus": false,
       "business_topics": [
-        "企業インシデント"
+        "脆弱性管理"
       ],
       "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "SecurityWeek",
-      "source_tier": "B",
-      "published": "2026-12-18T23:31:09+09:00",
-      "title_ja": "1Passwordで偽の面接を通じた開発者標的のデータ侵害が発生",
-      "summary_ja": "攻撃者が1Passwordの開発者を偽の採用面接を通じて標的とし、GitHub CLIのOAuthトークンを窃取しました。窃取されたトークンはデータのダウンロードおよび悪意あるコードのプッシュに悪用されました。開発者端末へのソーシャルエンジニアリングとサプライチェーン侵害のリスクが示されています。",
-      "insight": "開発者の認証トークン窃取によるサプライチェーンリスクが実体化した事例です。ペネトレーションテストや権限評価において、開発環境のOAuthトークンのスコープや失効管理、不正なコードコミットの検知態勢を評価対象に含める必要があります。開発者個人の資格情報が組織のソースコードリポジトリへの直接侵入経路になっていないかを再評価すべきです。",
-      "importance": "高",
-      "importance_reason": "大手セキュリティベンダーの開発者が狙われ、OAuthトークン窃取からコードプッシュまで悪用された重大なインシデントであるため。",
-      "tag_main_id": "attack",
-      "tag_main_label": "攻撃・脅威",
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-21T10:00:00+09:00",
+      "title_ja": "Cente MQTTcにおける境界外読み取りの脆弱性",
+      "summary_ja": "DMG MORI Digital株式会社が開発しNXTech株式会社が提供する組み込み向けミドルウェアCente MQTTcにおいて、境界外読み取りの脆弱性が公表されました。本脆弱性はJVNにて識別番号JVNVU99894117として報告されています。悪用された場合の情報漏洩やシステムクラッシュ等の影響が懸念されますが、抜粋情報では具体的な影響や修正状況の詳細は明らかにされていません。",
+      "insight": "組み込みIoT機器や産業機器で利用されるMQTTプロトコルスタックのメモリ破壊系脆弱性は、遠隔通信を通じたサービス停止やデータ漏洩の起点になり得ます。機器ファームウェアの脆弱性診断では、プロトコルファジングや静的解析（SAST）を用いた境界チェックの網羅性検証が重要となります。サプライチェーン経由で製品に組み込まれているケースが多いため、部品単位でのSCA管理およびベンダー提供パッチの追跡体制をどう構築するかが課題です。",
+      "importance": "中",
+      "importance_reason": "組み込み系ミドルウェアの境界外読み取り脆弱性であり、IoT/産業制御関連システムへの影響が懸念されるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
       "tag_subs": [
-        "ソーシャルエンジニアリング",
-        "クレデンシャル窃取",
-        "サプライチェーン攻撃"
+        "CVE",
+        "修正・緩和"
       ],
       "affected_layers": [
         "デバイス/エッジ",
-        "アプリ/API",
-        "ガバナンス/規制"
+        "アプリ/API"
       ],
       "related_keywords": [
-        "1Password",
-        "GitHub CLI",
-        "OAuthトークン",
-        "偽面接",
-        "サプライチェーン侵害"
+        "Cente MQTTc",
+        "境界外読み取り",
+        "DMG MORI Digital",
+        "NXTech",
+        "JVNVU99894117"
       ],
       "cdc_relevance": 2,
       "cdc_context": [
-        "Identity/ITDR",
-        "SOC運用変化"
+        "Exposure管理",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ソースコード診断",
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "Cente MQTTc"
+        ],
+        "evidence": "JVNにてDMG MORI Digital開発、NXTech提供のCente MQTTcにおける境界外読み取りの脆弱性が報告されている。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "国内JVNで公表されたが、実際の悪用や被害に関する直接の記述はなし。",
+        "assessment_preconditions": "MQTTプロトコル経由でパケットを送受信可能な通信経路または環境（詳細は記事に記載なし）。",
+        "test_scenario": "MQTTパケット処理における異常値送信によるプロトコルファジングおよびメモリ境界外読み取りの挙動検証（推論に基づく）。",
+        "human_validation": "不明",
+        "service_implication": "組み込みソフトウェア診断やIoT機器診断におけるプロトコル実装検証項目としての検討課題。",
+        "source_evidence": "JVN抜粋「DMG MORI Digital株式会社が開発し、NXTech株式会社が提供するCente MQTTcには、境界外読み取りの脆弱性が存在します。」",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "デバイス・エンドポイント",
+          "インフラ・ネットワーク"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "境界外読み取り"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "1186eedb9e10",
+      "title": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
+      "summary": "<p>CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale. Microsoft examines observed activity and defenses that limit exposure.</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/\">Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks</a> appeared first on <a href=\"https://www.microsoft.com/en-us/se",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "AIエージェント",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "Microsoft Security",
+      "source_tier": "B",
+      "published": "2026-12-22T01:48:41+09:00",
+      "title_ja": "Beyond ARTEX: 攻撃型AIエージェントフレームワーク「CyberStrikeAI」から防衛者が学ぶべきこと",
+      "summary_ja": "Microsoftは、脅威アクターがエージェント的な速度と規模で侵入技術を実行可能にする「CyberStrikeAI」について分析し、観測された活動と露出を制限する防御策を解説している。AIを活用した攻撃フレームワークの進化により、攻撃の自動化や高速化が懸念されている。防衛側においても、同様のエージェント技術を悪用された際の挙動を想定した対策が求められている。",
+      "insight": "AIエージェントによる攻撃の高速化は、従来の動的・静的診断のスピード感を大きく超えるリスクを持つ。自社のシステムに対してAIエージェントを用いた自動ペネトレーションテストを適用し、脆弱性の発見から悪用までのチェーンを早期に検証する必要がある。ツール権限やマルチエージェント間の境界設計において、適切な権限最小化が実装されているかを再点検することが重要となる。",
+      "importance": "高",
+      "importance_reason": "AI駆動型の攻撃フレームワークによる脅威の高度化と、それに対する防衛・診断アプローチの変革を示唆しているため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "AIを使った攻撃",
+        "LLMセキュリティ",
+        "ペネトレーションテスト"
+      ],
+      "affected_layers": [
+        "データ/AI",
+        "アプリ/API",
+        "ネットワーク"
+      ],
+      "related_keywords": [
+        "CyberStrikeAI",
+        "Microsoft",
+        "AIエージェント",
+        "ペネトレーションテスト"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "SOC運用変化",
+        "AI for Security",
+        "Security for AI"
       ],
       "views": 0,
       "business": {
@@ -399,341 +572,155 @@
           "ペネトレーションテスト"
         ],
         "products": [
-          "1Password",
-          "GitHub CLI"
+          "CyberStrikeAI"
         ],
-        "evidence": "A threat actor targeted a 1Password developer, stole their GitHub CLI OAuth token, and used it to download data and push malicious code."
+        "evidence": "CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale."
       },
       "attack": {
-        "initial_access": "偽の採用面接によるソーシャルエンジニアリング",
-        "observed_impact": "データダウンロードおよび悪意あるコードのプッシュ",
+        "initial_access": "AIエージェントを活用した自動化された侵入手法",
+        "observed_impact": "エージェント的な速度と規模による侵入技術の実行",
         "japan_observation": "不明",
-        "assessment_preconditions": "開発者のGitHub CLI OAuthトークンを保持していること",
-        "test_scenario": "窃取した開発者トークンを用いてGitHubリポジトリからデータをダウンロードし、コミット権限を悪用してコードをプッシュするシナリオの検証。",
+        "assessment_preconditions": "不明",
+        "test_scenario": "AI駆動の攻撃ツールを想定したシミュレーション検証の実施",
         "human_validation": "不明",
-        "service_implication": "ペネトレーションテストや権限レビューにおいて、開発者端末上のOAuthトークンの窃取耐性とリポジトリ保護設定（ブランチ保護や署名検証など）の有効性を確認項目に組み込むことが考えられる。",
-        "source_evidence": "A threat actor targeted a 1Password developer, stole their GitHub CLI OAuth token, and used it to download data and push malicious code.",
-        "evidence_status": "実被害確認",
+        "service_implication": "自動化された高速な攻撃に対する防御・検知体制の強化が必要",
+        "source_evidence": "CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale.",
+        "evidence_status": "悪用確認",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
-          "認証・ID",
-          "ソースコード・ソフトウェア供給網"
+          "外部公開資産",
+          "Web・API"
         ],
         "attack_methods": [
-          "ソーシャルエンジニアリング",
-          "クレデンシャル窃取"
+          "自動化された侵入技術"
         ],
         "weaknesses": [],
         "cve_ids": []
       }
     },
     {
-      "id": "9f1b4c332d12",
-      "title": "Palo Alto Networks Confirms Clutch Security Deal Following Reported $500M Talks",
-      "summary": "<p>Clutch Security’s AI agent discovery and identity protection capabilities will be integrated into Palo Alto Networks’ Prisma AIRS and Idira platforms.</p>\n<p>The post <a href=\"https://www.securityweek.com/palo-alto-networks-confirms-clutch-security-deal-following-reported-500m-talks/\">Palo Alto Networks Confirms Clutch Security Deal Following Reported $500M Talks</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
-      "url": "https://www.securityweek.com/palo-alto-networks-confirms-clutch-security-deal-following-reported-500m-talks/",
-      "ai_score": 3,
-      "cdc_pre_score": 1,
-      "vulnerability_focus": false,
+      "id": "56d166c93c5a",
+      "title": "2026: The Year Cybersecurity Changed Speed",
+      "summary": "<p>AI-accelerated cyberattacks, unprecedented vulnerability discoveries, overwhelmed remediation processes, and systemic failures exposed the need to rethink how we integrate, govern, and secure technologies.</p>\n<p>The post <a href=\"https://www.securityweek.com/2026-the-year-cybersecurity-changed-speed/\">2026: The Year Cybersecurity Changed Speed</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
+      "url": "https://www.securityweek.com/2026-the-year-cybersecurity-changed-speed/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
       "operations_focus": false,
       "business_topics": [
-        "AIエージェント"
+        "脆弱性管理",
+        "企業インシデント"
       ],
       "engineering_topics": [],
-      "business_score": 3,
+      "business_score": 6,
       "source_region": "global",
       "source_name": "SecurityWeek",
       "source_tier": "B",
-      "published": "2026-12-18T21:20:42+09:00",
-      "title_ja": "Palo Alto Networks、AIエージェント保護のClutch Security買収を確認",
-      "summary_ja": "Palo Alto Networksは、Clutch Securityの買収を正式に確認しました。Clutch Securityが持つAIエージェントの探索およびアイデンティティ保護機能が統合されます。買収された技術は同社のPrisma AIRSおよびIdiraプラットフォームへ組み込まれる予定です。",
-      "insight": "AIエージェントの急速な普及に伴い、エージェント自体の発見とアイデンティティ・権限管理が製品機能として本格化しています。診断サービス実務においても、稼働中のシャドーAIエージェントの把握や、エージェントに付与されたクレデンシャル・権限の監査手法の確立が今後の重要テーマとなります。自社環境内で自律的に動作するエージェントのアイデンティティ境界がどこにあるかを把握できているかが問われます。",
-      "importance": "中",
-      "importance_reason": "AIエージェントの探索とアイデンティティ保護が主要セキュリティベンダーのプラットフォームに統合される大きな動向であるため。",
+      "published": "2026-12-21T23:00:00+09:00",
+      "title_ja": "2026年：サイバーセキュリティのスピードが変化した年",
+      "summary_ja": "2026年は、AIによって加速されたサイバー攻撃、前例のない脆弱性の発見、圧倒される修正プロセス、システム障害が浮き彫りになり、テクノロジーの統合・ガバナンス・セキュリティの再考が迫られた年であった。セキュリティ運用のスピードや脆弱性管理の限界が露呈し、従来のやり方からの脱却が求められている。組織全体での迅速なリスク評価や優先順位付けの重要性が高まっている。",
+      "insight": "脆弱性の発見数や修正プロセスの肥大化に対し、自動化された優先順位付けやExposure管理の導入が急務である。診断担当者は、単なる脆弱性の列挙にとどまらず、ビジネスインパクトや修正のライフサイクル全体を考慮したトリアージ支援機能を検討すべきである。経営層への報告においても、スピードに特化したリスク管理指標の導入が求められる。",
+      "importance": "高",
+      "importance_reason": "セキュリティを取り巻く環境のパラダイムシフトと、組織的なガバナンス・脆弱性管理の課題を総括しているため。",
       "tag_main_id": "biz_tech",
       "tag_main_label": "ビジネス・技術動向",
       "tag_subs": [
-        "M&A",
-        "製品リリース",
-        "市場トレンド"
+        "市場トレンド",
+        "優先順位付け",
+        "Exposure管理"
       ],
       "affected_layers": [
-        "データ/AI",
-        "クラウド/サーバー",
-        "ガバナンス/規制"
+        "ガバナンス/規制",
+        "アプリ/API"
       ],
       "related_keywords": [
-        "Palo Alto Networks",
-        "Clutch Security",
-        "Prisma AIRS",
-        "AIエージェント保護",
-        "Idira"
+        "SecurityWeek",
+        "AI加速攻撃",
+        "脆弱性管理"
       ],
       "cdc_relevance": 2,
       "cdc_context": [
-        "Identity/ITDR",
-        "Security for AI",
-        "サービス企画"
+        "Exposure管理",
+        "CISO報告"
       ],
       "views": 0,
       "business": {
         "japan_relevance": "関連あり",
-        "exploitation": "悪用未確認と明記",
+        "exploitation": "不明",
         "urgency": "情報収集",
         "lifecycle": [
-          "不明"
+          "修正・緩和"
         ],
         "assessments": [
           "不明"
         ],
         "products": [
-          "Prisma AIRS",
-          "Idira",
-          "Clutch Security"
+          "不明"
         ],
-        "evidence": "Clutch Security’s AI agent discovery and identity protection capabilities will be integrated into Palo Alto Networks’ Prisma AIRS and Idira platforms."
+        "evidence": "AI-accelerated cyberattacks, unprecedented vulnerability discoveries, overwhelmed remediation processes, and systemic failures exposed the need to rethink how we integrate, govern, and secure technologies."
       },
       "attack": {
         "initial_access": "不明",
-        "observed_impact": "不明",
+        "observed_impact": "脆弱性の大量発見と修正プロセスの破綻、システム障害",
         "japan_observation": "不明",
         "assessment_preconditions": "不明",
         "test_scenario": "不明",
         "human_validation": "不明",
-        "service_implication": "AIエージェントに対するアイデンティティ診断やシャドーエージェント棚卸し支援サービスの企画を検討する余地がある。",
-        "source_evidence": "不明（買収および製品統合に関する記事であり攻撃の記述はない）",
+        "service_implication": "脆弱性修正プロセスの迅速化と自動化の導入検討",
+        "source_evidence": "AI-accelerated cyberattacks, unprecedented vulnerability discoveries, overwhelmed remediation processes, and systemic failures exposed the need to rethink how we integrate, govern, and secure technologies.",
         "evidence_status": "不明",
         "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "データ・AI・AIエージェント",
-          "認証・ID"
-        ],
+        "target_layers": [],
         "attack_methods": [],
         "weaknesses": [],
         "cve_ids": []
       }
     },
     {
-      "id": "e821672f2b4f",
-      "title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
-      "summary": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru.\n\nIt's assessed that the goal of the campaign is to target think-tank fellows, former officials, and outside experts. First signs of the activity were recorded in July 2026.\n\n\"The July and December infrastructure point to the",
-      "url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": false,
-      "operations_focus": false,
-      "business_topics": [
-        "政策・地政学"
-      ],
-      "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "The Hacker News",
-      "source_tier": "B",
-      "published": "2026-12-18T20:37:38+09:00",
-      "title_ja": "イラン系ハッカー集団、アトランティック・カウンシルやCBSニュースの偽サイトでバックドアを配布",
-      "summary_ja": "イランに関与疑いのあるサイバー諜報キャンペーンが、アトランティック・カウンシルやCBSニュースの偽ページを利用してmacOSおよびWindows向けのバックドアを配布していることが明らかになった。攻撃の目的はシンクタンクの研究員、元当局者、外部専門家を標的にすることと評価されている。活動の初期兆候は2026年7月に記録された。",
-      "insight": "標的型攻撃における水飲み場攻撃や信頼性の高い偽サイトの悪用は、エンドポイントやネットワーク層での検知回避を目的としており、類似組織における外部公開資産のモニタリング強化が求められる。組織の構成員に対するフィッシングや偽サイト誘導への耐性をどのように評価・検証すべきかという課題が残る。",
-      "importance": "高",
-      "importance_reason": "地政学的な背景を持つ標的型攻撃であり、特定組織の要人や専門家を狙った高度な手法が確認されているため。",
-      "tag_main_id": "attack",
-      "tag_main_label": "攻撃・脅威",
-      "tag_subs": [
-        "APT",
-        "マルウェア",
-        "ソーシャルエンジニアリング"
-      ],
-      "affected_layers": [
-        "ネットワーク",
-        "デバイス/エッジ",
-        "アプリ/API"
-      ],
-      "related_keywords": [
-        "Iranian Hackers",
-        "Atlantic Council",
-        "CBS News",
-        "Backdoor",
-        "macOS"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "SOC運用変化",
-        "MDR/MSSP設計"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用確認あり",
-        "urgency": "情報収集",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "不明"
-        ],
-        "products": [
-          "macOS",
-          "Windows"
-        ],
-        "evidence": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors"
-      },
-      "attack": {
-        "initial_access": "偽サイトを利用した水飲み場攻撃・ソーシャルエンジニアリング",
-        "observed_impact": "macOSおよびWindowsバックドアの配布",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "不明",
-        "human_validation": "不明",
-        "service_implication": "外部サイト閲覧時のエンドポイント保護および不正通信検知の重要性",
-        "source_evidence": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors",
-        "evidence_status": "悪用確認",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "外部公開資産",
-          "デバイス・エンドポイント"
-        ],
-        "attack_methods": [
-          "水飲み場攻撃",
-          "マルウェア配布"
-        ],
-        "weaknesses": [
-          "人的脆弱性"
-        ],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "7c68cfde12c5",
-      "title": "How to Prove Your AI Guardrails Stop Real Attacks",
-      "summary": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one.\n\nThe controls around AI applications haven't progressed to the same standard yet. Most went into production configured, switched on, and reported as done, without facing a real prompt injection or jailbreak. And",
-      "url": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
-      "ai_score": 3,
-      "cdc_pre_score": 1,
-      "vulnerability_focus": false,
-      "operations_focus": true,
-      "business_topics": [
-        "AIエージェント"
-      ],
-      "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "The Hacker News",
-      "source_tier": "B",
-      "published": "2026-12-18T20:25:19+09:00",
-      "title_ja": "AIガードレールが実際の攻撃を防げるかを検証する方法",
-      "summary_ja": "セキュリティチームはファイアウォールやEDRなどの制御を定期的にテストしているが、AIアプリケーション周辺の制御は同じ標準まで進んでいない。ほとんどのAIは実際のプロンプトインジェクションや脱獄攻撃に直面することなく、設定され有効化された状態で運用開始されている。実際の攻撃に対する有効性を検証するアプローチが必要とされている。",
-      "insight": "AIシステムのセキュリティ評価において、設定の有無だけでなく、動的なプロンプトインジェクションやジェイルブレイクに対する耐性を継続的に検証する仕組みが不可欠である。AIエージェントやLLMアプリケーションの開発・運用ライフサイクルにおいて、Dastや専用の安全性評価テストをどのように組み込むべきか検討が求められる。",
-      "importance": "中",
-      "importance_reason": "AI導入が進む中でセキュリティ制御の実効性検証という重要な課題を提起しているため。",
-      "tag_main_id": "ai_sec",
-      "tag_main_label": "AI×セキュリティ",
-      "tag_subs": [
-        "LLMセキュリティ",
-        "安全性評価"
-      ],
-      "affected_layers": [
-        "データ/AI",
-        "アプリ/API"
-      ],
-      "related_keywords": [
-        "AI Guardrails",
-        "Prompt Injection",
-        "Jailbreak",
-        "Security Testing"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "AI for Security",
-        "Security for AI",
-        "サービス企画"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "不明"
-        ],
-        "products": [
-          "AI applications",
-          "AI firewalls"
-        ],
-        "evidence": "Security teams test their firewalls... The controls around AI applications haven't progressed to the same standard yet."
-      },
-      "attack": {
-        "initial_access": "プロンプトインジェクション",
-        "observed_impact": "ガードレールのバイパス可能性",
-        "japan_observation": "不明",
-        "assessment_preconditions": "AIアプリケーションが稼働しガードレールが設定されていること",
-        "test_scenario": "プロンプトインジェクションおよびジェイルブレイク攻撃を用いたガードレールの動的検証",
-        "human_validation": "不明",
-        "service_implication": "AI導入環境における継続的な安全性テスト体制の構築",
-        "source_evidence": "Most went into production configured, switched on, and reported as done, without facing a real prompt injection or jailbreak.",
-        "evidence_status": "研究報告のみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "データ・AI・AIエージェント",
-          "Web・API"
-        ],
-        "attack_methods": [
-          "プロンプトインジェクション",
-          "ジェイルブレイク"
-        ],
-        "weaknesses": [
-          "AIガード不備"
-        ],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "cf97071cb914",
-      "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
-      "summary": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
+      "id": "61443793e596",
+      "title": "British Tax Agency Data Breach Impacts 8.5 Million",
+      "summary": "<p>HM Revenue and Customs was hacked in 2023 via an Oracle WebLogic vulnerability it was aware of but did not patch.</p>\n<p>The post <a href=\"https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/\">British Tax Agency Data Breach Impacts 8.5 Million</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
+      "url": "https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/",
       "ai_score": 1,
       "cdc_pre_score": 0,
       "vulnerability_focus": true,
       "operations_focus": false,
       "business_topics": [
-        "脆弱性管理"
+        "脆弱性管理",
+        "企業インシデント"
       ],
       "engineering_topics": [],
-      "business_score": 3,
+      "business_score": 6,
       "source_region": "global",
-      "source_name": "Bleeping Computer",
+      "source_name": "SecurityWeek",
       "source_tier": "B",
-      "published": "2026-12-18T20:24:48+09:00",
-      "title_ja": "Barracuda ESGの新しい脆弱性がゼロデイ攻撃で悪用",
-      "summary_ja": "Barracuda Networks社は、Email Security Gateway（ESG）のコマンドインジェクション脆弱性を修正するためのセキュリティパッチをリリースした。この脆弱性はゼロデイ攻撃ですでに悪用されていたことが確認されている。迅速なパッチ適用や影響受けるシステムの確認が急務となっている。",
-      "insight": "エッジに配置されるアプライアンス製品の脆弱性は初期侵入経路として極めて危険であり、迅速なパッチ適用プロセスの確立と資産管理の精度が問われる。脆弱性発覚後の迅速な再診断や露出管理（Exposure管理）の観点から、自社環境における対象製品の有無を即座に特定できる体制が必要である。",
+      "published": "2026-12-21T19:40:10+09:00",
+      "title_ja": "英国税務当局のデータ侵害、850万人に影響",
+      "summary_ja": "英国の歳入関税庁（HMC&C）が2023年にハッキングを受け、850万人に影響を与えるデータ侵害が発生したことが報じられた。原因は、認識していながらパッチを適用していなかったOracle WebLogicの脆弱性であった。既知の脆弱性に対するパッチ適用の遅れが、大規模な情報漏洩につながった典型的な事例である。",
+      "insight": "既知の脆弱性（パッチ未適用）が長期にわたって放置された結果として大規模インシデントに発展しており、SCAや資産管理・脆弱性管理の徹底が不可欠である。診断・管理実務においては、発見された脆弱性の放置リスクを可視化し、迅速なパッチ適用や一時的な緩和策（WAFルール適用など）の適用プロセスを再確認する必要がある。",
       "importance": "高",
-      "importance_reason": "ゼロデイ攻撃ですでに悪用されている深刻な脆弱性であり、即時対応が必要なため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
+      "importance_reason": "既知の脆弱性の放置が大規模な情報漏洩を引き起こした具体的なインシデント事例であり、脆弱性管理の重要性を示すため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
       "tag_subs": [
-        "ゼロデイ",
-        "パッチ未適用",
-        "エクスプロイト"
+        "データ侵害",
+        "情報漏洩",
+        "パッチ未適用"
       ],
       "affected_layers": [
-        "ネットワーク",
-        "アプリ/API"
+        "アプリ/API",
+        "クラウド/サーバー"
       ],
       "related_keywords": [
-        "Barracuda ESG",
-        "Email Security Gateway",
-        "Command Injection",
-        "Zero-day"
+        "HMRC",
+        "Oracle WebLogic",
+        "データ侵害",
+        "パッチ未適用"
       ],
       "cdc_relevance": 3,
       "cdc_context": [
         "Exposure管理",
-        "SOC運用変化",
-        "CISO報告"
+        "顧客課題"
       ],
       "views": 0,
       "business": {
@@ -747,125 +734,362 @@
           "不明"
         ],
         "products": [
-          "Barracuda Email Security Gateway (ESG)"
+          "Oracle WebLogic"
         ],
-        "evidence": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks."
+        "evidence": "HM Revenue and Customs was hacked in 2023 via an Oracle WebLogic vulnerability it was aware of but did not patch."
       },
       "attack": {
-        "initial_access": "ネットワーク経由のコマンドインジェクション",
-        "observed_impact": "ゼロデイ攻撃によるシステム侵害の可能性",
+        "initial_access": "Oracle WebLogicの脆弱性を悪用した侵入",
+        "observed_impact": "850万人に影響を与えるデータ侵害・ハッキング被害",
         "japan_observation": "不明",
-        "assessment_preconditions": "Barracuda Email Security Gatewayが外部公開されていること",
-        "test_scenario": "コマンドインジェクション脆弱性を狙ったペイロードの送信",
+        "assessment_preconditions": "Oracle WebLogicの脆弱性が未パッチの状態で存在していたこと",
+        "test_scenario": "既知のWebLogic脆弱性に対するスキャンおよび攻撃検証",
         "human_validation": "不明",
-        "service_implication": "エッジデバイスの脆弱性管理と早期パッチ適用の徹底",
-        "source_evidence": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks.",
-        "evidence_status": "悪用確認",
+        "service_implication": "既知の脆弱性に対する迅速なパッチ適用と資産管理プロセスの徹底",
+        "source_evidence": "HM Revenue and Customs was hacked in 2023 via an Oracle WebLogic vulnerability it was aware of but did not patch.",
+        "evidence_status": "実被害確認",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
-          "外部公開資産",
-          "Web・API"
+          "Web・API",
+          "インフラ・ネットワーク"
         ],
         "attack_methods": [
-          "コマンドインジェクション"
+          "脆弱性の悪用"
         ],
         "weaknesses": [
-          "入力検証不不備"
+          "パッチ未適用"
         ],
         "cve_ids": []
       }
     },
     {
-      "id": "241964c5400f",
-      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
-      "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks.\n\nTwo of the most serious let an attacker slip hidden requests past the proxy, and a third makes it skip IP-based access rules in some 10.2.x configurations.\n\nThe fixes are in versions 9.2.17 and 10.2.2, released on",
-      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
+      "id": "6c09ce841b69",
+      "title": "開発終了の「Apache Submarine」に脆弱性 - 修正予定なし",
+      "summary": "ディープラーニング（深層学習）のアプリケーション開発を支援する「Apache Submarine」に深刻な脆弱性が明らかとなった。開発は終了しており、修正版の提供予定はない。",
+      "url": "https://www.security-next.com/194122",
       "ai_score": 1,
       "cdc_pre_score": 0,
-      "vulnerability_focus": true,
+      "vulnerability_focus": false,
       "operations_focus": false,
       "business_topics": [
         "脆弱性管理"
       ],
       "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "The Hacker News",
+      "business_score": 5,
+      "source_region": "JP",
+      "source_name": "Security NEXT",
       "source_tier": "B",
-      "published": "2026-12-18T20:13:35+09:00",
-      "title_ja": "Apache Traffic ServerがCVSS 10.0を含む39件の脆弱性を修正",
-      "summary_ja": "Apache Software Foundationは、リバースプロキシおよびキャッシュサーバーであるApache Traffic Serverにおける39件のセキュリティ脆弱性を修正しました。この中には、プロキシを迂回して隠されたリクエストを送り込むことを可能にする深刻な脆弱性や、IPベースのアクセス制御をバイパスする問題が含まれます。影響を受ける環境向けにバージョン9.2.17および10.2.2が公開されています。",
-      "insight": "リバースプロキシでのリクエストスマグリングやアクセス制御バイパスは、後続のWebアプリケーション全体への不正アクセスに直結するため、外郭レイヤーでの診断と設定検証が極めて重要です。リバースプロキシとオリジン間の解釈不整合を突く動的検証シナリオの拡充が求められます。SOCやインフラ設計者は、アクセス制御がプロキシレベルで確実に機能しているか検証できているかを問い直す必要があります。",
-      "importance": "高",
-      "importance_reason": "CVSS 10.0の脆弱性を含み、アクセス制御の迂回や不正リクエストの混入につながる重大な問題であるため。",
+      "published": "2026-12-21T22:39:18+09:00",
+      "title_ja": "開発終了の「Apache Submarine」に脆弱性、修正提供なし",
+      "summary_ja": "ディープラーニング開発支援ツールである「Apache Submarine」において深刻な脆弱性が公表された。本プロジェクトは既に開発が終了しており、修正版の提供予定はない状況である。利用組織は代替ツールへの移行やネットワーク分離などの緩和策を講じる必要がある。",
+      "insight": "サポート終了製品における脆弱性対応ではパッチ適用が期待できないため、SCAによる依存検知と利用廃止判断が鍵となる。診断業務では、AI基盤やOSSツールの保守状況をインベントリ段階で特定できるかが問われる。",
+      "importance": "中",
+      "importance_reason": "開発終了のAI関連基盤ツールにおける深刻な脆弱性であり修正予定がないため。",
       "tag_main_id": "vuln",
       "tag_main_label": "脆弱性",
       "tag_subs": [
-        "修正・緩和",
-        "CVSS",
-        "認証バイパス"
+        "パッチ未適用",
+        "SCA",
+        "修正・緩和"
       ],
       "affected_layers": [
-        "ネットワーク",
-        "アプリ/API"
+        "クラウド/サーバー",
+        "データ/AI"
       ],
       "related_keywords": [
-        "Apache Traffic Server",
-        "リバースプロキシ",
-        "CVSS 10.0",
-        "アクセス制御バイパス"
+        "Apache Submarine",
+        "ディープラーニング",
+        "サポート終了",
+        "OSS脆弱性"
       ],
       "cdc_relevance": 2,
       "cdc_context": [
         "Exposure管理",
-        "SOC運用変化"
+        "Security for AI"
       ],
       "views": 0,
       "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "悪用未確認と明記",
+        "japan_relevance": "不明",
+        "exploitation": "不明",
         "urgency": "早期評価",
         "lifecycle": [
-          "修正・緩和",
-          "再診断"
+          "修正・緩和"
         ],
         "assessments": [
-          "ペネトレーションテスト",
-          "DAST"
+          "SCA"
         ],
         "products": [
-          "Apache Traffic Server"
+          "Apache Submarine"
         ],
-        "evidence": "Apache Traffic ServerでCVSS 10.0を含む39件の脆弱性が修正されたが、悪用に関する記載はなし。"
+        "evidence": "開発は終了しており、修正版の提供予定はない"
       },
       "attack": {
-        "initial_access": "外部からのHTTP/プロキシリクエスト送信",
-        "observed_impact": "アクセス制御バイパス、不正リクエストの透過",
+        "initial_access": "不明",
+        "observed_impact": "不明",
         "japan_observation": "不明",
-        "assessment_preconditions": "Apache Traffic Serverの対象バージョン（10.2.xなど）の稼働",
-        "test_scenario": "HTTPリクエストスマグリングによるプロキシ背後への未認可リクエスト到達性試験、IP制限バイパス試験の実施可能性を検討",
-        "human_validation": "プロキシ設定とオリジン側到達ログの突き合わせ検証",
-        "service_implication": "リバースプロキシ背後のWeb/API脆弱性診断において、プロキシ迂回パターンの検証項目組み込みを検討",
-        "source_evidence": "Two of the most serious let an attacker slip hidden requests past the proxy, and a third makes it skip IP-based access rules",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "利用中の場合は修正パッチが存在しないため代替策の検討が必要",
+        "source_evidence": "「Apache Submarine」に深刻な脆弱性が明らかとなった。開発は終了しており、修正版の提供予定はない。",
         "evidence_status": "不明",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
-          "外部公開資産",
-          "Web・API"
+          "データ・AI・AIエージェント",
+          "クラウド・コンテナ"
         ],
         "attack_methods": [],
-        "weaknesses": [
-          "リクエスト解釈の不整合",
-          "アクセス制御の欠陥"
-        ],
+        "weaknesses": [],
         "cve_ids": []
       }
     },
     {
-      "id": "bfb4a13791ea",
-      "title": "Deloitte data breach exposed info of nearly 390,000 employees",
-      "summary": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
+      "id": "aaee8c561074",
+      "title": "通販サイトで個人情報流出、大半は2013年以前のデータ - ラコステ",
+      "summary": "ラコステジャパンは、公式オンラインストアにおいて顧客の個人情報が流出したことを明らかにした。",
+      "url": "https://www.security-next.com/194208",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 5,
+      "source_region": "JP",
+      "source_name": "Security NEXT",
+      "source_tier": "B",
+      "published": "2026-12-21T20:46:53+09:00",
+      "title_ja": "ラコステの公式通販サイトで個人情報流出、過去データが対象",
+      "summary_ja": "ラコステジャパンの公式オンラインストアにおいて、顧客の個人情報が流出するインシデントが発生した。流出した情報の大部分は2013年以前のデータであることが判明している。現在、詳細な影響範囲や原因に関する調査と対応が進められている。",
+      "insight": "長期保管された過去データの管理不備や保護対策の甘さが露呈した可能性がある。診断や監査実務においては、休眠データやレガシー基盤のアクセス制御・保持期限管理の確認が重要となる。",
+      "importance": "中",
+      "importance_reason": "国内通販サイトにおける顧客個人情報の漏洩インシデントであるため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
+      "tag_subs": [
+        "個人情報流出",
+        "情報漏洩"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "ラコステジャパン",
+        "オンラインストア",
+        "個人情報流出",
+        "ECサイト"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "CISO報告",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "悪用確認あり",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "公式オンラインストア"
+        ],
+        "evidence": "ラコステジャパンは、公式オンラインストアにおいて顧客の個人情報が流出したことを明らかにした"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "大半が2013年以前の顧客個人情報の流出",
+        "japan_observation": "ラコステジャパンの事案",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "ECシステムや保存データへのセキュリティ診断および保持ポリシー監査の必要性",
+        "source_evidence": "ラコステジャパンは、公式オンラインストアにおいて顧客の個人情報が流出したことを明らかにした。大半は2013年以前のデータ",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "b47f10dbc70b",
+      "title": "「Dell ThinOS」に深刻な脆弱性 - 10月の更新で対処",
+      "summary": "Dellは、シンクライアント向けOS「Dell ThinOS」に複数の深刻な脆弱性があることを明らかにした。認証なしにリモートからコードを実行されるおそれがある。",
+      "url": "https://www.security-next.com/194501",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 5,
+      "source_region": "JP",
+      "source_name": "Security NEXT",
+      "source_tier": "B",
+      "published": "2026-12-21T19:39:25+09:00",
+      "title_ja": "「Dell ThinOS」に未認証RCEの深刻な脆弱性、更新が提供",
+      "summary_ja": "Dellが提供するシンクライアント向けOS「Dell ThinOS」に複数の深刻な脆弱性が存在することが公表された。認証なしのリモート攻撃者によって任意のコードを実行される危険性がある。Dellは10月に提供された更新プログラムによって本脆弱性を修正している。",
+      "insight": "シンクライアント端末のOSがネットワーク経由で不正コード実行を受けるリスクがあり、境界および端末管理が重要となる。ペネトレーションテストや動的診断におけるアプライアンス製品のファームウェア検証が求められる。",
+      "importance": "高",
+      "importance_reason": "未認証リモートコード実行が可能な深刻な脆弱性であり、利用環境への影響が大きいため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "修正・緩和",
+        "ペネトレーションテスト"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "ネットワーク"
+      ],
+      "related_keywords": [
+        "Dell ThinOS",
+        "シンクライアント",
+        "リモートコード実行",
+        "パッチ管理"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ペネトレーションテスト",
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "Dell ThinOS"
+        ],
+        "evidence": "Dellは、シンクライアント向けOS「Dell ThinOS」に複数の深刻な脆弱性があることを明らかにした。認証なしにリモートからコードを実行されるおそれがある。10月の更新で対処"
+      },
+      "attack": {
+        "initial_access": "リモート（未認証）",
+        "observed_impact": "任意のコード実行",
+        "japan_observation": "不明",
+        "assessment_preconditions": "認証なしでネットワークアクセス可能な状態",
+        "test_scenario": "未認証でのリモートコード実行可能性の検証",
+        "human_validation": "不明",
+        "service_implication": "対象シンクライアントの検出および修正プログラム適用状況の監査",
+        "source_evidence": "「Dell ThinOS」に複数の深刻な脆弱性があることを明らかにした。認証なしにリモートからコードを実行されるおそれがある。",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "デバイス・エンドポイント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "e58321581e12",
+      "title": "Breaking the Agentic Attack Lifecycle: Tactical Defense Against Agentic Offensive Frameworks",
+      "summary": "<p>We explore how attackers use AOFs to boost attack speed and effectiveness, analyzing key platforms and sharing defender mitigation strategies.</p>\n<p>The post <a href=\"https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/\">Breaking the Agentic Attack Lifecycle: Tactical Defense Against Agentic Offensive Frameworks</a> appeared first on <a href=\"https://unit42.paloaltonetworks.com\">Unit 42</a>.</p>",
+      "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
+      "ai_score": 2,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "AIエージェント"
+      ],
+      "engineering_topics": [],
+      "business_score": 4,
+      "source_region": "global",
+      "source_name": "Palo Alto Unit 42",
+      "source_tier": "A",
+      "published": "2026-12-22T07:15:05+09:00",
+      "title_ja": "自律型攻撃フレームワークに対抗する戦術的防御",
+      "summary_ja": "攻撃者が攻撃の速度と効果を高めるために自律型攻撃フレームワーク（AOF）を活用する実態が分析されています。主要なプラットフォームの分析を通じて、攻撃のライフサイクルを断ち切るための防御者向け緩和戦略が提示されています。自律的エージェントを用いた攻撃の高度化に対応する戦術的アプローチが示されています。",
+      "insight": "AIエージェントによる自動化攻撃に対応するため、脆弱性診断側も検知・診断の速度向上と継続的な検証体制の構築が求められます。攻撃ライフサイクルの各段階で自律型ツールをどう検知・遮断すべきかという防御モデルの再検討が必要です。SOCや検知基盤においてエージェント特有の振る舞いをどう識別するかという問いが生じます。",
+      "importance": "高",
+      "importance_reason": "自律型攻撃フレームワークの進化は診断手法および防御側の運用全体に根本的な見直しを迫るため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "AIを使った攻撃",
+        "ツール悪用"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "クラウド/サーバー",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "AOF",
+        "自律型攻撃",
+        "Unit 42",
+        "攻撃ライフサイクル"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "AI for Security",
+        "SOC運用変化",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "不明"
+        ],
+        "evidence": "We explore how attackers use AOFs to boost attack speed and effectiveness"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "攻撃の速度および有効性の向上",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "自律型攻撃フレームワークを用いた攻撃チェーンのシミュレーションと遮断箇所の検証",
+        "human_validation": "不明",
+        "service_implication": "ペネトレーションテストや診断サービスの自動化・高速化ツール対応への示唆",
+        "source_evidence": "attackers use AOFs to boost attack speed and effectiveness, analyzing key platforms",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "5137f0859b5a",
+      "title": "Yazio data breach exposes personal data of 26.5 million users",
+      "summary": "Calorie-tracking app Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
       "ai_score": 1,
       "cdc_pre_score": 0,
       "vulnerability_focus": false,
@@ -878,64 +1102,148 @@
       "source_region": "global",
       "source_name": "Bleeping Computer",
       "source_tier": "B",
-      "published": "2026-12-18T19:20:40+09:00",
-      "title_ja": "デロイトで約39万人の従業員給与データが不正流出",
-      "summary_ja": "大手会計事務所デロイトは、9月に発生したサイバー攻撃により約39万人の従業員の給与データが攻撃者に窃取されたことを明らかにしました。本インシデントでは給与関連の詳細な従業員情報が影響を受けています。組織内の機密データ保護および内部システムへの侵入対策における課題が浮き彫りとなっています。",
-      "insight": "大手プロフェッショナルファームであっても、給与管理システム等の機密データストアが侵害されるリスクが存在することを示しています。機密情報を取り扱う内部業務システムやHR基盤に対する定期的な権限棚卸しおよびデータアクセス監査の実装状況を評価する必要があります。自組織における類似の機密人事データの分離・保護設計が侵害前提で耐えうる構成となっているかが論点です。",
+      "published": "2026-12-22T08:00:16+09:00",
+      "title_ja": "カロリー管理アプリYazioで2650万人超のユーザー個人情報流出",
+      "summary_ja": "カロリー管理アプリのYazioにおいて、社内のデータ分析環境が侵害されるデータ侵害インシデントが発生しました。このインシデントにより、2600万人を超えるユーザーの個人情報が漏えいしました。詳細な侵入経路や侵害手法については調査が進められています。",
+      "insight": "本番環境だけでなく社内の分析環境やステージング環境に対するアクセス制御および定期的な診断の重要性が浮き彫りとなっています。蓄積された個人データに対する適切なマスキングや最小権限管理がなされていたかを再確認する契機となります。分析基盤へのラテラルムーブメントを想定したネットワーク分離が適切に行われていたかが問われます。",
       "importance": "高",
-      "importance_reason": "大手グローバル企業における39万人規模の従業員給与データ流出インシデントであるため。",
+      "importance_reason": "2600万人以上という大規模なデータ侵害であり、内部データ分析環境の管理リスクを示す事案であるため。",
       "tag_main_id": "incident",
       "tag_main_label": "インシデント",
       "tag_subs": [
         "データ侵害",
-        "情報漏洩",
         "個人情報流出"
       ],
       "affected_layers": [
         "クラウド/サーバー",
-        "ガバナンス/規制"
+        "アプリ/API"
       ],
       "related_keywords": [
-        "Deloitte",
-        "給与データ流出",
-        "データ侵害",
-        "内部侵入"
+        "Yazio",
+        "データ分析環境",
+        "データ漏洩",
+        "個人情報侵害"
       ],
       "cdc_relevance": 1,
       "cdc_context": [
-        "CISO報告",
-        "Identity/ITDR"
+        "顧客課題",
+        "Exposure管理"
       ],
       "views": 0,
       "business": {
         "japan_relevance": "関連あり",
         "exploitation": "悪用確認あり",
-        "urgency": "情報収集",
+        "urgency": "早期評価",
         "lifecycle": [
           "不明"
         ],
         "assessments": [
-          "ペネトレーションテスト"
+          "クラウド診断"
         ],
         "products": [
-          "不明"
+          "Yazio"
         ],
-        "evidence": "9月のハッキングにより従業員約39万人の給与データが窃取されたと明記。"
+        "evidence": "Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users."
       },
       "attack": {
         "initial_access": "不明",
-        "observed_impact": "約39万人の従業員給与データの窃取・流出",
+        "observed_impact": "2600万人以上のユーザーの個人情報漏洩",
         "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "給与・人事データストアへのラテラルムーブメントおよび内部データ持ち出し経路のペネトレーションテスト検討",
-        "human_validation": "流出データの範囲および影響を受けた従業員スコープの照合",
-        "service_implication": "機密HRシステムを対象としたペネトレーションテストおよびアクセス統制評価サービスの需要検討",
-        "source_evidence": "attackers stole the payroll data of nearly 390,000 employees in a September hack",
+        "assessment_preconditions": "内部データ分析環境へのアクセス権限や侵入経路の存在",
+        "test_scenario": "データ分析環境および関連ストレージに対する不正アクセス・権限昇格テスト",
+        "human_validation": "不明",
+        "service_implication": "クラウド・内部分析基盤を対象とした脆弱性診断やアセスメントの需要検討",
+        "source_evidence": "suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users",
         "evidence_status": "実被害確認",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
           "クラウド・コンテナ",
-          "認証・ID"
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "8d79c9c9fd1c",
+      "title": "Coinbase discloses vendor data breach exposing KYC verification info",
+      "summary": "Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
+      "source_tier": "B",
+      "published": "2026-12-22T00:26:55+09:00",
+      "title_ja": "Coinbase、KYCベンダー侵害によるユーザー確認情報漏洩を公表",
+      "summary_ja": "大手暗号資産取引所のCoinbaseは、本人確認（KYC）サービスプロバイダーであるAU10TIXの侵害により一部顧客情報が流出したと発表しました。攻撃者が同プロバイダーを侵害し、KYC確認に関連する顧客データを窃取したとされています。サードパーティベンダーを起点としたサプライチェーンインシデントの一例です。",
+      "insight": "外部委託先やSaaS/APIプロバイダーを経由したデータ侵害リスクが顕在化しており、自社のみならずサードパーティの診断・監査要件が極めて重要です。API連携やデータ受渡しの境界におけるセキュリティ要件の厳格化が必要です。サードパーティ経由の漏洩に対して自社の検知監視基盤がどのように異常を検知できるかが課題となります。",
+      "importance": "高",
+      "importance_reason": "主要な暗号資産取引所と重要ベンダー（KYCプロバイダー）を標的としたサプライチェーン侵害であるため。",
+      "tag_main_id": "attack",
+      "tag_main_label": "攻撃・脅威",
+      "tag_subs": [
+        "サプライチェーン攻撃",
+        "クレデンシャル窃取"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "クラウド/サーバー",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "Coinbase",
+        "AU10TIX",
+        "KYC",
+        "サードパーティリスク",
+        "サプライチェーン侵害"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "顧客課題",
+        "CISO報告",
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "API診断",
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "Coinbase",
+          "AU10TIX"
+        ],
+        "evidence": "attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information"
+      },
+      "attack": {
+        "initial_access": "サードパーティID検証サービスプロバイダー（AU10TIX）のハッキング",
+        "observed_impact": "KYC検証情報の窃取・流出",
+        "japan_observation": "不明",
+        "assessment_preconditions": "ベンダー連携環境およびデータ連携インターフェースの存在",
+        "test_scenario": "外部委託先・サードパーティAPI連携時の認証認可およびデータ授受の耐性検証",
+        "human_validation": "不明",
+        "service_implication": "外部委託先を含めたサプライチェーン診断・サードパーティリスク評価の設計",
+        "source_evidence": "attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "認証・ID",
+          "ソースコード・ソフトウェア供給網"
         ],
         "attack_methods": [],
         "weaknesses": [],
@@ -944,6 +1252,1260 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-22",
+      "articles": [
+        {
+          "id": "0142fcadac85",
+          "title": "SynForge: Agentic AI-assisted Secured High-Level Synthesis for Integrated Circuits",
+          "summary": "arXiv:2612.30548v1 Announce Type: new \nAbstract: AI-driven chip design is reshaping electronic design automation (EDA). As Moores Law slows and 3D stacking and chiplet architectures gain traction, AI-enabled toolchains are expected to automate more of the design flow, leaving manual input to specialized tasks. Recent advances in large language models (LLMs) have accelerated hardware-design automation, especially hardware description language (HDL) generation. Yet the key challenge extends beyond code generation: designs must also be reliable, synthesizable, and secure. In cryptographic circuits, even small implementation differences can introduce unintended information leakage through side channels, including in designs intended to be protected. We present an AI-powered EDA framework that generates synthesized gate-level netlists for complex hardware designs. While most existing AI-driven tools focus on behavioral HDL generation, our framework addresses the synthesis stage. To our knowledge, it is the first to generate both generic gate-level and technology-mapped netlists targeting contemporary open-source process design kits (PDKs). Few existing tools address security-aware design, and generated HDL may still contain vulnerabilities. Our framework generates masking-enabled netlists using a retrieval-augmented generation (RAG) knowledge base and a multi-agent pipeline. Specialized agents handle security-primitive selection, synthesis planning, and technology mapping, while the knowledge base supplies security templates and implementation constraints. An iterative generate-check-refine workflow validates candidate netlists for structural correctness, masking compliance, and technology compatibility before finalization. This approach helps reduce hallucinations and enables the generation of synthesis-ready secure hardware.",
+          "url": "https://arxiv.org/abs/2612.30548",
+          "ai_score": 2,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "AIエージェント",
+            "診断技術・評価"
+          ],
+          "engineering_topics": [
+            "生成コードの安全性評価"
+          ],
+          "business_score": 14,
+          "source_region": "global",
+          "source_name": "arXiv cs.CR",
+          "source_tier": "C",
+          "published": "2026-12-21T14:00:00+09:00",
+          "title_ja": "SynForge: 集積回路向けエージェント型AI支援セキュア高位合成フレームワーク",
+          "summary_ja": "集積回路設計におけるAI支援が進む一方、暗号回路などでは微細な実装差異がサイドチャネル漏洩等の脆弱性を生む課題がある。本研究では、マルチエージェントパイプラインとRAG知識ベースを活用し、マスキング対応のネットリストを生成する高位合成フレームワーク「SynForge」を提案している。専門エージェント群がセキュリティプリミティブ選択や技術マッピングを分担し、反復的な検証・洗練ワークフローによりハルシネーションを抑制しながら安全なハードウェアを生成する。オープンソースのプロセス設計キット（PDK）を対象に、合成可能かつセキュアなゲートレベルネットリストの生成を実現している。",
+          "insight": "AIエージェントによる設計自動化では、コード生成のみならず合成・実装レベルの脆弱性混入が課題となる。専門特化したエージェント群と検証ループによるセキュリティ担保のアプローチは、ハードウェア設計だけでなくセキュアなソフトウェア開発エージェントの検証機構設計にも応用可能な示唆を与える。自組織のAIエージェント運用において、生成物の安全性検証をどのように独立したパイプラインとして組み込むかが論点となる。",
+          "importance": "中",
+          "importance_reason": "ハードウェア合成段階でのセキュリティ確保をマルチエージェント型AIで実現する新規アプローチを提示しているため。",
+          "tag_main_id": "ai_sec",
+          "tag_main_label": "AI×セキュリティ",
+          "tag_subs": [
+            "AIを使った防御",
+            "ツール悪用",
+            "LLMセキュリティ"
+          ],
+          "affected_layers": [
+            "デバイス/エッジ",
+            "アプリ/API",
+            "データ/AI"
+          ],
+          "related_keywords": [
+            "SynForge",
+            "高位合成",
+            "ネットリスト",
+            "サイドチャネル攻撃",
+            "マルチエージェント"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "AI for Security",
+            "Security for AI"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "ソースコード診断"
+            ],
+            "products": [
+              "オープンソースPDK"
+            ],
+            "evidence": "暗号回路のサイドチャネル情報漏洩リスクに対し、マルチエージェントとRAGでマスキング対応ネットリストを生成・検証する研究報告。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "不明",
+            "source_evidence": "研究論文によるセキュア高位合成フレームワークの提案であり、実攻撃やインシデントの報告はない。",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "デバイス・エンドポイント",
+              "データ・AI・AIエージェント"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "4c7e85b7a7f8",
+          "title": "Towards an identity management solution on Arweave",
+          "summary": "arXiv:2412.13865v4 Announce Type: replace \nAbstract: Traditional identity management systems, often centralized, face challenges around privacy, data security, and user control, leaving users vulnerable to data breaches and misuse. This paper explores the potential of using the Arweave network to develop an identity management solution. We propose a novel Self-Sovereign Identity (SSI) proof of concept implementation that harnesses Arweave's permanent storage, uses Decentralized Identifiers (DIDs), Verifiable Credentials (VCs), and the BBS(+) signature scheme. We validate a Node.js prototype through automated security tests and benchmarks comparing raw BBS primitives against W3C-conforming bbs-2023 credentials. This approach integrates privacy-preserving technologies, enabling selective disclosure and ultimately enhancing user privacy and supporting compliance with European Union legislation and regulatory standards such as the General Data Protection Regulation (GDPR) by design. Our solution offers an alternative to similar solutions built on Ethereum, IPFS, Filecoin, or other existing SSI platforms.",
+          "url": "https://arxiv.org/abs/2412.13865",
+          "ai_score": 1,
+          "cdc_pre_score": 1,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "企業インシデント",
+            "診断技術・評価"
+          ],
+          "engineering_topics": [
+            "診断ハーネス",
+            "診断性能の評価",
+            "評価基盤・データセット"
+          ],
+          "business_score": 13,
+          "source_region": "global",
+          "source_name": "arXiv cs.CR",
+          "source_tier": "C",
+          "published": "2026-12-21T14:00:00+09:00",
+          "title_ja": "Arweaveブロックチェーンを活用した自己主権型アイデンティティ管理基盤の提案",
+          "summary_ja": "従来の中央集権型アイデンティティ管理システムにおけるデータ侵害やプライバシー侵害のリスクに対処するため、Arweaveネットワークを利用した分散型ID管理手法が検討された。本論文では、永続的ストレージ技術、Decentralized Identifiers（DID）、Verifiable Credentials（VC）、およびBBS(+)署名スキームを組み合わせた自己主権型アイデンティティ（SSI）の概念実証を行っている。Node.jsによるプロトタイプを用い、W3C準拠のbbs-2023との比較ベンチマークおよびセキュリティ自動テストを実施した。選択的開示機能によりGDPR等の欧州法規制に適合するプライバシーバイデザインの代替アーキテクチャを提示している。",
+          "insight": "永続ブロックチェーンを用いたアイデンティティ管理は改ざん耐性を高める一方、データ削除権などGDPR要件との整合性が設計上の論点となる。暗号署名による選択的開示アプローチは、認証・認可におけるゼロトラストや最小権限の原則に資する。認証基盤の分散化を進める際、監査証跡の追跡可能性とプライバシー保護を両立するアーキテクチャが求められる。",
+          "importance": "低",
+          "importance_reason": "Arweave永続ストレージとBBS(+)署名によるDID/VC実装の安全性検証と規制適合性を検証した研究であるため。",
+          "tag_main_id": "biz_tech",
+          "tag_main_label": "ビジネス・技術動向",
+          "tag_subs": [
+            "研究・論文"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "ガバナンス/規制",
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "Arweave",
+            "SSI",
+            "DID",
+            "Verifiable Credentials",
+            "BBS+署名"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "Identity/ITDR"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "不明"
+            ],
+            "products": [
+              "Arweave",
+              "Node.js"
+            ],
+            "evidence": "Arweave上でDID/VCおよびBBS(+)署名を用いたSSIプロトタイプの開発とセキュリティテストの実施。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "不明",
+            "source_evidence": "分散型ID管理システムの設計・検証に関するPoC論文であり、攻撃観測の記述はない。",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "認証・ID"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "dd7c8264e8e0",
+          "title": "Loaded but Not Fixed: An Empirical Study of Livepatch Fidelity in Linux",
+          "summary": "arXiv:2612.30076v1 Announce Type: cross \nAbstract: Linux distributions ship kernel security fixes as livepatches, which replace vulnerable functions without a reboot. A loaded livepatch reports itself enabled, but nothing checks that the running code is its fix, and to our knowledge no study has measured how often it is not. LPFid, our static checks of this property, livepatch fidelity, compare a livepatch with an independent compile of its source fix. We applied them to 681 livepatches from six distributions, 680 Oracle Ksplice updates, modules from 230 real kernel fixes, and 5,383 injected faults. Almost all shipped livepatches put their fix into effect, but four shipped security fixes do not. One is an openEuler hotpatch, since corrected by its vendor, and the details of the other three are withheld here while coordinated disclosure with their vendors is open. The openEuler hotpatch and two of the others carry the fixed code in a compiler-made clone that they never register. All three come from one kpatch-build rule, which omits the clone for every fix of this shape, 0.5% of sampled stable fixes. Each loaded and reported success, and one shipped for 19 months. LPFid flagged every fault we found, in seconds per livepatch, with no false alarm on held-out kpatch-build modules. Distributions should run such a check before signing and report a livepatch as fixed only once verified.",
+          "url": "https://arxiv.org/abs/2612.30076",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "診断技術・評価"
+          ],
+          "engineering_topics": [
+            "修正・再診断の評価",
+            "評価基盤・データセット"
+          ],
+          "business_score": 12,
+          "source_region": "global",
+          "source_name": "arXiv cs.CR",
+          "source_tier": "C",
+          "published": "2026-12-21T14:00:00+09:00",
+          "title_ja": "Linuxカーネルライブパッチの忠実性検証：適用成功と報告されながら修正が未反映となる欠陥",
+          "summary_ja": "Linuxディストリビューションは再起動なしで脆弱性を修正するライブパッチを提供するが、パッチ適用状態と報告されても実行コードが修正済みであるかを検証する機構が存在しなかった。研究チームは静的検査ツール「LPFid」を開発し、6ディストリビューションの681パッチやOracle Ksplice更新などを検証した。調査の結果、出荷された4件のセキュリティ修正で修正コードが反映されていないことが判明し、うち1件はopenEuler向けで既に修正され、残る3件は協調的開示中となっている。この問題はkpatch-buildが特定形式のコンパイラ生成クローンを登録から除外するルールに起因しており、最大19か月間未修正のまま出荷されていたケースも確認された。",
+          "insight": "パッチマネジメントにおいて「パッチ適用完了」のステータスが必ずしも脆弱性解消を意味しないという盲点を示している。DASTや脆弱性スキャナがカーネルバージョンや適用ログのみを参照している場合、実体として脆弱なコードが実行され続けるリスクがある。脆弱性管理実務において、静的ログ確認だけでなく実行時メモリや動的診断による実効性確認をどのように担保するかが問われる。",
+          "importance": "高",
+          "importance_reason": "ライブパッチがロード成功と表示されながら実体として脆弱性が残存するビルド欠陥を実証し、脆弱性管理プロセスに直接影響するため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "パッチ未適用",
+            "修正・緩和",
+            "Exposure管理"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "デバイス/エッジ"
+          ],
+          "related_keywords": [
+            "Livepatch",
+            "kpatch-build",
+            "LPFid",
+            "openEuler",
+            "Oracle Ksplice"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "SOC運用変化"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "再診断"
+            ],
+            "assessments": [
+              "ソースコード診断",
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "Linux Kernel",
+              "kpatch-build",
+              "openEuler",
+              "Oracle Ksplice"
+            ],
+            "evidence": "出荷された4つのLinuxセキュリティライブパッチで修正が反映されない不具合を確認。協調的開示が進行中。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "パッチ適用成功と表示されるにもかかわらず脆弱なコードが実行状態のまま維持される",
+            "japan_observation": "不明",
+            "assessment_preconditions": "kpatch-buildによって生成されたライブパッチを適用しているLinux環境",
+            "test_scenario": "静的検証ツールLPFid等を用いて、ロードされたライブパッチとソース修正バイナリを比較し、コンパイラ生成クローン関数の登録漏れがないか確認する検討課題",
+            "human_validation": "ロード成功ステータスのみに依存せず、実行時関数の解決先シンボルを検証する必要があるか確認",
+            "service_implication": "脆弱性管理サービスやホスト型診断において、パッチ適用ログの確認のみでは脆弱性残存を見落とすリスクの評価が必要",
+            "source_evidence": "出荷された4つのセキュリティパッチで修正未反映を確認し、うち1件は19か月間出荷されていたと記述。",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "インフラ・ネットワーク",
+              "ソースコード・ソフトウェア供給網"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "aeec1b82b338",
+          "title": "Enhancing LLM-Based Code Translation with Calibrated Multi-Semantic Representations",
+          "summary": "arXiv:2606.11863v2 Announce Type: replace \nAbstract: Code translation aims to convert programs between programming languages while preserving functional equivalence. Large language models (LLMs) have advanced this task, but preserving program behavior and constraints across languages remains challenging. Our analysis shows that many failures fall into two major error categories: (1) dependency and logical errors and (2) data-parsing errors. We define these as intervenable errors because they can potentially be mitigated through explicit semantic guidance. However, such high-quality semantic information is often unavailable in real-world scenarios, raising two challenges: achieving complementary semantic coverage and ensuring the reliability of automatically constructed semantics. To address these challenges, we propose \\textit{Multisage}, a multi-semantic augmentation and calibration framework for LLM-based code translation. The Base Semantic Representation Parsing Module extracts structured base semantic representations through static analysis. The Multi-Semantic Augmentation Module fine-tunes an augmentation model across multiple semantic generation tasks and uses the trained model to generate complementary augmented semantics from the base representations. The Semantic Consistency Calibration Module evaluates semantic consistency across equivalent mutants and calibrates unstable semantics before translation. Experiments on HumanEval-X and TransLibEval show that \\textit{Multisage} consistently improves C++-to-Java translation success rates across LLMs of different sizes and architectures, reaching up to $2.22\\times$ the vanilla success rate on HumanEval-X and $2.80\\times$ on TransLibEval. \\textit{Multisage} also reduces intervenable errors across the evaluated models.",
+          "url": "https://arxiv.org/abs/2606.11863",
+          "ai_score": 2,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "診断技術・評価"
+          ],
+          "engineering_topics": [
+            "診断性能の評価"
+          ],
+          "business_score": 8,
+          "source_region": "global",
+          "source_name": "arXiv cs.SE",
+          "source_tier": "C",
+          "published": "2026-12-21T14:00:00+09:00",
+          "title_ja": "マルチセマンティック表現を用いたLLMコード翻訳の精度向上フレームワークMultisage",
+          "summary_ja": "LLMによる異なるプログラミング言語間のコード翻訳では機能的等価性の維持が難しく、依存関係・論理エラーやデータ解析エラーといった介入可能な不具合が生じやすい背景があります。本研究では静的解析から基本表現を抽出し、拡張および一貫性較正を行うフレームワークMultisageを提案しています。HumanEval-XおよびTransLibEvalを用いた評価実験において、C++からJavaへの翻訳成功率が従来比で最大2.22倍および2.80倍に向上し、エラーの削減が確認されました。",
+          "insight": "AI支援によるソースコード変換ツールは、変換後のコードに論理不整合や脆弱性を内在させるリスクがあるため、静的解析や単体テストによる厳密な機能維持検証が前提となります。特に自動変換パイプラインを組織で導入する場合、SASTやSCAをどのように組み込んで意味的妥当性と安全性を同時に担保するかが問われます。開発プロセスの自動化に伴い、機械翻訳されたコードを人間がどの深度で再レビュー・再診断すべきかを検討する必要があります。",
+          "importance": "中",
+          "importance_reason": "LLMを用いたソースコード変換における精度改善と静的解析連携の手法を示しており、コード生成の安全性評価に示唆を与えるため。",
+          "tag_main_id": "biz_tech",
+          "tag_main_label": "ビジネス・技術動向",
+          "tag_subs": [
+            "研究・論文"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "データ/AI"
+          ],
+          "related_keywords": [
+            "コード翻訳",
+            "LLM",
+            "静的解析",
+            "HumanEval-X",
+            "TransLibEval"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "Security for AI",
+            "サービス企画"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "不明",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "ソースコード診断"
+            ],
+            "products": [
+              "Multisage"
+            ],
+            "evidence": "arXivの研究論文であり、HumanEval-XおよびTransLibEvalでのベンチマーク実験結果が記載されている。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "不明",
+            "source_evidence": "攻撃やインシデントに関する記述はなく、コード翻訳フレームワークの研究論文である。",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "ソースコード・ソフトウェア供給網",
+              "データ・AI・AIエージェント"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "a0a6f4484a1e",
+          "title": "mackerel-agentにおけるアクセス制限不備の脆弱性",
+          "summary": "株式会社はてなが提供するmackerel-agentには、アクセス制限不備の脆弱性が存在します。",
+          "url": "https://jvn.jp/vu/JVNVU96673373/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 6,
+          "source_region": "JP",
+          "source_name": "JVN",
+          "source_tier": "A",
+          "published": "2026-12-21T12:30:00+09:00",
+          "title_ja": "mackerel-agentにおけるアクセス制限不備の脆弱性",
+          "summary_ja": "株式会社はてなが提供する監視エージェントソフトウェアmackerel-agentにおいて、アクセス制限の不備に関する脆弱性が公表されました。JVNの公表情報に基づき、対象製品の利用環境におけるアクセス制御に関する問題が指摘されています。詳細な影響範囲や悪用条件についての具体的な記述は抜粋内には含まれておらず、製品開発元からの情報確認が必要です。",
+          "insight": "監視エージェントはシステム上の特権や機密情報にアクセス可能な場合が多く、アクセス制限不備はエージェントを介した権限昇格や不正アクセスの足がかりとなる懸念があります。脆弱性診断ではローカルのパーミッション設定やエージェント間通信の認可境界を網羅的に確認する設計が求められます。運用環境におけるパッチ適用や設定見直しとともに、他の監視ツールでも同様の権限管理不備が存在しないか水平展開での検証が論点となります。",
+          "importance": "中",
+          "importance_reason": "国内で広く使われるインフラ監視エージェントにおけるアクセス制限の欠陥であり、適切な資産管理と評価が必要となるため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "設定ミス",
+            "修正・緩和"
+          ],
+          "affected_layers": [
+            "デバイス/エッジ",
+            "クラウド/サーバー"
+          ],
+          "related_keywords": [
+            "mackerel-agent",
+            "はてな",
+            "アクセス制限不備",
+            "JVNVU96673373"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "SOC運用変化"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "直接関連",
+            "exploitation": "不明",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ブラックボックス診断"
+            ],
+            "products": [
+              "mackerel-agent"
+            ],
+            "evidence": "JVNにて株式会社はてなが提供するmackerel-agentにおけるアクセス制限不備の脆弱性が報告されている。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "国内JVNで公表されたが、実際の悪用や被害に関する直接の記述はなし。",
+            "assessment_preconditions": "mackerel-agentが導入されている環境へのアクセス権限（詳細は記事に記載なし）。",
+            "test_scenario": "ローカル環境または通信経路におけるアクセス制御設定および認可バイパスの可能性検証（推論に基づく）。",
+            "human_validation": "不明",
+            "service_implication": "監視エージェントの権限設定不備は構成診断やペネトレーションテストでの重点確認項目となり得る。",
+            "source_evidence": "JVN抜粋「株式会社はてなが提供するmackerel-agentには、アクセス制限不備の脆弱性が存在します。」",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "デバイス・エンドポイント",
+              "認証・ID"
+            ],
+            "attack_methods": [],
+            "weaknesses": [
+              "アクセス制限不備"
+            ],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "5982a2681111",
+          "title": "Cente MQTTcにおける境界外読み取りの脆弱性",
+          "summary": "DMG MORI Digital株式会社が開発し、NXTech株式会社が提供するCente MQTTcには、境界外読み取りの脆弱性が存在します。",
+          "url": "https://jvn.jp/vu/JVNVU99894117/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 6,
+          "source_region": "JP",
+          "source_name": "JVN",
+          "source_tier": "A",
+          "published": "2026-12-21T10:00:00+09:00",
+          "title_ja": "Cente MQTTcにおける境界外読み取りの脆弱性",
+          "summary_ja": "DMG MORI Digital株式会社が開発しNXTech株式会社が提供する組み込み向けミドルウェアCente MQTTcにおいて、境界外読み取りの脆弱性が公表されました。本脆弱性はJVNにて識別番号JVNVU99894117として報告されています。悪用された場合の情報漏洩やシステムクラッシュ等の影響が懸念されますが、抜粋情報では具体的な影響や修正状況の詳細は明らかにされていません。",
+          "insight": "組み込みIoT機器や産業機器で利用されるMQTTプロトコルスタックのメモリ破壊系脆弱性は、遠隔通信を通じたサービス停止やデータ漏洩の起点になり得ます。機器ファームウェアの脆弱性診断では、プロトコルファジングや静的解析（SAST）を用いた境界チェックの網羅性検証が重要となります。サプライチェーン経由で製品に組み込まれているケースが多いため、部品単位でのSCA管理およびベンダー提供パッチの追跡体制をどう構築するかが課題です。",
+          "importance": "中",
+          "importance_reason": "組み込み系ミドルウェアの境界外読み取り脆弱性であり、IoT/産業制御関連システムへの影響が懸念されるため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "CVE",
+            "修正・緩和"
+          ],
+          "affected_layers": [
+            "デバイス/エッジ",
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "Cente MQTTc",
+            "境界外読み取り",
+            "DMG MORI Digital",
+            "NXTech",
+            "JVNVU99894117"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "MDR/MSSP設計"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "直接関連",
+            "exploitation": "不明",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ソースコード診断",
+              "ブラックボックス診断"
+            ],
+            "products": [
+              "Cente MQTTc"
+            ],
+            "evidence": "JVNにてDMG MORI Digital開発、NXTech提供のCente MQTTcにおける境界外読み取りの脆弱性が報告されている。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "国内JVNで公表されたが、実際の悪用や被害に関する直接の記述はなし。",
+            "assessment_preconditions": "MQTTプロトコル経由でパケットを送受信可能な通信経路または環境（詳細は記事に記載なし）。",
+            "test_scenario": "MQTTパケット処理における異常値送信によるプロトコルファジングおよびメモリ境界外読み取りの挙動検証（推論に基づく）。",
+            "human_validation": "不明",
+            "service_implication": "組み込みソフトウェア診断やIoT機器診断におけるプロトコル実装検証項目としての検討課題。",
+            "source_evidence": "JVN抜粋「DMG MORI Digital株式会社が開発し、NXTech株式会社が提供するCente MQTTcには、境界外読み取りの脆弱性が存在します。」",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "デバイス・エンドポイント",
+              "インフラ・ネットワーク"
+            ],
+            "attack_methods": [],
+            "weaknesses": [
+              "境界外読み取り"
+            ],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "1186eedb9e10",
+          "title": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
+          "summary": "<p>CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale. Microsoft examines observed activity and defenses that limit exposure.</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/\">Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks</a> appeared first on <a href=\"https://www.microsoft.com/en-us/se",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+          "ai_score": 3,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "AIエージェント",
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 6,
+          "source_region": "global",
+          "source_name": "Microsoft Security",
+          "source_tier": "B",
+          "published": "2026-12-22T01:48:41+09:00",
+          "title_ja": "Beyond ARTEX: 攻撃型AIエージェントフレームワーク「CyberStrikeAI」から防衛者が学ぶべきこと",
+          "summary_ja": "Microsoftは、脅威アクターがエージェント的な速度と規模で侵入技術を実行可能にする「CyberStrikeAI」について分析し、観測された活動と露出を制限する防御策を解説している。AIを活用した攻撃フレームワークの進化により、攻撃の自動化や高速化が懸念されている。防衛側においても、同様のエージェント技術を悪用された際の挙動を想定した対策が求められている。",
+          "insight": "AIエージェントによる攻撃の高速化は、従来の動的・静的診断のスピード感を大きく超えるリスクを持つ。自社のシステムに対してAIエージェントを用いた自動ペネトレーションテストを適用し、脆弱性の発見から悪用までのチェーンを早期に検証する必要がある。ツール権限やマルチエージェント間の境界設計において、適切な権限最小化が実装されているかを再点検することが重要となる。",
+          "importance": "高",
+          "importance_reason": "AI駆動型の攻撃フレームワークによる脅威の高度化と、それに対する防衛・診断アプローチの変革を示唆しているため。",
+          "tag_main_id": "ai_sec",
+          "tag_main_label": "AI×セキュリティ",
+          "tag_subs": [
+            "AIを使った攻撃",
+            "LLMセキュリティ",
+            "ペネトレーションテスト"
+          ],
+          "affected_layers": [
+            "データ/AI",
+            "アプリ/API",
+            "ネットワーク"
+          ],
+          "related_keywords": [
+            "CyberStrikeAI",
+            "Microsoft",
+            "AIエージェント",
+            "ペネトレーションテスト"
+          ],
+          "cdc_relevance": 3,
+          "cdc_context": [
+            "SOC運用変化",
+            "AI for Security",
+            "Security for AI"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用確認あり",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "CyberStrikeAI"
+            ],
+            "evidence": "CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale."
+          },
+          "attack": {
+            "initial_access": "AIエージェントを活用した自動化された侵入手法",
+            "observed_impact": "エージェント的な速度と規模による侵入技術の実行",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "AI駆動の攻撃ツールを想定したシミュレーション検証の実施",
+            "human_validation": "不明",
+            "service_implication": "自動化された高速な攻撃に対する防御・検知体制の強化が必要",
+            "source_evidence": "CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale.",
+            "evidence_status": "悪用確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "Web・API"
+            ],
+            "attack_methods": [
+              "自動化された侵入技術"
+            ],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "56d166c93c5a",
+          "title": "2026: The Year Cybersecurity Changed Speed",
+          "summary": "<p>AI-accelerated cyberattacks, unprecedented vulnerability discoveries, overwhelmed remediation processes, and systemic failures exposed the need to rethink how we integrate, govern, and secure technologies.</p>\n<p>The post <a href=\"https://www.securityweek.com/2026-the-year-cybersecurity-changed-speed/\">2026: The Year Cybersecurity Changed Speed</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
+          "url": "https://www.securityweek.com/2026-the-year-cybersecurity-changed-speed/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 6,
+          "source_region": "global",
+          "source_name": "SecurityWeek",
+          "source_tier": "B",
+          "published": "2026-12-21T23:00:00+09:00",
+          "title_ja": "2026年：サイバーセキュリティのスピードが変化した年",
+          "summary_ja": "2026年は、AIによって加速されたサイバー攻撃、前例のない脆弱性の発見、圧倒される修正プロセス、システム障害が浮き彫りになり、テクノロジーの統合・ガバナンス・セキュリティの再考が迫られた年であった。セキュリティ運用のスピードや脆弱性管理の限界が露呈し、従来のやり方からの脱却が求められている。組織全体での迅速なリスク評価や優先順位付けの重要性が高まっている。",
+          "insight": "脆弱性の発見数や修正プロセスの肥大化に対し、自動化された優先順位付けやExposure管理の導入が急務である。診断担当者は、単なる脆弱性の列挙にとどまらず、ビジネスインパクトや修正のライフサイクル全体を考慮したトリアージ支援機能を検討すべきである。経営層への報告においても、スピードに特化したリスク管理指標の導入が求められる。",
+          "importance": "高",
+          "importance_reason": "セキュリティを取り巻く環境のパラダイムシフトと、組織的なガバナンス・脆弱性管理の課題を総括しているため。",
+          "tag_main_id": "biz_tech",
+          "tag_main_label": "ビジネス・技術動向",
+          "tag_subs": [
+            "市場トレンド",
+            "優先順位付け",
+            "Exposure管理"
+          ],
+          "affected_layers": [
+            "ガバナンス/規制",
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "SecurityWeek",
+            "AI加速攻撃",
+            "脆弱性管理"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "CISO報告"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "不明",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "不明"
+            ],
+            "products": [
+              "不明"
+            ],
+            "evidence": "AI-accelerated cyberattacks, unprecedented vulnerability discoveries, overwhelmed remediation processes, and systemic failures exposed the need to rethink how we integrate, govern, and secure technologies."
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "脆弱性の大量発見と修正プロセスの破綻、システム障害",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "脆弱性修正プロセスの迅速化と自動化の導入検討",
+            "source_evidence": "AI-accelerated cyberattacks, unprecedented vulnerability discoveries, overwhelmed remediation processes, and systemic failures exposed the need to rethink how we integrate, govern, and secure technologies.",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "61443793e596",
+          "title": "British Tax Agency Data Breach Impacts 8.5 Million",
+          "summary": "<p>HM Revenue and Customs was hacked in 2023 via an Oracle WebLogic vulnerability it was aware of but did not patch.</p>\n<p>The post <a href=\"https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/\">British Tax Agency Data Breach Impacts 8.5 Million</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
+          "url": "https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 6,
+          "source_region": "global",
+          "source_name": "SecurityWeek",
+          "source_tier": "B",
+          "published": "2026-12-21T19:40:10+09:00",
+          "title_ja": "英国税務当局のデータ侵害、850万人に影響",
+          "summary_ja": "英国の歳入関税庁（HMC&C）が2023年にハッキングを受け、850万人に影響を与えるデータ侵害が発生したことが報じられた。原因は、認識していながらパッチを適用していなかったOracle WebLogicの脆弱性であった。既知の脆弱性に対するパッチ適用の遅れが、大規模な情報漏洩につながった典型的な事例である。",
+          "insight": "既知の脆弱性（パッチ未適用）が長期にわたって放置された結果として大規模インシデントに発展しており、SCAや資産管理・脆弱性管理の徹底が不可欠である。診断・管理実務においては、発見された脆弱性の放置リスクを可視化し、迅速なパッチ適用や一時的な緩和策（WAFルール適用など）の適用プロセスを再確認する必要がある。",
+          "importance": "高",
+          "importance_reason": "既知の脆弱性の放置が大規模な情報漏洩を引き起こした具体的なインシデント事例であり、脆弱性管理の重要性を示すため。",
+          "tag_main_id": "incident",
+          "tag_main_label": "インシデント",
+          "tag_subs": [
+            "データ侵害",
+            "情報漏洩",
+            "パッチ未適用"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "クラウド/サーバー"
+          ],
+          "related_keywords": [
+            "HMRC",
+            "Oracle WebLogic",
+            "データ侵害",
+            "パッチ未適用"
+          ],
+          "cdc_relevance": 3,
+          "cdc_context": [
+            "Exposure管理",
+            "顧客課題"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用確認あり",
+            "urgency": "緊急",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "不明"
+            ],
+            "products": [
+              "Oracle WebLogic"
+            ],
+            "evidence": "HM Revenue and Customs was hacked in 2023 via an Oracle WebLogic vulnerability it was aware of but did not patch."
+          },
+          "attack": {
+            "initial_access": "Oracle WebLogicの脆弱性を悪用した侵入",
+            "observed_impact": "850万人に影響を与えるデータ侵害・ハッキング被害",
+            "japan_observation": "不明",
+            "assessment_preconditions": "Oracle WebLogicの脆弱性が未パッチの状態で存在していたこと",
+            "test_scenario": "既知のWebLogic脆弱性に対するスキャンおよび攻撃検証",
+            "human_validation": "不明",
+            "service_implication": "既知の脆弱性に対する迅速なパッチ適用と資産管理プロセスの徹底",
+            "source_evidence": "HM Revenue and Customs was hacked in 2023 via an Oracle WebLogic vulnerability it was aware of but did not patch.",
+            "evidence_status": "実被害確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "Web・API",
+              "インフラ・ネットワーク"
+            ],
+            "attack_methods": [
+              "脆弱性の悪用"
+            ],
+            "weaknesses": [
+              "パッチ未適用"
+            ],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "6c09ce841b69",
+          "title": "開発終了の「Apache Submarine」に脆弱性 - 修正予定なし",
+          "summary": "ディープラーニング（深層学習）のアプリケーション開発を支援する「Apache Submarine」に深刻な脆弱性が明らかとなった。開発は終了しており、修正版の提供予定はない。",
+          "url": "https://www.security-next.com/194122",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 5,
+          "source_region": "JP",
+          "source_name": "Security NEXT",
+          "source_tier": "B",
+          "published": "2026-12-21T22:39:18+09:00",
+          "title_ja": "開発終了の「Apache Submarine」に脆弱性、修正提供なし",
+          "summary_ja": "ディープラーニング開発支援ツールである「Apache Submarine」において深刻な脆弱性が公表された。本プロジェクトは既に開発が終了しており、修正版の提供予定はない状況である。利用組織は代替ツールへの移行やネットワーク分離などの緩和策を講じる必要がある。",
+          "insight": "サポート終了製品における脆弱性対応ではパッチ適用が期待できないため、SCAによる依存検知と利用廃止判断が鍵となる。診断業務では、AI基盤やOSSツールの保守状況をインベントリ段階で特定できるかが問われる。",
+          "importance": "中",
+          "importance_reason": "開発終了のAI関連基盤ツールにおける深刻な脆弱性であり修正予定がないため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "パッチ未適用",
+            "SCA",
+            "修正・緩和"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "データ/AI"
+          ],
+          "related_keywords": [
+            "Apache Submarine",
+            "ディープラーニング",
+            "サポート終了",
+            "OSS脆弱性"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "Security for AI"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "不明",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "SCA"
+            ],
+            "products": [
+              "Apache Submarine"
+            ],
+            "evidence": "開発は終了しており、修正版の提供予定はない"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "利用中の場合は修正パッチが存在しないため代替策の検討が必要",
+            "source_evidence": "「Apache Submarine」に深刻な脆弱性が明らかとなった。開発は終了しており、修正版の提供予定はない。",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "データ・AI・AIエージェント",
+              "クラウド・コンテナ"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "aaee8c561074",
+          "title": "通販サイトで個人情報流出、大半は2013年以前のデータ - ラコステ",
+          "summary": "ラコステジャパンは、公式オンラインストアにおいて顧客の個人情報が流出したことを明らかにした。",
+          "url": "https://www.security-next.com/194208",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 5,
+          "source_region": "JP",
+          "source_name": "Security NEXT",
+          "source_tier": "B",
+          "published": "2026-12-21T20:46:53+09:00",
+          "title_ja": "ラコステの公式通販サイトで個人情報流出、過去データが対象",
+          "summary_ja": "ラコステジャパンの公式オンラインストアにおいて、顧客の個人情報が流出するインシデントが発生した。流出した情報の大部分は2013年以前のデータであることが判明している。現在、詳細な影響範囲や原因に関する調査と対応が進められている。",
+          "insight": "長期保管された過去データの管理不備や保護対策の甘さが露呈した可能性がある。診断や監査実務においては、休眠データやレガシー基盤のアクセス制御・保持期限管理の確認が重要となる。",
+          "importance": "中",
+          "importance_reason": "国内通販サイトにおける顧客個人情報の漏洩インシデントであるため。",
+          "tag_main_id": "incident",
+          "tag_main_label": "インシデント",
+          "tag_subs": [
+            "個人情報流出",
+            "情報漏洩"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "ラコステジャパン",
+            "オンラインストア",
+            "個人情報流出",
+            "ECサイト"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "CISO報告",
+            "顧客課題"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "直接関連",
+            "exploitation": "悪用確認あり",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "不明"
+            ],
+            "products": [
+              "公式オンラインストア"
+            ],
+            "evidence": "ラコステジャパンは、公式オンラインストアにおいて顧客の個人情報が流出したことを明らかにした"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "大半が2013年以前の顧客個人情報の流出",
+            "japan_observation": "ラコステジャパンの事案",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "ECシステムや保存データへのセキュリティ診断および保持ポリシー監査の必要性",
+            "source_evidence": "ラコステジャパンは、公式オンラインストアにおいて顧客の個人情報が流出したことを明らかにした。大半は2013年以前のデータ",
+            "evidence_status": "実被害確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "Web・API"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "b47f10dbc70b",
+          "title": "「Dell ThinOS」に深刻な脆弱性 - 10月の更新で対処",
+          "summary": "Dellは、シンクライアント向けOS「Dell ThinOS」に複数の深刻な脆弱性があることを明らかにした。認証なしにリモートからコードを実行されるおそれがある。",
+          "url": "https://www.security-next.com/194501",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 5,
+          "source_region": "JP",
+          "source_name": "Security NEXT",
+          "source_tier": "B",
+          "published": "2026-12-21T19:39:25+09:00",
+          "title_ja": "「Dell ThinOS」に未認証RCEの深刻な脆弱性、更新が提供",
+          "summary_ja": "Dellが提供するシンクライアント向けOS「Dell ThinOS」に複数の深刻な脆弱性が存在することが公表された。認証なしのリモート攻撃者によって任意のコードを実行される危険性がある。Dellは10月に提供された更新プログラムによって本脆弱性を修正している。",
+          "insight": "シンクライアント端末のOSがネットワーク経由で不正コード実行を受けるリスクがあり、境界および端末管理が重要となる。ペネトレーションテストや動的診断におけるアプライアンス製品のファームウェア検証が求められる。",
+          "importance": "高",
+          "importance_reason": "未認証リモートコード実行が可能な深刻な脆弱性であり、利用環境への影響が大きいため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "CVE",
+            "修正・緩和",
+            "ペネトレーションテスト"
+          ],
+          "affected_layers": [
+            "デバイス/エッジ",
+            "ネットワーク"
+          ],
+          "related_keywords": [
+            "Dell ThinOS",
+            "シンクライアント",
+            "リモートコード実行",
+            "パッチ管理"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "MDR/MSSP設計"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "不明",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ペネトレーションテスト",
+              "ブラックボックス診断"
+            ],
+            "products": [
+              "Dell ThinOS"
+            ],
+            "evidence": "Dellは、シンクライアント向けOS「Dell ThinOS」に複数の深刻な脆弱性があることを明らかにした。認証なしにリモートからコードを実行されるおそれがある。10月の更新で対処"
+          },
+          "attack": {
+            "initial_access": "リモート（未認証）",
+            "observed_impact": "任意のコード実行",
+            "japan_observation": "不明",
+            "assessment_preconditions": "認証なしでネットワークアクセス可能な状態",
+            "test_scenario": "未認証でのリモートコード実行可能性の検証",
+            "human_validation": "不明",
+            "service_implication": "対象シンクライアントの検出および修正プログラム適用状況の監査",
+            "source_evidence": "「Dell ThinOS」に複数の深刻な脆弱性があることを明らかにした。認証なしにリモートからコードを実行されるおそれがある。",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "デバイス・エンドポイント"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "e58321581e12",
+          "title": "Breaking the Agentic Attack Lifecycle: Tactical Defense Against Agentic Offensive Frameworks",
+          "summary": "<p>We explore how attackers use AOFs to boost attack speed and effectiveness, analyzing key platforms and sharing defender mitigation strategies.</p>\n<p>The post <a href=\"https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/\">Breaking the Agentic Attack Lifecycle: Tactical Defense Against Agentic Offensive Frameworks</a> appeared first on <a href=\"https://unit42.paloaltonetworks.com\">Unit 42</a>.</p>",
+          "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
+          "ai_score": 2,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "AIエージェント"
+          ],
+          "engineering_topics": [],
+          "business_score": 4,
+          "source_region": "global",
+          "source_name": "Palo Alto Unit 42",
+          "source_tier": "A",
+          "published": "2026-12-22T07:15:05+09:00",
+          "title_ja": "自律型攻撃フレームワークに対抗する戦術的防御",
+          "summary_ja": "攻撃者が攻撃の速度と効果を高めるために自律型攻撃フレームワーク（AOF）を活用する実態が分析されています。主要なプラットフォームの分析を通じて、攻撃のライフサイクルを断ち切るための防御者向け緩和戦略が提示されています。自律的エージェントを用いた攻撃の高度化に対応する戦術的アプローチが示されています。",
+          "insight": "AIエージェントによる自動化攻撃に対応するため、脆弱性診断側も検知・診断の速度向上と継続的な検証体制の構築が求められます。攻撃ライフサイクルの各段階で自律型ツールをどう検知・遮断すべきかという防御モデルの再検討が必要です。SOCや検知基盤においてエージェント特有の振る舞いをどう識別するかという問いが生じます。",
+          "importance": "高",
+          "importance_reason": "自律型攻撃フレームワークの進化は診断手法および防御側の運用全体に根本的な見直しを迫るため。",
+          "tag_main_id": "ai_sec",
+          "tag_main_label": "AI×セキュリティ",
+          "tag_subs": [
+            "AIを使った攻撃",
+            "ツール悪用"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "クラウド/サーバー",
+            "データ/AI"
+          ],
+          "related_keywords": [
+            "AOF",
+            "自律型攻撃",
+            "Unit 42",
+            "攻撃ライフサイクル"
+          ],
+          "cdc_relevance": 3,
+          "cdc_context": [
+            "AI for Security",
+            "SOC運用変化",
+            "MDR/MSSP設計"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用確認あり",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "不明"
+            ],
+            "evidence": "We explore how attackers use AOFs to boost attack speed and effectiveness"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "攻撃の速度および有効性の向上",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "自律型攻撃フレームワークを用いた攻撃チェーンのシミュレーションと遮断箇所の検証",
+            "human_validation": "不明",
+            "service_implication": "ペネトレーションテストや診断サービスの自動化・高速化ツール対応への示唆",
+            "source_evidence": "attackers use AOFs to boost attack speed and effectiveness, analyzing key platforms",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "データ・AI・AIエージェント"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "5137f0859b5a",
+          "title": "Yazio data breach exposes personal data of 26.5 million users",
+          "summary": "Calorie-tracking app Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users. [...]",
+          "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "Bleeping Computer",
+          "source_tier": "B",
+          "published": "2026-12-22T08:00:16+09:00",
+          "title_ja": "カロリー管理アプリYazioで2650万人超のユーザー個人情報流出",
+          "summary_ja": "カロリー管理アプリのYazioにおいて、社内のデータ分析環境が侵害されるデータ侵害インシデントが発生しました。このインシデントにより、2600万人を超えるユーザーの個人情報が漏えいしました。詳細な侵入経路や侵害手法については調査が進められています。",
+          "insight": "本番環境だけでなく社内の分析環境やステージング環境に対するアクセス制御および定期的な診断の重要性が浮き彫りとなっています。蓄積された個人データに対する適切なマスキングや最小権限管理がなされていたかを再確認する契機となります。分析基盤へのラテラルムーブメントを想定したネットワーク分離が適切に行われていたかが問われます。",
+          "importance": "高",
+          "importance_reason": "2600万人以上という大規模なデータ侵害であり、内部データ分析環境の管理リスクを示す事案であるため。",
+          "tag_main_id": "incident",
+          "tag_main_label": "インシデント",
+          "tag_subs": [
+            "データ侵害",
+            "個人情報流出"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "Yazio",
+            "データ分析環境",
+            "データ漏洩",
+            "個人情報侵害"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "顧客課題",
+            "Exposure管理"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用確認あり",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "クラウド診断"
+            ],
+            "products": [
+              "Yazio"
+            ],
+            "evidence": "Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users."
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "2600万人以上のユーザーの個人情報漏洩",
+            "japan_observation": "不明",
+            "assessment_preconditions": "内部データ分析環境へのアクセス権限や侵入経路の存在",
+            "test_scenario": "データ分析環境および関連ストレージに対する不正アクセス・権限昇格テスト",
+            "human_validation": "不明",
+            "service_implication": "クラウド・内部分析基盤を対象とした脆弱性診断やアセスメントの需要検討",
+            "source_evidence": "suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users",
+            "evidence_status": "実被害確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "クラウド・コンテナ",
+              "Web・API"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "8d79c9c9fd1c",
+          "title": "Coinbase discloses vendor data breach exposing KYC verification info",
+          "summary": "Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information. [...]",
+          "url": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/",
+          "ai_score": 1,
+          "cdc_pre_score": 1,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "Bleeping Computer",
+          "source_tier": "B",
+          "published": "2026-12-22T00:26:55+09:00",
+          "title_ja": "Coinbase、KYCベンダー侵害によるユーザー確認情報漏洩を公表",
+          "summary_ja": "大手暗号資産取引所のCoinbaseは、本人確認（KYC）サービスプロバイダーであるAU10TIXの侵害により一部顧客情報が流出したと発表しました。攻撃者が同プロバイダーを侵害し、KYC確認に関連する顧客データを窃取したとされています。サードパーティベンダーを起点としたサプライチェーンインシデントの一例です。",
+          "insight": "外部委託先やSaaS/APIプロバイダーを経由したデータ侵害リスクが顕在化しており、自社のみならずサードパーティの診断・監査要件が極めて重要です。API連携やデータ受渡しの境界におけるセキュリティ要件の厳格化が必要です。サードパーティ経由の漏洩に対して自社の検知監視基盤がどのように異常を検知できるかが課題となります。",
+          "importance": "高",
+          "importance_reason": "主要な暗号資産取引所と重要ベンダー（KYCプロバイダー）を標的としたサプライチェーン侵害であるため。",
+          "tag_main_id": "attack",
+          "tag_main_label": "攻撃・脅威",
+          "tag_subs": [
+            "サプライチェーン攻撃",
+            "クレデンシャル窃取"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "クラウド/サーバー",
+            "ガバナンス/規制"
+          ],
+          "related_keywords": [
+            "Coinbase",
+            "AU10TIX",
+            "KYC",
+            "サードパーティリスク",
+            "サプライチェーン侵害"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "顧客課題",
+            "CISO報告",
+            "Exposure管理"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用確認あり",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "API診断",
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "Coinbase",
+              "AU10TIX"
+            ],
+            "evidence": "attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information"
+          },
+          "attack": {
+            "initial_access": "サードパーティID検証サービスプロバイダー（AU10TIX）のハッキング",
+            "observed_impact": "KYC検証情報の窃取・流出",
+            "japan_observation": "不明",
+            "assessment_preconditions": "ベンダー連携環境およびデータ連携インターフェースの存在",
+            "test_scenario": "外部委託先・サードパーティAPI連携時の認証認可およびデータ授受の耐性検証",
+            "human_validation": "不明",
+            "service_implication": "外部委託先を含めたサプライチェーン診断・サードパーティリスク評価の設計",
+            "source_evidence": "attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information",
+            "evidence_status": "実被害確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "認証・ID",
+              "ソースコード・ソフトウェア供給網"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        }
+      ],
+      "today_implication": "【本日の要点】\n・SynForge: 集積回路向けエージェント型AI支援セキュア高位合成フレームワーク: AIエージェントによる設計自動化では、コード生成のみならず合成・実装レベルの脆弱性混入が課題となる。専門特化したエージェント群と検証ループによるセキュリティ担保のアプローチは、ハードウェア設計だけでなくセキュアなソフトウェア開発エージェントの検証機構設計にも応用可能な示唆を与える。自組織のAIエージェント運用において、生成物の安全性検証をどのように独立したパイプラインとして組み込むかが論点となる。\n・Arweaveブロックチェーンを活用した自己主権型アイデンティティ管理基盤の提案: 永続ブロックチェーンを用いたアイデンティティ管理は改ざん耐性を高める一方、データ削除権などGDPR要件との整合性が設計上の論点となる。暗号署名による選択的開示アプローチは、認証・認可におけるゼロトラストや最小権限の原則に資する。認証基盤の分散化を進める際、監査証跡の追跡可能性とプライバシー保護を両立するアーキテクチャが求められる。\n・Linuxカーネルライブパッチの忠実性検証：適用成功と報告されながら修正が未反映となる欠陥: パッチマネジメントにおいて「パッチ適用完了」のステータスが必ずしも脆弱性解消を意味しないという盲点を示している。DASTや脆弱性スキャナがカーネルバージョンや適用ログのみを参照している場合、実体として脆弱なコードが実行され続けるリスクがある。脆弱性管理実務において、静的ログ確認だけでなく実行時メモリや動的診断による実効性確認をどのように担保するかが問われる。"
+    },
     {
       "date": "2026-12-21",
       "articles": [
