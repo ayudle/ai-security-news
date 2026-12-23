@@ -1,54 +1,54 @@
 {
-  "updated": "2026-12-23T08:57:27.086513+09:00",
-  "today": "2026-12-23",
+  "updated": "2026-12-24T08:49:07.529267+09:00",
+  "today": "2026-12-24",
   "articles": [
     {
-      "id": "d04f46062939",
-      "title": "Separating Recall from Precision in Static Application Security Testing: Recall-First Rules and the Limits of LLM-Based Verification",
-      "summary": "arXiv:2612.33607v1 Announce Type: new \nAbstract: Static Application Security Testing (SAST) rulesets are usually tuned for precision, because developers abandon tools whose output is noisy. The cost is lower recall, and that cost is hard to see, because a vulnerability the rules miss never appears in the report. This study evaluates a different division of labour, in which the ruleset aims for recall and a large language model (LLM) removes false positives in a second stage. The recall-first ruleset comprises 2,070 permissively licensed rules across 15 languages, built from per-language inventories of taint sources, sinks and sanitizers. It is evaluated on production code, on publicly recorded vulnerabilities used during development, and on a pre-registered sample of 252 vulnerabilities drawn after the ruleset was frozen. On that held-out sample, it detects about 1.8 times as many vulnerabilities as the community baseline (75 against 42) at similar site-level precision, and it also leads when a detection must fall silent after the maintainers fix (31 against 17). About half of the lead remains when a deliberately broad tier of sink-flagging rules is removed. Both rulesets, like pattern-based tools generally, still miss most vulnerabilities, and on production code the recall-first ruleset raises more alerts per confirmed issue. The verifier raises precision, but none of the models tested improves F1 on the publicly recorded vulnerabilities. First rules built from source and sink inventories therefore keep their detection advantage on new data, while low-cost LLM verification, as evaluated here, trades recall for precision without a net gain.",
-      "url": "https://arxiv.org/abs/2612.33607",
+      "id": "28363135cc31",
+      "title": "Prompting Strategies and Confidence Filtering in Agentic LLM Vulnerability Detection: An Empirical Study",
+      "summary": "arXiv:2612.35982v1 Announce Type: cross \nAbstract: Large Language Model (LLM) agents are increasingly used for vulnerability detection. They often leverage confidence filters and non-neutral prompts, e.g., instructing the model to act like an expert, telling it that a vulnerability is present, or framing the task as identifying \"the one real bug\" among false leads. However, the effects of these strategies on detection performance and cost have not been systematically evaluated empirically. We conduct a controlled study using a fixed agentic vulnerability scanner, varying how the investigating LLM is prompted and how confidence is used to filter its findings. We evaluate three non-neutral prompting strategies, individually and in combination (i.e., expert persona, assumption injection, and needle framing), alongside two confidence-filtering mechanisms. We assess prompting strategies and confidence filters on two open-weight LLMs across 11 real-world Python repositories containing confirmed Remote Code Execution CVEs from EyeballVul and replicate the main comparisons on VulnGym. Non-neutral prompting yields modest, model-dependent F1 improvements while increasing costs, with the assumption injection prompting strategy emerging as the most promising component. Filtering reports with a checklist of concrete exploit evidence consistently outperforms filtering by the model's self-reported confidence in all considered settings (ROC-AUC 0.68 to 0.70 against 0.47 to 0.54). Our findings suggest treating aggressive vulnerability-detection prompts as configurations to test, not templates to copy blindly, and grounding confidence in explicit exploit evidence rather than model self-report.",
+      "url": "https://arxiv.org/abs/2612.35982",
       "ai_score": 3,
       "cdc_pre_score": 0,
       "vulnerability_focus": true,
       "operations_focus": false,
       "business_topics": [
         "脆弱性管理",
-        "診断サービス",
+        "AIエージェント",
         "診断技術・評価"
       ],
       "engineering_topics": [
-        "診断性能の評価",
-        "評価基盤・データセット"
+        "診断性能の評価"
       ],
-      "business_score": 17,
+      "business_score": 14,
       "source_region": "global",
       "source_name": "arXiv cs.CR",
       "source_tier": "C",
-      "published": "2026-12-22T14:00:00+09:00",
-      "title_ja": "SASTにおける再現率重視ルールとLLM誤検知排除の限界評価",
-      "summary_ja": "静的アプリケーションセキュリティテスト（SAST）において再現率を優先したルール設計と、第2段階でのLLMによる誤検知削減の有効性を評価した研究です。15言語・2,070ルールの再現率優先ルールセットは、252件の新規脆弱性サンプルにおいてコミュニティベースラインの約1.8倍（75件対42件）を検出しました。しかし評価された低コストなLLM検証は適合率を高める一方で再現率を低下させ、F1スコアの純増には寄与しませんでした。",
-      "insight": "LLMをSASTの誤検知フィルターとして導入しても、脆弱性の見落とし増加とのトレードオフになり全体の性能向上につながらない限界が示されています。SASTとLLMを連携させた診断ワークフローを構築する際は、フィルタリングによる真陽性の破棄リスクを考慮した人間による確認プロセスの設計が必要です。",
+      "published": "2026-12-23T14:00:00+09:00",
+      "title_ja": "エージェント型LLM脆弱性検出におけるプロンプト戦略と信頼度フィルタリングの実証研究",
+      "summary_ja": "大規模言語モデル（LLM）エージェントを用いた脆弱性検出において、非中立的なプロンプト戦略や信頼度フィルタリングの効果を検証した。実験の結果、 assumption injection（仮定の注入）などの戦略がモデル依存でF1スコアをわずかに改善する一方、コストが増加することが示された。また、自己報告される信頼度に基づくフィルタリングよりも、具体的な悪用証拠のチェックリストを用いる方が一貫して高い性能を発揮した。",
+      "insight": "AIエージェントを活用した脆弱性診断ツールやSAST拡張を検討する際、プロンプトの過度なチューニングやモデルの自己評価による信頼度依存を避け、具体的証拠に基づく検証メカニズムを組み込むことが極めて重要である。診断結果の精度向上とコストのバランスをどのように取るべきか設計上の見直しが求められる。",
       "importance": "中",
-      "importance_reason": "SASTツールの再現率向上手法と、LLMによる後処理の有効性・限界を客観的数値で示した実証研究であるため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
+      "importance_reason": "AIを活用した脆弱性検出の精度やコスト効率、プロンプト設計のベストプラクティスに関する重要な実証研究であるため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
       "tag_subs": [
-        "SAST",
-        "ソースコード診断",
-        "研究・論文"
+        "LLMセキュリティ",
+        "研究・論文",
+        "ソースコード診断"
       ],
       "affected_layers": [
         "アプリ/API",
-        "データ/AI"
+        "データ/AI",
+        "ガバナンス/規制"
       ],
       "related_keywords": [
-        "SAST",
-        "LLM検証",
-        "再現率",
-        "適合率",
-        "F1スコア"
+        "LLM agents",
+        "vulnerability detection",
+        "prompt engineering",
+        "confidence filtering",
+        "EyeballVul"
       ],
-      "cdc_relevance": 1,
+      "cdc_relevance": 2,
       "cdc_context": [
         "AI for Security",
         "サービス企画"
@@ -62,22 +62,198 @@
           "不明"
         ],
         "assessments": [
-          "SAST"
+          "不明"
         ],
         "products": [
           "不明"
         ],
-        "evidence": "SASTルールセットとLLM検証をプロダクションコードや公開脆弱性データで評価した学術論文（arXiv:2612.33607v1）"
+        "evidence": "arXiv:2612.35982v1 abstracts the empirical study on LLM agents for vulnerability detection using Python repositories containing RCE CVEs."
       },
       "attack": {
         "initial_access": "不明",
         "observed_impact": "不明",
         "japan_observation": "不明",
-        "assessment_preconditions": "ソースコード、テイントソース/シンク/サニタイザー定義",
-        "test_scenario": "再現率優先ルールによる一次検知後、LLMで誤検知を判定し除外する検証",
-        "human_validation": "LLM判定で真陽性が除外される恐れがあるため人間による精査の要否を検討する",
-        "service_implication": "LLMベースの誤検知削減パイプライン導入時は適合率と再現率のトレードオフを検証する必要がある",
-        "source_evidence": "arXiv:2612.33607v1の学術評価",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "研究報告のみのため、特定の攻撃や被害の観測データはない。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "Remote Code Execution"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "ec8868c08b44",
+      "title": "PMDetector: Detecting Price Manipulation in DeFi using Large Language Models and Program Analysis",
+      "summary": "arXiv:2510.21272v3 Announce Type: replace \nAbstract: Decentralized Finance (DeFi) smart contracts manage billions of dollars, making them a prime target for exploits. Price manipulation vulnerabilities, often via flash loans, are a devastating class of attacks causing significant financial losses. Existing detection methods are limited. Reactive approaches analyze attacks only after they occur, while proactive static analysis tools rely on rigid, predefined heuristics, limiting adaptability. Both depend on known attack patterns, failing to identify novel variants or comprehend complex economic logic. We propose PMDetector, a hybrid framework combining static analysis with Large Language Model (LLM)-based reasoning to proactively detect price manipulation vulnerabilities. Our approach uses a formal attack model and a three-stage pipeline. First, static taint analysis identifies potentially vulnerable code paths. Second, a two-stage LLM process filters paths by analyzing defenses and then simulates attacks to evaluate exploitability. Finally, a static analysis checker validates LLM results, retaining only high-risk paths and generating comprehensive vulnerability reports. To evaluate its effectiveness, we built a dataset of 73 real-world vulnerable and 288 benign DeFi protocols. With GPT-4o, PMDetector obtained 1.00 precision, 0.84 recall, and an F1-score of 0.91. On this benchmark, PMDetector outperformed the evaluated static-analysis and general-purpose LLM baselines. Using GPT-4o, it cost approximately $0.03 and took 4.0 seconds per contract. We also applied PMDetector to more than 8,000 recently deployed contracts on Ethereum and BSC. The tool identified previously unknown price-manipulation vulnerabilities. Four have been confirmed and fixed by the developers.",
+      "url": "https://arxiv.org/abs/2510.21272",
+      "ai_score": 3,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価",
+        "評価基盤・データセット"
+      ],
+      "business_score": 12,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-23T14:00:00+09:00",
+      "title_ja": "LLMとプログラム解析を組み合わせたDeFiにおける価格操作検出フレームワークPMDetector",
+      "summary_ja": "DeFiスマートコントラクトの価格操作脆弱性をプロアクティブに検出するため、静的解析とLLMの推論を組み合わせたハイブリッドフレームワークPMDetectorが提案された。静的テイント解析、LLMによる防御分析と攻撃シミュレーション、静的解析チェッカーによる検証の3段階パイプラインで構成される。評価の結果、精度1.00、リコール0.84、F1スコア0.91を達成し、実際の未報告の脆弱性も発見・修正された。",
+      "insight": "静的解析とLLM推論を組み合わせることで、従来の静的解析では捉えきれない複雑なロジックや経済的文脈に基づく脆弱性を効率的に検出できる可能性を示している。スマートコントラクト診断やWeb3領域のセキュリティレビューにおいて、ハイブリッドアプローチの有効性と導入メリットを評価する好個の事例である。",
+      "importance": "高",
+      "importance_reason": "DeFi分野における高度な脆弱性検出手法の有効性と実証結果が示されており、スマートコントラクト診断の高度化に直結するため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "ソースコード診断",
+        "研究・論文",
+        "API診断"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "DeFi",
+        "price manipulation",
+        "smart contracts",
+        "large language models",
+        "static analysis"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "AI for Security",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "PMDetector"
+        ],
+        "evidence": "arXiv:2510.21272v3 proposes PMDetector combining static analysis with LLM reasoning to detect price manipulation vulnerabilities in DeFi."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "研究報告ベースであり、実際のセキュリティインシデントとしての観測ではないため。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [
+          "flash loans"
+        ],
+        "weaknesses": [
+          "Price Manipulation"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "83dffe28103b",
+      "title": "Reading Between the Code Lines: On the Use of Self-Admitted Technical Debt for Security Analysis",
+      "summary": "arXiv:2602.03470v3 Announce Type: replace \nAbstract: Static Analysis Tools (SATs) are central to security engineering activities, as they enable early identification of code weaknesses without requiring execution. However, their effectiveness is often limited by high false-positive rates and incomplete coverage of vulnerability classes. At the same time, developers frequently document security-related shortcuts and compromises as Self-Admitted Technical Debt (SATD) in software artifacts, such as code comments. While prior work has recognized SATD as a rich source of security information, its relevance for SAT-aided security analysis remains unclear. OBJECTIVE: This work explores (i) the extent to which SATD-encoded security information corresponds to security weaknesses flagged by SATs and (ii) SATD's perceived contribution to SAT-aided security analysis. METHOD: We followed a mixed-methods approach comprising (i) the analysis of a manually curated, SATD-annotated vulnerability dataset using three SATs and (ii) an online survey involving 72 security-aware software practitioners. RESULTS: The selected SATs flagged 114 of the 135 validated Security-related SATD instances (SSATD), yet we observed little semantic correspondence between SAT-derived and SSATD-mapped Common Weakness Enumeration (CWE) identifiers, indicating that both sources often expose different kinds of security information. In particular, SSATD documented several dynamic and context-dependent weakness types that SATs commonly overlook or struggle to detect. Survey responses further indicate that practitioners leverage SSATD to contextualize SAT findings by understanding their impact, root causes, and potential fixes. IMPLICATIONS: Our findings suggest that SSATD constitutes an additional source of security knowledge that may meaningfully complement SAT outputs and support their interpretation and further assessment.",
+      "url": "https://arxiv.org/abs/2602.03470",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価",
+        "評価基盤・データセット"
+      ],
+      "business_score": 12,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-23T14:00:00+09:00",
+      "title_ja": "コード行の間に潜む情報：セキュリティ分析における自己承認された技術的負債の活用について",
+      "summary_ja": "静的解析ツール（SAT）はコードの弱点早期特定に不可欠だが、高い誤検知率や網羅性の課題がある。一方、開発者がコードコメント等に残す「自己承認された技術的負債（SATD）」にはセキュリティ関連のショートカットや文脈が含まれている。本研究では、SATDにエンコードされたセキュリティ情報とSATがフラグする脆弱性の関係を、データセット分析と実務者アンケートにより調査し、SATDがSATの出力を補完する有用な情報源となることを示した。",
+      "insight": "静的解析ツール単体では検知しにくい動的・文脈依存の脆弱性や背景にある意図を補うため、コードコメントや技術的負債（SATD）の情報を解析プロセスに統合することは実務上非常に有益である。SASTの運用やレビューにおいて、コメント解析を組み合わせた誤検知の削減や優先度付けの高度化を検討すべきである。",
+      "importance": "中",
+      "importance_reason": "静的解析の限界を補う新しい情報源として技術的負債（SATD）の活用価値を示しており、ソースコード診断の実務改善に直結するため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "SAST",
+        "ソースコード診断",
+        "研究・論文"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "Self-Admitted Technical Debt",
+        "SATD",
+        "Static Analysis Tools",
+        "code comments",
+        "CWE"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "不明"
+        ],
+        "evidence": "arXiv:2602.03470v3 explores the use of Self-Admitted Technical Debt for security analysis using SATs and practitioner surveys."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "不明",
+        "source_evidence": "研究報告およびアンケート調査に基づき、具体的な攻撃事例の観測ではないため。",
         "evidence_status": "研究報告のみ",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
@@ -89,48 +265,135 @@
       }
     },
     {
-      "id": "14ac54cd37f8",
-      "title": "Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym",
-      "summary": "Shanghai-based cybersecurity and AI security firm Tophant Technology has detailed the technical architecture and dual-use safeguards behind MopMonk-DS-1.0-Preview—a domain-specific large language model developed by its MopMonk AI research unit for offensive security, specifically engineered for authorized red-teaming, penetration testing, and automated binary and web vulnerability validation.",
-      "url": "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html",
+      "id": "c4ae9c0bd337",
+      "title": "VERA: Verified Evidence Retrieval and Alignment for RAG-based Vulnerability Detection",
+      "summary": "arXiv:2612.36500v1 Announce Type: new \nAbstract: Large language models (LLMs) show promise for automated vulnerability detection, but Retrieval-Augmented Generation (RAG) detectors remain unreliable in deployment-oriented settings. The bottleneck is often an evidence mismatch rather than context quantity: existing pipelines retrieve entire functions or coarse code chunks by lexical overlap or generic code similarity, mixing vulnerability-determining statements with irrelevant logic. Such contexts may resemble queries without aiding decisions. We propose VERA (Verified Evidence Retrieval and Alignment), an evidence-aligned RAG framework for vulnerability detection. VERA (1) constructs a knowledge base of path-validated vulnerability evidence slices from vulnerable code, fixing patches, and program structure, (2) trains a retriever with classifier-conditioned soft usefulness labels to optimize retrieval for decision utility rather than generic code similarity, and (3) separates retriever learning from classifier adaptation through disjoint data roles and fresh classifier reconstruction to reduce confirmation bias and co-adaptation. On PrimeVul and the external SVEN dataset, VERA achieves the best F1 in the main comparison, reaching 0.8048 and 0.6946, respectively, and outperforming the strongest non-VERA baseline by 5.24 and 4.68 F1 points. On the DiverseVul held-out set, VERA reaches an F1 of 0.7059 with Qwen-7B, improving over adaptation without retrieval by 8.34 F1 points. In zero-shot RAG, VERA-Retriever improves PrimeVul precision by 25.75 percentage points and raises F1 from 0.4226 to 0.6590 over Vul-RAG. Ablation studies show that verified evidence construction, usefulness-aligned retrieval, and fresh classifier reconstruction provide complementary gains. Our results suggest vulnerability-oriented RAG should prioritize verifiable, decision-relevant historical evidence over larger, less targeted context.",
+      "url": "https://arxiv.org/abs/2612.36500",
       "ai_score": 3,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価",
+        "評価基盤・データセット"
+      ],
+      "business_score": 12,
+      "source_region": "global",
+      "source_name": "arXiv cs.SE",
+      "source_tier": "C",
+      "published": "2026-12-23T14:00:00+09:00",
+      "title_ja": "VERA：RAGを用いた脆弱性検出のための検証済みエビデンス検索と整合フレームワーク",
+      "summary_ja": "LLMを用いたRAGによる脆弱性検出では、無関係なコードを含む粗い検索が精度のボトルネックとなっている。本研究では、脆弱性スライスを構築し有用性ラベルで学習した検索器を用いるフレームワーク「VERA」を提案した。PrimeVul等の評価で最高F1スコア0.8048を達成し、非VERAベースラインを上回る改善が確認された。",
+      "insight": "コード全体ではなく実行パスや修正差分に基づいた局所的なエビデンスのスライス化が、LLM支援診断の精度向上に寄与することが示されている。SASTツールとLLM連携において、入力コンテキストの量より質の検証が優先されるべき傾向がうかがえる。自社の静的解析パイプラインにおいて、無関係なコンテキストによるハルシネーションをどう低減できるかが問われる。",
+      "importance": "中",
+      "importance_reason": "LLMベースの脆弱性検出（SAST/ソースコード診断）におけるRAGの精度課題と有効な改善アプローチを定量的に実証しているため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "SAST",
+        "ソースコード診断",
+        "研究・論文"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "VERA",
+        "RAG",
+        "PrimeVul",
+        "DiverseVul",
+        "脆弱性検出"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "AI for Security",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "不明",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "SAST",
+          "ソースコード診断"
+        ],
+        "products": [
+          "Qwen-7B"
+        ],
+        "evidence": "論文による実験結果のみで、実環境への悪用や日本国内特有の記載はない。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "SAST診断支援ツールにRAGを導入する際、コンテキストの絞り込み機能の有無を検討課題とすることが考えられる。",
+        "source_evidence": "arXivの学術論文抄録であり、攻撃やインシデントに関する記述はない。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "969c94249187",
+      "title": "SRCode: Learning to Generate Secure Code via Token-Level Rewards",
+      "summary": "arXiv:2602.23407v2 Announce Type: replace-cross \nAbstract: Large language models (LLMs) have demonstrated strong capabilities in code generation, yet they remain prone to producing security vulnerabilities. Existing approaches commonly suffer from two key limitations: the scarcity of high-quality security data and coarse-grained reinforcement learning reward signals. To address these challenges, we propose Vul2Safe, a new secure code generation framework that leverages LLM self-reflection to construct high-confidence repair pairs from real-world vulnerabilities, and further generates diverse implicit prompts to build the PrimeVul+ dataset. Meanwhile, we introduce SRCode, a novel training framework that pioneers the use of token-level rewards in reinforcement learning for code security, which enables the model to continuously attend to and reinforce the critical fine-grained security patterns during training. Compared with traditional instance-level reward schemes, our approach allows for more precise optimization of local security implementations. Extensive experiments show that PrimeVul+ and SRCode substantially reduce the security vulnerabilities in generated code while improving overall code quality across multiple benchmarks.",
+      "url": "https://arxiv.org/abs/2602.23407",
+      "ai_score": 2,
       "cdc_pre_score": 0,
       "vulnerability_focus": true,
       "operations_focus": false,
       "business_topics": [
         "脆弱性管理",
-        "診断サービス",
         "診断技術・評価"
       ],
       "engineering_topics": [
-        "診断性能の評価"
+        "生成コードの安全性評価",
+        "評価基盤・データセット"
       ],
-      "business_score": 14,
+      "business_score": 12,
       "source_region": "global",
-      "source_name": "The Hacker News",
-      "source_tier": "B",
-      "published": "2026-12-22T21:00:00+09:00",
-      "title_ja": "Tophant、ExploitGymでスコアを58%向上させたセキュリティLLM「MopMonk」を発表",
-      "summary_ja": "上海のTophant Technologyは、オフェンシブセキュリティ向けドメイン特化型LLM「MopMonk-DS-1.0-Preview」の技術アーキテクチャを発表しました。認可されたレッドチーム演習やペネトレーションテスト、バイナリおよびWeb脆弱性の自動検証を目的に設計されています。ベンチマークのExploitGymにおいてDeepSeekのスコアを58%向上させたと報告されています。",
-      "insight": "攻撃的セキュリティタスクに特化したLLMの進化により、自動化された侵入テストや脆弱性検証の精度向上が期待されます。提供企業はデュアルユース対策を講じているとしていますが、高度な悪用技術の自動生成リスクと防御側の監査能力のバランスが課題となります。",
+      "source_name": "arXiv cs.SE",
+      "source_tier": "C",
+      "published": "2026-12-23T14:00:00+09:00",
+      "title_ja": "SRCode：トークンレベルの報酬を用いた強化学習によるセキュアコード生成",
+      "summary_ja": "コード生成LLMは脆弱なコードを出力しやすいという課題に対し、高品質データ不足と粗い報酬信号が原因として指摘されている。本研究は、自己内省で修復ペアを生成する「Vul2Safe」と、トークン単位の報酬を与える強化学習枠組み「SRCode」を提案した。実験により、コード品質を維持しつつ生成コード内の脆弱性を大幅に低減できることが示された。",
+      "insight": "インスタンス単位ではなくトークン単位での局所的なセキュリティパターンの強化学習が、安全な自動コード生成に有効であることが示唆されている。開発現場でのAIコードアシスタント導入において、セキュアコーディング規準をモデル学習へどう反映させるかの技術的示唆となる。自社のコード自動生成ツール導入において、出力コードに対するSAST検証の自動化がどの程度担保されているかを問う必要がある。",
       "importance": "中",
-      "importance_reason": "オフェンシブセキュリティに特化したLLMの登場と、ペネトレーションテスト自動化の進展を示す事例であるため。",
+      "importance_reason": "AIによるコード生成が普及する中で、脆弱性の混入を防ぐセキュアコード生成の新しい強化学習手法を提示しているため。",
       "tag_main_id": "ai_sec",
       "tag_main_label": "AI×セキュリティ",
       "tag_subs": [
-        "AIを使った攻撃",
-        "ペネトレーションテスト",
-        "製品リリース"
+        "LLMセキュリティ",
+        "研究・論文",
+        "修正・緩和"
       ],
       "affected_layers": [
+        "アプリ/API",
         "データ/AI"
       ],
       "related_keywords": [
-        "MopMonk",
-        "Tophant",
-        "ExploitGym",
-        "レッドチーム",
-        "ペネトレーションテスト"
+        "SRCode",
+        "Vul2Safe",
+        "PrimeVul+",
+        "セキュアコード生成",
+        "強化学習"
       ],
       "cdc_relevance": 1,
       "cdc_context": [
@@ -143,440 +406,15 @@
         "exploitation": "不明",
         "urgency": "情報収集",
         "lifecycle": [
-          "不明"
+          "修正・緩和"
         ],
         "assessments": [
-          "ペネトレーションテスト",
-          "API診断"
-        ],
-        "products": [
-          "MopMonk-DS-1.0-Preview"
-        ],
-        "evidence": "Tophant社によるオフェンシブセキュリティ向けLLMの発表報道（The Hacker News）"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "自動化されたバイナリおよびWeb脆弱性の検証、認可されたレッドチーム演習環境でのテスト",
-        "human_validation": "生成されたエクスプロイトや検証結果の妥当性評価",
-        "service_implication": "脆弱性検証やペネトレーションテストの自動化ツールへの組み込み検討",
-        "source_evidence": "The Hacker Newsの記事抜粋",
-        "evidence_status": "不明",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "Web・API"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "2caa95f11a48",
-      "title": "ARBB: A Tool for Agentic Black-Box Testing of REST APIs with Metamorphic Oracles",
-      "summary": "arXiv:2612.35107v1 Announce Type: new \nAbstract: ARBB (Agentic Rest Black Box) is an automated black-box testing tool for REST APIs. It derives tests from the OpenAPI specification and aims to maximize API operation coverage and fault detection. It employs LLM-based agents and reward-driven test generation to explore API behavior, while metamorphic relations are used to detect faults beyond HTTP server errors. Agent reasoning is performed asynchronously using a small, locally hosted language model, allowing test execution to proceed independently of model inference. ARBB received the Gold API Tester and Road Runner badges at the ICSE REST League 2027 competition.",
-      "url": "https://arxiv.org/abs/2612.35107",
-      "ai_score": 2,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": false,
-      "operations_focus": false,
-      "business_topics": [
-        "診断サービス",
-        "AIエージェント",
-        "診断技術・評価"
-      ],
-      "engineering_topics": [
-        "診断性能の評価"
-      ],
-      "business_score": 14,
-      "source_region": "global",
-      "source_name": "arXiv cs.SE",
-      "source_tier": "C",
-      "published": "2026-12-22T14:00:00+09:00",
-      "title_ja": "メタモルフィックオラクルを用いたREST APIエージェント型ブラックボックス診断ツール「ARBB」",
-      "summary_ja": "OpenAPI仕様からテストを自動導出し、API操作カバレッジとフォールト検出の最大化を図るブラックボックス診断ツール「ARBB」が発表されました。LLMベースのエージェントと報酬駆動型のテスト生成に加え、HTTPエラー以外の障害を検出するためにメタモルフィック関係を活用しています。ローカルの軽量言語モデルで非同期に推論を行い、ICSE REST League 2027で受賞を記録しました。",
-      "insight": "OpenAPI仕様に基づく自律型テスト生成とメタモルフィックテスティングの組み合わせにより、ステータスコードのみに頼らない論理的欠陥の検知向上が示唆されます。軽量モデルのローカル非同期実行アーキテクチャは、推論遅延を排した診断自動化パイプライン設計の参考になります。",
-      "importance": "中",
-      "importance_reason": "エージェント型ブラックボックスAPIテストの実用性と、オラクル問題へのメタモルフィックアプローチを提示しているため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "DAST",
-        "API診断",
-        "ブラックボックス診断"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "データ/AI"
-      ],
-      "related_keywords": [
-        "ARBB",
-        "REST API",
-        "ブラックボックス診断",
-        "メタモルフィックテスティング",
-        "LLMエージェント"
-      ],
-      "cdc_relevance": 1,
-      "cdc_context": [
-        "AI for Security",
-        "サービス企画"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "情報収集",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "DAST",
-          "API診断"
-        ],
-        "products": [
-          "ARBB"
-        ],
-        "evidence": "REST API向けエージェント型ブラックボックステストツールの学術発表（arXiv:2612.35107v1）"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "OpenAPI仕様書、対象REST API環境",
-        "test_scenario": "OpenAPI仕様から導出したテストケースの実行およびメタモルフィック関係による論理的欠陥の検出",
-        "human_validation": "検出された障害や挙動異常が実際の仕様違反・脆弱性であるかの確認",
-        "service_implication": "API診断サービスにおけるブラックボックステスト自動生成と網羅性向上の検討",
-        "source_evidence": "arXiv:2612.35107v1の学術評価",
-        "evidence_status": "研究報告のみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "Web・API"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "1c85380711ec",
-      "title": "LibSeeker: Compilation Unit-Aware Library Identification for Statically Linked Binaries",
-      "summary": "arXiv:2612.31442v1 Announce Type: new \nAbstract: Identifying third-party libraries in statically linked binaries is crucial for reverse engineering, vulnerability detection, and software supply chain security. Existing approaches typically operate at the function or basic block level, making them sensitive to compiler optimizations and code transformations. This paper presents LibSeeker, a library identification tool that operates at the granularity of Compilation Units (CUs) and leverages the structural properties introduced by compilers and linkers during object file integration. Given a statically linked binary and candidate libraries, LibSeeker uses a multi-stage pipeline to identify embedded libraries. First, it derives instruction-level embeddings from assembly code, processes the Control Flow Graphs (CFGs) of functions with a graph neural network to produce function embeddings, and compares them using cosine similarity. Finally, a novel CU-level matching algorithm identifies CUs and their corresponding libraries. To assess the robustness, generalizability, and scalability of LibSeeker, we evaluate it on a dataset of 1 336 statically linked binaries and more than 100 real-world libraries, compiled with multiple compilers and optimization levels. LibSeeker achieves an F1-score of 0.79, outperforming the baselines under the evaluated conditions. We further assess library version identification and cross-compiler recognition, demonstrating the robustness and scalability of CU-level matching.",
-      "url": "https://arxiv.org/abs/2612.31442",
-      "ai_score": 3,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理",
-        "診断技術・評価"
-      ],
-      "engineering_topics": [
-        "診断性能の評価",
-        "評価基盤・データセット"
-      ],
-      "business_score": 12,
-      "source_region": "global",
-      "source_name": "arXiv cs.CR",
-      "source_tier": "C",
-      "published": "2026-12-22T14:00:00+09:00",
-      "title_ja": "静的リンクバイナリ向けコンパイル単位を考慮したライブラリ識別手法LibSeeker",
-      "summary_ja": "静的リンクバイナリ内のサードパーティ製ライブラリの識別は、リバースエンジニアリングやサプライチェーンセキュリティにおいて重要ですが、従来の関数単位の手法は最適化の影響を受けやすい課題がありました。本研究では、コンパイル単位（CU）の粒度に着目し、GNNによる制御フローグラフ埋め込みとCU単位のマッチングアルゴリズムを組み合わせたツール「LibSeeker」を提案しています。1,336個のバイナリと100以上のライブラリによる評価でF1スコア0.79を達成し、クロスコンパイラ環境等でもベースラインを上回る識別精度と堅牢性が示されました。",
-      "insight": "ファームウェアや組込機器、Go/Rust等の静的リンクバイナリに対するSCA（ソフトウェア構成分析）や脆弱性診断において、コンパイル単位（CU）構造を活用したライブラリ特定アプローチは精度向上に寄与する可能性があります。既存のハッシュや単純なシグネチャ照合では困難だった高度に最適化されたバイナリの依存関係可視化が進むことで、サードパーティ製コンポーネントに起因する脆弱性の検出漏れを低減できるかが注目されます。",
-      "importance": "中",
-      "importance_reason": "静的リンクバイナリのサプライチェーンリスク管理と脆弱性診断におけるライブラリ識別の精度を改善する研究であるため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "SCA",
-        "サプライチェーン攻撃",
-        "ソースコード診断"
-      ],
-      "affected_layers": [
-        "デバイス/エッジ",
-        "アプリ/API"
-      ],
-      "related_keywords": [
-        "LibSeeker",
-        "静的リンクバイナリ",
-        "SCA",
-        "Compilation Unit",
-        "GNN"
-      ],
-      "cdc_relevance": 1,
-      "cdc_context": [
-        "Exposure管理",
-        "サービス企画"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "情報収集",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "SCA"
-        ],
-        "products": [
-          "LibSeeker"
-        ],
-        "evidence": "論文抜粋では1336個の静的リンクバイナリと100以上のライブラリでF1スコア0.79を達成した評価結果が記載されている。"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "解析対象となる静的リンクバイナリの入手",
-        "test_scenario": "静的リンクされた実行ファイルに対してCU単位の埋め込み照合を行い、既知の脆弱ライブラリが含まれているかを検証するシナリオ。",
-        "human_validation": "特定されたライブラリとバージョン情報が実バイナリのソース構成と一致しているかの手動突合。",
-        "service_implication": "バイナリ診断やファームウェア診断サービスにおける依存ライブラリSCAの検知精度向上に活用できる可能性がある。",
-        "source_evidence": "arXiv:2612.31442v1 論文抄録",
-        "evidence_status": "研究報告のみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "ソースコード・ソフトウェア供給網"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "209c1b966521",
-      "title": "Hybrid Semantic Structural Retrieval for In-Context Learning in LLM-Based Software Vulnerability Detection",
-      "summary": "arXiv:2612.34677v1 Announce Type: new \nAbstract: Software vulnerabilities pose a significant security risk, and large language models (LLMs) have shown promise for detecting them. In-context learning (ICL) enables LLMs to perform vulnerability detection using relevant examples without additional model training. However, sequence-based ICL methods rely primarily on textual code representations and may overlook the structural and semantic relationships needed to identify complex vulnerabilities. Objective: This study introduces Graph-Augmented In-Context Learning (GA-ICL), an approach that combines source-code structure and semantic representations to support LLM-based software vulnerability detection. Method: GA-ICL extracts control-flow and data-flow properties from lightweight source-code graphs and combines them with semantic embeddings generated by Sentence Transformer models. A hybrid retrieval strategy selects demonstration examples using both semantic similarity and graph-aware structural similarity. The retrieved examples are incorporated into prompts for the LLM, without further model fine-tuning. Results: Experiments across five datasets show that GA-ICL consistently improves vulnerability detection performance over the baseline models, particularly in precision, recall, and F1-score. In terms of absolute improvement, the proposed framework achieves gains of 18.97% on Devign, 22.83% on BigVul, 49.41% on REVEAL, 4.16% on FFmpeg, and 1.80% on QEMU. Conclusion: Combining semantic and graph-aware structural retrieval provides a promising way to select relevant in-context examples and improve LLM-based software vulnerability detection without additional model training.",
-      "url": "https://arxiv.org/abs/2612.34677",
-      "ai_score": 3,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理",
-        "診断技術・評価"
-      ],
-      "engineering_topics": [
-        "診断性能の評価",
-        "評価基盤・データセット"
-      ],
-      "business_score": 12,
-      "source_region": "global",
-      "source_name": "arXiv cs.SE",
-      "source_tier": "C",
-      "published": "2026-12-22T14:00:00+09:00",
-      "title_ja": "LLM脆弱性検出のための構造・意味ハイブリッド検索を用いたインコンテキスト学習",
-      "summary_ja": "LLMを用いたソフトウェア脆弱性検出において、従来のテキストベースのインコンテキスト学習（ICL）はコードの構造的・意味的関係を見落としやすいという課題がありました。本研究は、ソースコードの制御フローおよびデータフローグラフと意味的埋め込みを組み合わせる「GA-ICL（Graph-Augmented In-Context Learning）」を提案しています。5つのデータセットで評価を行い、ベースラインと比較してDevignで18.97%、BigVulで22.83%、REVEALで49.41%などの絶対的な性能向上を達成したことが示されています。",
-      "insight": "LLMをSAST（静的解析）に応用する際、単なるコードトークンのプロンプト投入ではなく、グラフベースの構造情報を組み合わせたプロンプト例（ICL）の選定が脆弱性検出の精度（F1/再現率）を大幅に改善する可能性を示唆しています。AIを活用した脆弱性自動検出ツールの精度向上および誤検知削減に向けた実用的なアプローチとして注目されます。",
-      "importance": "中",
-      "importance_reason": "LLMベースの脆弱性検出（SAST）においてグラフ構造を活用したICLにより大幅な精度改善を実証した研究であるため。",
-      "tag_main_id": "ai_sec",
-      "tag_main_label": "AI×セキュリティ",
-      "tag_subs": [
-        "AIを使った防御",
-        "SAST",
-        "ソースコード診断"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "データ/AI"
-      ],
-      "related_keywords": [
-        "GA-ICL",
-        "インコンテキスト学習",
-        "脆弱性検出",
-        "LLM",
-        "コードグラフ"
-      ],
-      "cdc_relevance": 1,
-      "cdc_context": [
-        "AI for Security",
-        "サービス企画"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "情報収集",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "SAST",
           "ソースコード診断"
         ],
         "products": [
-          "GA-ICL"
-        ],
-        "evidence": "論文抜粋ではDevign(+18.97%)、BigVul(+22.83%)、REVEAL(+49.41%)等のデータセットで性能向上が得られた実証結果が記載されている。"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "対象ソフトウェアのソースコードおよび制御フロー・データフローグラフの抽出環境",
-        "test_scenario": "ソースコードから構造グラフを抽出し、ハイブリッド検索で適切なデモ事例をプロンプトに組み込んでLLMで脆弱性の有無を判定する検証シナリオ。",
-        "human_validation": "LLMが出力した脆弱性指摘箇所の真偽（誤検知・見逃し）を人間がコード検証するプロセス。",
-        "service_implication": "ソースコード診断サービスや脆弱性トリアージ業務において、LLMを用いた検出補助ツールの検出率向上に資する可能性がある。",
-        "source_evidence": "arXiv:2612.34677v1 論文抄録",
-        "evidence_status": "研究報告のみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "ソースコード・ソフトウェア供給網"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "93ba2b4ba986",
-      "title": "SoK: How Smart Pointers Go Wrong - Risks to Spatial Memory Safety in Rust",
-      "summary": "arXiv:2612.34246v1 Announce Type: new \nAbstract: Rust relies on smart pointers that often combine pointers with metadata to provide safe memory access abstractions. Memory safety relies on preserving relationships among the pointer, referenced memory region, and any associated metadata (e.g., bounds). However, developers can implement their own smart pointer types, encoding type-specific relationships, and use existing smart pointers in unsafe ways. Despite Rust's safety guarantees, errors in maintaining these relationships have caused spatial memory safety vulnerabilities, which raises questions about how these vulnerabilities arise and the level of risk in current Rust programs. In this paper, we study the causes of reported vulnerabilities to identify expected spatial invariants and characterize the operations that may invalidate or recover them. We use this knowledge to evaluate existing Rust memory-safety defenses, including an empirical evaluation of a state-of-the-art static analysis tool. We also develop a static-analysis methodology to measure the prevalence of spatial invalidations and characterize where they occur in the smart pointer lifecycle. Our study of the 95 most-downloaded Rust programs identifies 18 user-defined smart pointer types with spatial metadata. We find that invalidations that may affect spatial memory safety occur across most smart pointer types, including during the creation of one smart pointer from another. We further find that reasoning about spatial invariants is challenging as some user-defined types have invariants that span multiple metadata fields. Our evaluation of a recent static analysis approach also reveals limitations in detecting known vulnerabilities that arise from invariant violations. These findings demonstrate that the safety of the smart pointer abstractions relies on spatial invariant management, which is not comprehensively addressed by existing defenses.",
-      "url": "https://arxiv.org/abs/2612.34246",
-      "ai_score": 1,
-      "cdc_pre_score": 1,
-      "vulnerability_focus": true,
-      "operations_focus": true,
-      "business_topics": [
-        "脆弱性管理",
-        "診断技術・評価"
-      ],
-      "engineering_topics": [
-        "診断性能の評価"
-      ],
-      "business_score": 11,
-      "source_region": "global",
-      "source_name": "arXiv cs.CR",
-      "source_tier": "C",
-      "published": "2026-12-22T14:00:00+09:00",
-      "title_ja": "Rustにおけるスマートポインタの空間的メモリ安全性の破綻に関する体系的調査",
-      "summary_ja": "Rustはポインタとメタデータを結合したスマートポインタによって安全なメモリアクセスを提供しますが、開発者独自の実装や不適切な使用により空間的メモリ安全性が破綻する事例が報告されています。本論文では、報告された脆弱性から空間的不変条件の破綻パターンを特定し、既存の静的解析ツールや防御策の有効性を評価しています。ダウンロード上位95個のRustプログラムの調査では、18個のユーザー定義スマートポインタ型が特定され、型間の変換時などに不変条件違反が生じることや、最新の静的解析ツールでも検知に限界があることが明らかになりました。",
-      "insight": "メモリ安全言語として導入が進むRustであっても、独自スマートポインタの実装やunsafeコードとの境界における不変条件違反により空間的メモリ破壊が生じ得ることが示されています。ソースコード診断やSASTにおいては、Rustコードであっても不変条件の管理ロジックやメタデータの整合性を慎重にレビュー・検証する観点が求められます。",
-      "importance": "中",
-      "importance_reason": "安全と見なされがちなRust環境における空間的メモリ安全性のリスク要因と静的解析の限界を体系化した重要知見であるため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "SAST",
-        "ソースコード診断",
-        "研究・論文"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "デバイス/エッジ"
-      ],
-      "related_keywords": [
-        "Rust",
-        "スマートポインタ",
-        "空間的メモリ安全性",
-        "不変条件違反",
-        "静的解析"
-      ],
-      "cdc_relevance": 1,
-      "cdc_context": [
-        "Exposure管理",
-        "サービス企画"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "情報収集",
-        "lifecycle": [
           "不明"
         ],
-        "assessments": [
-          "SAST",
-          "ソースコード診断"
-        ],
-        "products": [
-          "Rust"
-        ],
-        "evidence": "論文抜粋ではダウンロード上位95のRustプログラム中18のユーザー定義スマートポインタ型を調査し、不変条件違反と静的解析の検出限界を報告。"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "空間的メモリ安全性の破綻（境界外アクセス等のリスク）",
-        "japan_observation": "不明",
-        "assessment_preconditions": "ユーザー定義スマートポインタを含むRustソースコードの存在",
-        "test_scenario": "独自スマートポインタの生成時や変換時において、ポインタとバッファ境界メタデータの関係性が崩れるエッジケースをテストするシナリオ。",
-        "human_validation": "ポインタ操作およびメタデータ更新ロジックにおける不変条件の保持状況を手動コード監査で確認。",
-        "service_implication": "Rustプロジェクトのコード診断において、標準ライブラリ外の独自ポインタ型やunsafe境界を重点診断対象として定義する必要性を示唆。",
-        "source_evidence": "arXiv:2612.34246v1 論文抄録",
-        "evidence_status": "研究報告のみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "ソースコード・ソフトウェア供給網"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "28fbc7e3c208",
-      "title": "Loud Alarms, Missed Bugs: How Expert Personas and Prompt Framing Skew LLM Vulnerability Detection",
-      "summary": "arXiv:2612.31867v1 Announce Type: new \nAbstract: Large language model (LLM) code reviewers rely on prompts that specify how to review code and when to raise concerns. Yet evaluations rarely disclose these prompts. Verdict-level scoring also conflates how often a reviewer raises an alert (alert propensity) with whether it identifies the actual defect (defect identification). We measure defect identification using a method validated against blinded human raters. We evaluate LLM reviewers on 540 C/C++ functions using nine authored prompts that vary persona, review procedure, and disposition, and on a 200-function subset using eleven prompts collected from deployed tools and publications. We report three main findings. First, verdict-level scoring can reward alerts that miss the labeled defect. For example, the static analyzer cppcheck flags 69.9% of vulnerable functions but identifies the labeled defect in none. Second, prompts primarily affect alert propensity. Across the nine authored prompts, three 7-8B LLM reviewers flag 31.7-76.1% of vulnerable functions. Among those flagged, they identify the correct CWE family in only 19.3-22.8% of cases (exact CWE, pooled: 7.4%). Adding an expert persona yields no statistically detectable improvement. For one 7B model, the collected prompts shift the share of functions flagged by 43.5 percentage points (3.07x). Third, prompt choice affects review workload and cost. For the same model, changing the prompt alone shifts the alert rate from 3.3 to 10.2 per thousand lines of code. The lowest-cost prompt depends on the relative costs of missed defects and false alarms. Prompt effects persist in larger open-weight models and two commercial models, although their magnitude and mechanisms vary by model. Evaluations should therefore disclose and vary prompts, score defect identification separately, and state their cost assumptions.",
-      "url": "https://arxiv.org/abs/2612.31867",
-      "ai_score": 3,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理",
-        "診断技術・評価"
-      ],
-      "engineering_topics": [
-        "診断性能の評価"
-      ],
-      "business_score": 11,
-      "source_region": "global",
-      "source_name": "arXiv cs.SE",
-      "source_tier": "C",
-      "published": "2026-12-22T14:00:00+09:00",
-      "title_ja": "LLMによるコード脆弱性検出におけるプロンプトとペルソナの影響に関する研究",
-      "summary_ja": "大規模言語モデルを用いたコードレビューにおけるプロンプト設定の影響を540件のC/C++関数を用いて評価した論文。プロンプトや専門家ペルソナの付与は検出された欠陥の正確な特定ではなく、警告の発生傾向（アラート性向）に大きく影響することが示された。また、プロンプトの選択はレビューのワークロードやコストにも直接的な影響を与えることが分かっている。",
-      "insight": "LLMベースの静的解析やコードレビューツールを導入する際、プロンプトの調整が検出精度そのものではなく誤検知やアラート数に強く影響する点を考慮する必要がある。正確な欠陥特定とアラート発生頻度を切り分けて評価する仕組みが、ツール選定やプロンプトエンジニアリングにおいて不可欠である。",
-      "importance": "中",
-      "importance_reason": "LLMコードレビューの評価手法やプロンプト設計における重要な知見を提供するため",
-      "tag_main_id": "biz_tech",
-      "tag_main_label": "ビジネス・技術動向",
-      "tag_subs": [
-        "研究・論文",
-        "SAST",
-        "LLMセキュリティ"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "データ/AI"
-      ],
-      "related_keywords": [
-        "LLM",
-        "code review",
-        "vulnerability detection",
-        "prompt engineering"
-      ],
-      "cdc_relevance": 1,
-      "cdc_context": [
-        "AI for Security"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "情報収集",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "不明"
-        ],
-        "products": [
-          "不明"
-        ],
-        "evidence": "arXiv:2612.31867v1においてLLMを用いたコードレビューの評価を実施。"
+        "evidence": "学術論文であり、日本市場や実際の悪用に関する言及はない。"
       },
       "attack": {
         "initial_access": "不明",
@@ -585,21 +423,109 @@
         "assessment_preconditions": "不明",
         "test_scenario": "不明",
         "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "研究論文に関する内容であり攻撃やインシデントではない",
-        "evidence_status": "不明",
+        "service_implication": "開発者向けAI支援ツールの診断や設定見直しにおいて、セキュアな生成モデルの選択や後段でのSAST実施プロセスの検討が挙げられる。",
+        "source_evidence": "arXiv論文による提案手法と評価の報告であり、攻撃インシデントの報告ではない。",
+        "evidence_status": "研究報告のみ",
         "blackbox_testability": "判断材料不足",
-        "target_layers": [],
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網"
+        ],
         "attack_methods": [],
         "weaknesses": [],
         "cve_ids": []
       }
     },
     {
-      "id": "5b4f524e5d36",
-      "title": "「iOS」などのゼロデイ脆弱性を修正 - Apple",
-      "summary": "Appleは、「iPhone」や「iPad」向けにセキュリティアップデートをリリースした。一部脆弱性については、サイバー攻撃で悪用された可能性があるという。",
-      "url": "https://www.security-next.com/194562",
+      "id": "48bee9f05b40",
+      "title": "The Bourne Identity: Provenance-Aware Vulnerability Analysis for Python Applications",
+      "summary": "arXiv:2603.18693v4 Announce Type: replace-cross \nAbstract: Python packages often bundle third-party native libraries (e.g., OpenSSL), a practice known as vendoring that creates hidden dependencies invisible to package managers. A vendored library may be copied from an OS distribution package or compiled from upstream source. Identifying Python packages affected by vulnerabilities in these libraries is challenging: scanners often ignore vendored code, causing false negatives, or overlook its origin, causing false positives when OS distributions have backported fixes.\n  Accurate cross-ecosystem vulnerability analysis requires the exact provenance of each vendored binary: its upstream project and version, and either the specific OS package and version or the exact upstream release. We recover provenance deterministically using two observations. For binaries copied from OS packages, Python packaging tools rewrite metadata but leave executable code unchanged. We hash this code and match it against historical OS package artifacts. For libraries built from source, versions are often exposed through callable interfaces. We generate per-library dynamic analysis rules to read these versions directly from binaries.\n  Across 1,878 Python packages with vendored native libraries, we resolve exact provenance in 73.4% of cases overall and 94.9% of cases where the library has at least one CVE. Our method outperforms provenance-unaware approaches at determining whether vendored libraries are affected by known CVEs. We also combine it with Python and binary call graph generators to conduct the first cross-ecosystem reachability analysis of vulnerabilities in Python-vendored libraries. Analyzing the latest versions of the top 100,000 Python packages against 10 CVEs in native libraries, we find 39 directly vulnerable packages (over 47 million monthly downloads) and 312 transitively affected packages. We disclosed all findings to maintainers; 54 have been fixed.",
+      "url": "https://arxiv.org/abs/2603.18693",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価"
+      ],
+      "business_score": 11,
+      "source_region": "global",
+      "source_name": "arXiv cs.SE",
+      "source_tier": "C",
+      "published": "2026-12-23T14:00:00+09:00",
+      "title_ja": "Pythonアプリにおける同梱ネイティブライブラリの来歴追跡に基づく脆弱性分析手法",
+      "summary_ja": "PythonパッケージにC言語等のネイティブライブラリを直接同梱するvendoringは、パッケージマネージャから不可視な依存関係を生む。本研究はバイナリのハッシュ照合や動的呼出解析を用いて正確な来歴を特定し、既知CVEの影響有無を判定する手法を開発した。上位10万パッケージの調査ではネイティブライブラリ由来の10件のCVEに対し、39の直接脆弱なパッケージと312の間接的影響パッケージが特定された。",
+      "insight": "SCAツールがPythonパッケージ内のネイティブバイナリを見落とし、重大な誤検知・検知漏れを生んでいる実態が示されている。バイナリとPythonコードの到達可能性解析を組み合わせる手法は、今後のサプライチェーン診断の精度向上に重要となる。自社開発や利用ライブラリにおいて、 vendored された隠れた依存関係を可視化できているかを検証するべきである。",
+      "importance": "高",
+      "importance_reason": "Pythonエコシステムにおける隠れた脆弱性（vendoring）とSCAスキャナの盲点を実証し、広範な影響（月間4700万ダウンロード）を特定したため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "SCA",
+        "CVE",
+        "サプライチェーン攻撃"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "Python",
+        "Vendoring",
+        "SCA",
+        "OpenSSL",
+        "Provenance"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "SCA",
+          "ソースコード診断"
+        ],
+        "products": [
+          "Python",
+          "OpenSSL"
+        ],
+        "evidence": "上位10万のPythonパッケージを調査し、メンテナへの開示により54件が修正された旨が記載されている。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "Pythonパッケージ内にネイティブバイナリ（vendored libraries）が含まれていること。",
+        "test_scenario": "SCA診断において、メタデータだけでなくバイナリハッシュ照合や呼出インターフェース経由のバージョン取得を行うシナリオが考えられる。",
+        "human_validation": "SCA検知結果がOSディストリビューションのバックポート修正済みバイナリによる誤検知でないか、手動での来歴確認が必要。",
+        "service_implication": "SCA診断サービスにおいて、Pythonパッケージ内に隠蔽されたC/C++系ネイティブライブラリの検知漏れリスクを留意点として顧客に提示することが考えられる。",
+        "source_evidence": "arXiv論文において上位10万Pythonパッケージ中の39直接脆弱パッケージ、312間接影響パッケージを特定した実証結果に基づく。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "607d65fdb9fd",
+      "title": "GROWIにおける情報漏えいの脆弱性",
+      "summary": "株式会社GROWIが提供するGROWIには、情報漏えいの脆弱性が存在します。",
+      "url": "https://jvn.jp/jp/JVN29322985/",
       "ai_score": 1,
       "cdc_pre_score": 0,
       "vulnerability_focus": false,
@@ -609,64 +535,304 @@
         "企業インシデント"
       ],
       "engineering_topics": [],
-      "business_score": 8,
+      "business_score": 9,
       "source_region": "JP",
-      "source_name": "Security NEXT",
-      "source_tier": "B",
-      "published": "2026-12-22T21:05:58+09:00",
-      "title_ja": "Apple、iOSなどのゼロデイ脆弱性を修正するセキュリティアップデートをリリース",
-      "summary_ja": "AppleはiPhoneやiPad向けにセキュリティアップデートを公開し、複数の脆弱性を修正した。一部の脆弱性については、実際のサイバー攻撃ですでに悪用されていた可能性があるとされている。ユーザーや管理者への迅速なアップデート適用が求められる。",
-      "insight": "ゼロデイ脆弱性の悪用が懸念される事例であり、組織内のモバイル端末管理（MDM）や迅速なパッチ適用プロセスの重要性が再確認される。インシデントを未然に防ぐための資産管理とアップデート追従体制の見直しが必要である。",
-      "importance": "高",
-      "importance_reason": "ゼロデイ脆弱性の悪用可能性が指摘されており、即座の対応が必要なため",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-23T14:00:00+09:00",
+      "title_ja": "GROWIにおける情報漏えいの脆弱性",
+      "summary_ja": "株式会社GROWIが提供する情報共有ツールGROWIにおいて脆弱性が公表されました。本脆弱性により、情報漏えいが発生するリスクが存在します。影響を受けるバージョンの詳細や修正対応についてはJVN等の公開情報に基づく確認が求められます。",
+      "insight": "ナレッジ共有ツールにおける情報漏えいリスクは社内情報の露出に直結します。ソースコード診断やWeb/API診断において適切なアクセス制御や情報返却スコープが検証されていたか、自社環境での露出範囲の確認が重要となります。認証・認可制御の再検証プロセスをどのように標準化するかが問われます。",
+      "importance": "中",
+      "importance_reason": "国内組織でも利用される情報共有ツールにおける情報漏えいリスクのため。",
       "tag_main_id": "vuln",
       "tag_main_label": "脆弱性",
       "tag_subs": [
-        "ゼロデイ",
-        "パッチ未適用",
-        "CVE"
+        "CVE",
+        "修正・緩和"
       ],
       "affected_layers": [
-        "デバイス/エッジ"
+        "アプリ/API"
       ],
       "related_keywords": [
-        "Apple",
-        "iOS",
-        "iPad",
-        "ゼロデイ脆弱性"
+        "GROWI",
+        "JVN",
+        "情報漏えい",
+        "ナレッジ共有"
       ],
-      "cdc_relevance": 2,
+      "cdc_relevance": 1,
       "cdc_context": [
         "Exposure管理",
-        "CISO報告"
+        "顧客課題"
       ],
       "views": 0,
       "business": {
         "japan_relevance": "直接関連",
-        "exploitation": "悪用確認あり",
-        "urgency": "緊急",
+        "exploitation": "不明",
+        "urgency": "早期評価",
         "lifecycle": [
-          "不明"
+          "修正・緩和"
         ],
         "assessments": [
           "不明"
         ],
         "products": [
-          "iOS",
-          "iPad"
+          "GROWI"
         ],
-        "evidence": "一部脆弱性については、サイバー攻撃で悪用された可能性があるという。"
+        "evidence": "株式会社GROWIが提供するGROWIには、情報漏えいの脆弱性が存在します。"
       },
       "attack": {
         "initial_access": "不明",
-        "observed_impact": "サイバー攻撃での悪用可能性",
+        "observed_impact": "情報漏えい",
         "japan_observation": "不明",
         "assessment_preconditions": "不明",
         "test_scenario": "不明",
         "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "一部脆弱性については、サイバー攻撃で悪用された可能性があるという。",
-        "evidence_status": "悪用確認",
+        "service_implication": "GROWI利用環境において意図しないデータ漏えいが発生する可能性があり、設定および修正パッチ適用の確認が必要となる可能性がある。",
+        "source_evidence": "株式会社GROWIが提供するGROWIには、情報漏えいの脆弱性が存在します。",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "情報漏えい"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "f6962b46cebc",
+      "title": "キーエンス製Safety Device ConfiguratorにおけるXML外部エンティティ参照（XXE）の不適切な制限の脆弱性",
+      "summary": "株式会社キーエンスが提供するSafety Device Configuratorには、XML外部エンティティ参照（XXE）の不適切な制限の脆弱性が存在します。",
+      "url": "https://jvn.jp/vu/JVNVU92853521/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-23T13:00:00+09:00",
+      "title_ja": "キーエンス製Safety Device ConfiguratorにおけるXXEの脆弱性",
+      "summary_ja": "株式会社キーエンスが提供するSafety Device Configuratorにおいて脆弱性が報告されました。XML外部エンティティ参照（XXE）の不適切な制限が存在することが確認されています。攻撃者により悪意あるXMLファイルが処理された場合、システム内部の機微情報の読み取り等の影響が生じる懸念があります。",
+      "insight": "制御・安全機器の設定ツールのファイル解析処理におけるXXEは、クライアント端末やOT設定環境における脅威となります。DASTやSASTにおいてXMLパーサーのセキュア設定（外部エンティティ無効化等）が検証されているかのチェックが肝要です。産業用ソフトウェアのサプライチェーンセキュリティ確保の観点が求められます。",
+      "importance": "中",
+      "importance_reason": "産業機器・安全装置設定ソフトウェアにおけるXXE脆弱性であり、機微情報漏えい等につながる可能性があるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "キーエンス",
+        "Safety Device Configurator",
+        "XXE",
+        "JVNVU"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ソースコード診断"
+        ],
+        "products": [
+          "Safety Device Configurator"
+        ],
+        "evidence": "株式会社キーエンスが提供するSafety Device Configuratorには、XML外部エンティティ参照（XXE）の不適切な制限の脆弱性が存在します。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "悪意ある外部エンティティ定義を含むXML設定ファイルの読み込み処理を検証するシナリオが考えられる。",
+        "human_validation": "不明",
+        "service_implication": "当該コンフィグレータを利用する端末において、不正なXMLファイルを開くことによる影響の有無を検証する必要性が検討課題となる。",
+        "source_evidence": "Safety Device Configuratorには、XML外部エンティティ参照（XXE）の不適切な制限の脆弱性が存在します。",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "デバイス・エンドポイント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "XML外部エンティティ参照（XXE）の不適切な制限"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "1c037bb42840",
+      "title": "EC-CUBE 3系における代替パスまたはチャネルを使用した認証回避の脆弱性",
+      "summary": "株式会社イーシーキューブが提供するEC-CUBE 3系には、代替パスまたはチャネルを使用した認証回避の脆弱性が存在します。",
+      "url": "https://jvn.jp/jp/JVN03446866/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-23T12:00:15+09:00",
+      "title_ja": "EC-CUBE 3系における認証回避の脆弱性",
+      "summary_ja": "株式会社イーシーキューブが提供するEC-CUBE 3系に深刻な脆弱性が公表されました。代替パスまたはチャネルを使用した認証回避の不備が確認されています。本脆弱性が悪用された場合、管理者等の認証プロセスを回避されて不正アクセスを受けるリスクがあります。",
+      "insight": "ECサイト基盤における認証回避は、個人情報窃取や不正注文などの深刻なインシデントに直結しやすい脆弱性です。Webアプリケーション診断やペネトレーションテストにおいて、正規フロー以外のアクセス制御バイパス検証が有効であったか確認する必要があります。古いバージョン（3系）の保守・移行体制のあり方も問われます。",
+      "importance": "高",
+      "importance_reason": "国内ECサイトで広く使われるプラットフォームにおける認証回避の脆弱性であり、悪用時の影響が大きいため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "認証バイパス",
+        "CVE",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "EC-CUBE",
+        "認証回避",
+        "JVN",
+        "ECサイト"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "不明",
+        "urgency": "緊急",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "EC-CUBE 3系"
+        ],
+        "evidence": "株式会社イーシーキューブが提供するEC-CUBE 3系には、代替パスまたはチャネルを使用した認証回避の脆弱性が存在します。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "認証回避",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "代替パスやチャネルを経由したリクエストによって認証制御をバイパス可能か検証するシナリオが考えられる。",
+        "human_validation": "不明",
+        "service_implication": "EC-CUBE 3系稼働サイトにおけるアクセス制御検証および緊急のパッチ適用・移行対応が求められる可能性がある。",
+        "source_evidence": "EC-CUBE 3系には、代替パスまたはチャネルを使用した認証回避の脆弱性が存在します。",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API",
+          "認証・ID"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "代替パスまたはチャネルを使用した認証回避"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "7bc19fcf50e5",
+      "title": "Weekly Report: Google Chromeに複数の脆弱性",
+      "summary": "Google Chromeに複数の脆弱性",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#1",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JPCERT/CC",
+      "source_tier": "A",
+      "published": "2026-12-23T09:10:00+09:00",
+      "title_ja": "Google Chromeにおける複数の脆弱性",
+      "summary_ja": "JPCERT/CCのWeekly Reportにおいて、Google Chromeに複数の脆弱性が存在することが報告された。記事抜粋には脆弱性の詳細な種別やCVE番号、影響を受けるバージョンは明示されていない。利用者は公式情報を確認し、更新プログラムの適用等の対応を検討することが求められる。",
+      "insight": "クライアント側ブラウザの脆弱性は端末侵害の典型的な侵入口となる。診断や脆弱性管理の観点では、外部からの攻撃シナリオにおいてブラウザ更新状態の管理が重要となるが、本情報のみでは詳細な影響度を評価できない。管理者は最新リリースノートと自組織の端末展開状況を照合する必要があるか確認が求められる。",
+      "importance": "中",
+      "importance_reason": "Google Chromeは広く利用されているブラウザであり、脆弱性の影響範囲が広い可能性があるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "Google Chrome",
+        "ブラウザ",
+        "JPCERT/CC",
+        "Weekly Report"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "Google Chrome"
+        ],
+        "evidence": "Google Chromeに複数の脆弱性とのみ記載"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "ブラウザのバージョン確認および更新適用の管理手順の確認を検討。",
+        "source_evidence": "抜粋にはGoogle Chromeに複数の脆弱性と記載",
+        "evidence_status": "不明",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
           "デバイス・エンドポイント"
@@ -677,13 +843,13 @@
       }
     },
     {
-      "id": "be8967819434",
-      "title": "注意喚起: Movable Typeにおける複数の脆弱性（CVE-2026-139968、CVE-2026-144980、CVE-2026-150519、CVE-2026-154040）に関する注意喚起  (公開)",
-      "summary": "",
-      "url": "https://www.jpcert.or.jp/at/2026/at260042.html",
+      "id": "9d8e999e0c41",
+      "title": "Weekly Report: 複数のSonicWall製品に脆弱性",
+      "summary": "複数のSonicWall製品に脆弱性",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#2",
       "ai_score": 1,
       "cdc_pre_score": 0,
-      "vulnerability_focus": true,
+      "vulnerability_focus": false,
       "operations_focus": false,
       "business_topics": [
         "脆弱性管理"
@@ -693,26 +859,27 @@
       "source_region": "JP",
       "source_name": "JPCERT/CC",
       "source_tier": "A",
-      "published": "2026-12-22T15:58:00+09:00",
-      "title_ja": "Movable Typeにおける複数の脆弱性に関する注意喚起",
-      "summary_ja": "JPCERT/CCより、Movable Typeにおける複数の脆弱性（CVE-2026-139968、CVE-2026-144980、CVE-2026-150519、CVE-2026-154040）に関する注意喚起が公開された。対象製品を利用している組織は、提供される情報に基づき速やかな対策やアップデートを行う必要がある。",
-      "insight": "CMS等の公開サーバーにおける脆弱性は初期侵入経路になりやすいため、SCAや資産管理ツールを用いた自社環境のバージョン把握と早期のパッチ適用が重要となる。再診断による修正確認プロセスも欠かせない。",
-      "importance": "高",
-      "importance_reason": "複数のかつ具体的なCVEを含む脆弱性情報であり、迅速な影響確認と対応が必要なため",
+      "published": "2026-12-23T09:10:00+09:00",
+      "title_ja": "複数のSonicWall製品における脆弱性",
+      "summary_ja": "JPCERT/CCのWeekly Reportにて、複数のSonicWall製品に脆弱性が存在することが報じられた。具体的な製品モデル、CVE識別子、悪用の有無などの詳細は抜粋に含まれていない。ネットワーク境界やセキュリティアプライアンスに影響する可能性があるため、一次情報の確認が推奨される。",
+      "insight": "ネットワーク境界製品の脆弱性は、外部からの侵入経路として標的になりやすい。ペネトレーションテストや外部資産診断においては、該当アプライアンスの露出状況と修正適用状況の把握が論点となる。管理者は自社ネットワーク内のSonicWall機器の特定と影響調査を行う体制があるかを問う必要がある。",
+      "importance": "中",
+      "importance_reason": "境界防御機器における脆弱性は組織全体への不正侵入リスクに繋がる懸念があるため。",
       "tag_main_id": "vuln",
       "tag_main_label": "脆弱性",
       "tag_subs": [
         "CVE",
-        "パッチ未適用",
-        "修正・緩和"
+        "パッチ未適用"
       ],
       "affected_layers": [
-        "アプリ/API"
+        "ネットワーク",
+        "クラウド/サーバー"
       ],
       "related_keywords": [
-        "Movable Type",
-        "JPCERT",
-        "CVE-2026-139968"
+        "SonicWall",
+        "アプライアンス",
+        "JPCERT/CC",
+        "Weekly Report"
       ],
       "cdc_relevance": 2,
       "cdc_context": [
@@ -721,103 +888,19 @@
       ],
       "views": 0,
       "business": {
-        "japan_relevance": "直接関連",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "不明"
-        ],
-        "products": [
-          "Movable Type"
-        ],
-        "evidence": "Movable Typeにおける複数の脆弱性（CVE-2026-139968、CVE-2026-144980、CVE-2026-150519、CVE-2026-154040）に関する注意喚起"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "不明",
-        "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "Movable Typeにおける複数の脆弱性に関する注意喚起",
-        "evidence_status": "PoCのみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "Web・API"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": [
-          "CVE-2026-139968",
-          "CVE-2026-144980",
-          "CVE-2026-150519",
-          "CVE-2026-154040"
-        ]
-      }
-    },
-    {
-      "id": "8d4a4bb31dd0",
-      "title": "Movable Typeにおける複数の脆弱性",
-      "summary": "シックス・アパート株式会社が提供するMovable Typeには、複数の脆弱性が存在します。",
-      "url": "https://jvn.jp/jp/JVN87281170/",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": false,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理"
-      ],
-      "engineering_topics": [],
-      "business_score": 6,
-      "source_region": "JP",
-      "source_name": "JVN",
-      "source_tier": "A",
-      "published": "2026-12-22T12:00:15+09:00",
-      "title_ja": "Movable Typeにおける複数の脆弱性",
-      "summary_ja": "シックス・アパート株式会社が提供するコンテンツ管理システムMovable Typeにおいて、複数の脆弱性が確認されました。詳細な影響範囲や脆弱性の種別は抜粋情報からは不明ですが、公式情報としてJVNより公開されています。利用環境における該当製品の影響調査およびパッチ対応の検討が求められます。",
-      "insight": "Movable Typeは国内企業・組織のWebサイト基盤として広く採用されているため、対象資産の洗い出しと影響確認が重要です。脆弱性の具体的な内容が明記されていないため、診断サービスにおいてはバージョン特定や公開インターフェースの露出確認を優先すべきです。運用者はCMS管理機能への不要な外部アクセスの制限など、根本修正前の暫定措置も検討すべきです。",
-      "importance": "中",
-      "importance_reason": "国内Webサイトで幅広く利用されているCMS製品に関する脆弱性情報であるため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "修正・緩和",
-        "優先順位付け"
-      ],
-      "affected_layers": [
-        "アプリ/API"
-      ],
-      "related_keywords": [
-        "Movable Type",
-        "シックス・アパート",
-        "JVN",
-        "CMS",
-        "JVN#87281170"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "Exposure管理",
-        "顧客課題"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "直接関連",
-        "exploitation": "悪用未確認と明記",
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
         "urgency": "早期評価",
         "lifecycle": [
           "修正・緩和"
         ],
         "assessments": [
-          "DAST"
+          "ペネトレーションテスト"
         ],
         "products": [
-          "Movable Type"
+          "SonicWall製品"
         ],
-        "evidence": "シックス・アパート株式会社が提供するMovable Typeには、複数の脆弱性が存在します。"
+        "evidence": "複数のSonicWall製品に脆弱性とのみ記載"
       },
       "attack": {
         "initial_access": "不明",
@@ -826,12 +909,13 @@
         "assessment_preconditions": "不明",
         "test_scenario": "不明",
         "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "抜粋に具体的な攻撃手法や被害の記載なし",
+        "service_implication": "外部公開されている該当アプライアンスの有無およびバージョンの特定を検討。",
+        "source_evidence": "抜粋には複数のSonicWall製品に脆弱性と記載",
         "evidence_status": "不明",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
-          "Web・API"
+          "外部公開資産",
+          "インフラ・ネットワーク"
         ],
         "attack_methods": [],
         "weaknesses": [],
@@ -839,10 +923,10 @@
       }
     },
     {
-      "id": "d975a911bf75",
-      "title": "WordPress用プラグインYoast SEO Freeにおける権限チェック欠如の脆弱性",
-      "summary": "Yoast BVが提供するWordPress用プラグインYoast SEO Freeには、権限チェック欠如の脆弱性が存在します。",
-      "url": "https://jvn.jp/jp/JVN76673568/",
+      "id": "e78bb5a6e878",
+      "title": "Weekly Report: ServiceNow AI Platformに複数の脆弱性",
+      "summary": "ServiceNow AI Platformに複数の脆弱性",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#3",
       "ai_score": 1,
       "cdc_pre_score": 0,
       "vulnerability_focus": false,
@@ -853,198 +937,33 @@
       "engineering_topics": [],
       "business_score": 6,
       "source_region": "JP",
-      "source_name": "JVN",
+      "source_name": "JPCERT/CC",
       "source_tier": "A",
-      "published": "2026-12-22T12:00:00+09:00",
-      "title_ja": "WordPress用プラグインYoast SEO Freeにおける権限チェック欠如の脆弱性",
-      "summary_ja": "Yoast BVが提供する広く利用されているWordPressプラグインYoast SEO Freeに、権限チェックの欠如に起因する脆弱性が存在します。本脆弱性により、適切なアクセス制御が行われない操作が実行される懸念があります。詳細な悪用条件は抜粋からは不明ですが、プラグインの更新管理が必要です。",
-      "insight": "WordPress環境ではプラグイン経由の認可不備が度々問題となります。権限チェック欠如の診断においては、低権限ユーザーや非認証状態からのエンドポイント呼び出しに対する適切な認可検証（DAST/API診断）が論点となります。WAF等の外部防御だけでなく、プラグイン自体の適切なバージョン管理と不要機能の無効化が求められます。",
+      "published": "2026-12-23T09:10:00+09:00",
+      "title_ja": "ServiceNow AI Platformにおける複数の脆弱性",
+      "summary_ja": "JPCERT/CCのWeekly Reportにより、ServiceNow AI Platformに複数の脆弱性が報告された。記事抜粋には脆弱性の具体的な分類や悪用事例、対象コンポーネントは記述されていない。クラウド基盤やAI機能に関連するシステムのため、ベンダーのアドバイザリに基づいた確認が必要である。",
+      "insight": "AI機能を組み込んだプラットフォームにおける脆弱性は、データアクセス権限やAPI連携の観点で精査が求められる。診断業務においては、AI機能特有の認可制御や基盤連携の安全性をどのように検証するかが課題となる。クラウドおよびAI基盤の利用部門とセキュリティ担当が連携してアドバイザリを確認できるかが論点となる。",
       "importance": "中",
-      "importance_reason": "高いシェアを持つWordPressプラグインにおける認可不備の脆弱性であるため。",
+      "importance_reason": "エンタープライズITで広く使用されるServiceNowのAIプラットフォームに関するセキュリティ情報であるため。",
       "tag_main_id": "vuln",
       "tag_main_label": "脆弱性",
       "tag_subs": [
-        "認証バイパス",
+        "CVE",
         "修正・緩和"
       ],
       "affected_layers": [
-        "アプリ/API"
+        "クラウド/サーバー",
+        "データ/AI"
       ],
       "related_keywords": [
-        "WordPress",
-        "Yoast SEO Free",
-        "Yoast BV",
-        "権限チェック欠如",
-        "認可制御"
+        "ServiceNow",
+        "AI Platform",
+        "JPCERT/CC",
+        "Weekly Report"
       ],
       "cdc_relevance": 2,
       "cdc_context": [
-        "Exposure管理",
-        "顧客課題"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "修正・緩和"
-        ],
-        "assessments": [
-          "DAST"
-        ],
-        "products": [
-          "Yoast SEO Free"
-        ],
-        "evidence": "Yoast BVが提供するWordPress用プラグインYoast SEO Freeには、権限チェック欠如の脆弱性が存在します。"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "不明",
-        "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "権限チェック欠如の記載のみで悪用や被害の記述なし",
-        "evidence_status": "不明",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "Web・API"
-        ],
-        "attack_methods": [],
-        "weaknesses": [
-          "権限チェック欠如"
-        ],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "4e1a694844eb",
-      "title": "「Movable Type」における複数の脆弱性について（JVN#87281170）",
-      "summary": "",
-      "url": "https://www.ipa.go.jp/security/security-alert/2026/20261222-jvn.html",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": false,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理"
-      ],
-      "engineering_topics": [],
-      "business_score": 6,
-      "source_region": "JP",
-      "source_name": "IPA 注意喚起",
-      "source_tier": "A",
-      "published": "2026-12-22T00:00:00+09:00",
-      "title_ja": "IPAによるMovable Typeの複数脆弱性に関する注意喚起",
-      "summary_ja": "IPA（情報処理推進機構）は、シックス・アパートのMovable Typeにおける複数の脆弱性（JVN#87281170）に関するセキュリティ注意喚起を公開しました。抜粋文に詳細は含まれていませんが、国内公的機関からのアナウンスとして警戒が呼びかけられています。対象システムの早期棚卸しが推奨されます。",
-      "insight": "IPAが個別注意喚起を発行する事例は、国内影響の広がりや深刻度が高い傾向にあります。脆弱性管理実務としては、資産台帳に基づき稼働インスタンスの即時特定を行い、ベンダー修正情報の公開状況に合わせた対応計画を立てる必要があります。外部診断時にはCMSバージョンのフィンガープリンティングと修正適用後の再検証体制の確認が不可欠です。",
-      "importance": "高",
-      "importance_reason": "IPAからの個別注意喚起であり、国内システムへの影響度が高い可能性があるため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "修正・緩和",
-        "優先順位付け"
-      ],
-      "affected_layers": [
-        "アプリ/API"
-      ],
-      "related_keywords": [
-        "Movable Type",
-        "IPA",
-        "注意喚起",
-        "JVN#87281170",
-        "脆弱性管理"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "Exposure管理",
-        "CISO報告"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "直接関連",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "修正・緩和"
-        ],
-        "assessments": [
-          "DAST"
-        ],
-        "products": [
-          "Movable Type"
-        ],
-        "evidence": "「Movable Type」における複数の脆弱性について（JVN#87281170）IPA 注意喚起"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "不明",
-        "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "タイトルのみで詳細な攻撃・脆弱性パラメータの記載なし",
-        "evidence_status": "不明",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "Web・API"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "afea76de7015",
-      "title": "OpenAI’s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code",
-      "summary": "<p>GPT-6.2 Cyber can reverse engineer compiled software and firmware to find vulnerabilities, build exploits, and craft patches.</p>\n<p>The post <a href=\"https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/\">OpenAI&#8217;s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
-      "url": "https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/",
-      "ai_score": 3,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理",
-        "診断サービス"
-      ],
-      "engineering_topics": [],
-      "business_score": 6,
-      "source_region": "global",
-      "source_name": "SecurityWeek",
-      "source_tier": "B",
-      "published": "2026-12-22T22:47:29+09:00",
-      "title_ja": "OpenAIの新モデル「GPT-6.2 Cyber」がソースコードなしで脆弱性検出・修正パッチ作成を実現",
-      "summary_ja": "OpenAIがコンパイル済みソフトウェアやファームウェアの脆弱性検出を目的とした新モデル「GPT-6.2 Cyber」を発表した。本モデルはリバースエンジニアリングを通じて脆弱性を特定し、エクスプロイトの構築や修正パッチの生成を自律的に行う機能を持つ。ソースコードがない環境でも解析からパッチ作成まで実行可能とされている。",
-      "insight": "ソースコードを伴わないバイナリやファームウェアレベルでの自律的リバースエンジニアリング技術は、ペネトレーションテストやファームウェア診断の自動化を大きく加速させる可能性がある。一方で、エクスプロイト生成とパッチ生成の双方が自動化されるため、パッチ検証における回帰テストの信頼性確保や悪用リスク管理が課題となる。セキュリティ診断基盤として活用するにあたり、生成パッチの安全性検証プロセスの標準化が求められる。",
-      "importance": "高",
-      "importance_reason": "ソースコード不要の自律的リバースエンジニアリング、脆弱性探索、パッチ生成は脆弱性診断および攻撃耐性評価の実務プロセスを根本から変革する可能性があるため。",
-      "tag_main_id": "ai_sec",
-      "tag_main_label": "AI×セキュリティ",
-      "tag_subs": [
-        "AIを使った防御",
-        "AIを使った攻撃",
-        "エクスプロイト"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "データ/AI",
-        "デバイス/エッジ"
-      ],
-      "related_keywords": [
-        "OpenAI",
-        "GPT-6.2 Cyber",
-        "リバースエンジニアリング",
-        "ファームウェア",
-        "自動パッチ生成"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "AI for Security",
-        "サービス企画",
+        "Security for AI",
         "Exposure管理"
       ],
       "views": 0,
@@ -1053,31 +972,201 @@
         "exploitation": "不明",
         "urgency": "早期評価",
         "lifecycle": [
-          "修正・緩和",
-          "再診断"
+          "修正・緩和"
+        ],
+        "assessments": [
+          "API診断"
+        ],
+        "products": [
+          "ServiceNow AI Platform"
+        ],
+        "evidence": "ServiceNow AI Platformに複数の脆弱性とのみ記載"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "プラットフォーム側のパッチ適用状況およびAI連携設定の確認を検討。",
+        "source_evidence": "抜粋にはServiceNow AI Platformに複数の脆弱性と記載",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "クラウド・コンテナ",
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "8101e8a57539",
+      "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+      "summary": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "AIエージェント"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
+      "source_tier": "B",
+      "published": "2026-12-24T00:00:10+09:00",
+      "title_ja": "Eclypsiumが警告、ネットワーク機器の脆弱性悪用とAI活用攻撃の拡大",
+      "summary_ja": "Eclypsiumの12月のInfraTrustレポートは、Fortinet、F5、Cisco、Palo Alto Networksなどのネットワーク機器を標的とした攻撃への注意を喚起した。脅威アクターが脆弱性の悪用にAIエージェントを活用するケースが増加しているという。境界防御を担うアプライアンス機器への侵入リスクが高まっている。",
+      "insight": "ネットワークアプライアンスへの侵入経路として脆弱性悪用が継続しており、攻撃プロセスへのAIエージェント導入が観測されている。外部露出機器のインベントリ管理と迅速なパッチ適用プロセスの見直しが急務である。攻撃側の自動化に対抗するため、診断自動化や継続的ペネトレーションテストをどう組み込むかが設計上の論点となる。",
+      "importance": "高",
+      "importance_reason": "主要ベンダーのネットワーク機器を標的とした脆弱性悪用およびAIエージェントによる攻撃自動化の動向が報告されているため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "パッチ未適用",
+        "エクスプロイト",
+        "Exposure管理"
+      ],
+      "affected_layers": [
+        "ネットワーク",
+        "クラウド/サーバー",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "Eclypsium",
+        "InfraTrust",
+        "Fortinet",
+        "Cisco",
+        "Palo Alto Networks"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
         ],
         "assessments": [
           "ブラックボックス診断",
           "ペネトレーションテスト"
         ],
         "products": [
-          "GPT-6.2 Cyber"
+          "Fortinet",
+          "F5",
+          "Cisco",
+          "Palo Alto Networks"
         ],
-        "evidence": "OpenAI's New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code"
+        "evidence": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities."
       },
       "attack": {
-        "initial_access": "不明",
+        "initial_access": "ネットワーク機器の脆弱性悪用",
         "observed_impact": "不明",
         "japan_observation": "不明",
-        "assessment_preconditions": "コンパイル済みソフトウェアまたはファームウェアのバイナリが存在すること",
-        "test_scenario": "バイナリを入力としてリバースエンジニアリングを行い、脆弱性検出とエクスプロイト作成、修正パッチ作成を試みる検証",
-        "human_validation": "生成されたエクスプロイトの動作性および修正パッチの安全性・機能維持の手動検証が必要",
-        "service_implication": "バイナリ診断やファームウェア診断の自動化ツールとしての導入評価および生成物の信頼性検証プロセスの検討",
-        "source_evidence": "GPT-6.2 Cyber can reverse engineer compiled software and firmware to find vulnerabilities, build exploits, and craft patches.",
-        "evidence_status": "研究報告のみ",
+        "assessment_preconditions": "不明",
+        "test_scenario": "外部境界アプライアンスに対する既知脆弱性の検出および外部露出設定の確認シナリオを検討する。",
+        "human_validation": "不明",
+        "service_implication": "AIツールを用いた攻撃の高度化に対応するため、動的診断やペネトレーションテストの頻度・シナリオ強化を検討する必要がある。",
+        "source_evidence": "attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities",
+        "evidence_status": "悪用確認",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
-          "データ・AI・AIエージェント",
+          "外部公開資産",
+          "インフラ・ネットワーク"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "c08818ed0290",
+      "title": "Game marketplace itch.io discloses data breach affecting early users",
+      "summary": "Indie game marketplace itch.io disclosed a data breach after hackers stole information on accounts registered before April 2015 and website source code from an older server. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "診断サービス",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
+      "source_tier": "B",
+      "published": "2026-12-23T22:54:39+09:00",
+      "title_ja": "ゲーム配信プラットフォームitch.ioでデータ侵害、旧サーバーからソースコードや初期ユーザー情報が漏洩",
+      "summary_ja": "インディーズゲーム配信市場のitch.ioは、不正アクセスによるデータ侵害が発生したことを公表した。攻撃者は旧式サーバーから2015年4月以前に登録されたアカウント情報とウェブサイトのソースコードを窃取した。過去のレガシー環境が攻撃対象となった形である。",
+      "insight": "運用から外れかけた古いサーバー資産の管理不備がソースコード流出や個人情報侵害に直結した事例である。ソースコード流出は二次被害としてのゼロデイ脆弱性探索につながる懸念があり、SASTやシークレット検出の実施履歴が問われる。廃止予定資産の棚卸しとアクセス制御の監査プロセスが機能しているかを再点検する必要がある。",
+      "importance": "中",
+      "importance_reason": "レガシーサーバー経由でのソースコード流出およびアカウント情報侵害が確認されたインシデントであるため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
+      "tag_subs": [
+        "データ侵害",
+        "情報漏洩",
+        "個人情報流出"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "itch.io",
+        "データ侵害",
+        "ソースコード流出",
+        "レガシーサーバー"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Exposure管理",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ソースコード診断",
+          "SAST"
+        ],
+        "products": [
+          "itch.io"
+        ],
+        "evidence": "itch.io disclosed a data breach after hackers stole information on accounts registered before April 2015 and website source code from an older server."
+      },
+      "attack": {
+        "initial_access": "古いサーバーへの不正アクセス",
+        "observed_impact": "2015年4月以前の登録アカウント情報およびウェブサイトソースコードの窃取",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "稼働中のレガシーサーバーおよび外部公開された旧環境に対する資産検出およびアクセス制御の評価シナリオを検討する。",
+        "human_validation": "不明",
+        "service_implication": "ソースコード流出後の潜在的な脆弱性悪用に備えたソースコード診断および静的解析（SAST）の強化を検討する。",
+        "source_evidence": "hackers stole information on accounts registered before April 2015 and website source code from an older server.",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
           "ソースコード・ソフトウェア供給網"
         ],
         "attack_methods": [],
@@ -1086,91 +1175,10 @@
       }
     },
     {
-      "id": "4d8a5a70e93e",
-      "title": "「Samba」が今月2度目のセキュ更新 - 深刻な脆弱性など修正",
-      "summary": "ファイル共有ソフトウェア「Samba」の開発チームは、複数の深刻な脆弱性を修正するセキュリティアップデートを公開した。",
-      "url": "https://www.security-next.com/194582",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": false,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理"
-      ],
-      "engineering_topics": [],
-      "business_score": 5,
-      "source_region": "JP",
-      "source_name": "Security NEXT",
-      "source_tier": "B",
-      "published": "2026-12-23T08:30:17+09:00",
-      "title_ja": "Sambaに複数の深刻な脆弱性、当月2度目のセキュリティアップデートを公開",
-      "summary_ja": "ファイル共有ソフトウェアであるSambaの開発チームが、複数の深刻な脆弱性を修正する新たなセキュリティアップデートを公開した。同ソフトウェアにおいて今月2度目となるセキュリティ対応であり、重要な修正が含まれている。利用環境に応じた迅速なアップデート適用が推奨される。",
-      "insight": "SambaはActive Directory環境やファイル共有基盤として多くのエンタープライズに導入されており、アップデートによるシステム影響を考慮した検証と適用計画が必要となる。ネットワーク経由での権限昇格やサービス停止リスクを念頭に、ペネトレーションテスト等での露出状況確認が重要である。修正パッチ適用時の機能影響調査および適用後の設定整合性の再診断体制が求められる。",
-      "importance": "高",
-      "importance_reason": "広く利用されているインフラソフトウェアにおいて深刻な脆弱性が短期間に連続して修正されており、影響範囲が広いため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "CVE",
-        "修正・緩和",
-        "パッチ未適用"
-      ],
-      "affected_layers": [
-        "クラウド/サーバー"
-      ],
-      "related_keywords": [
-        "Samba",
-        "ファイル共有",
-        "セキュリティアップデート",
-        "深刻な脆弱性",
-        "パッチ適用"
-      ],
-      "cdc_relevance": 2,
-      "cdc_context": [
-        "Exposure管理",
-        "SOC運用変化"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "不明",
-        "urgency": "早期評価",
-        "lifecycle": [
-          "修正・緩和"
-        ],
-        "assessments": [
-          "不明"
-        ],
-        "products": [
-          "Samba"
-        ],
-        "evidence": "「Samba」が今月2度目のセキュ更新 - 深刻な脆弱性など修正"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "脆弱なバージョンのSambaが稼働していること",
-        "test_scenario": "Sambaサービスに対するバージョン検査および公開ポート経由での脆弱性探索の実施検討",
-        "human_validation": "バージョン情報の確認およびパッチ適用状況の検証",
-        "service_implication": "インフラ診断におけるSamba資産のバージョン特定およびパッチ適用推奨フローの確認",
-        "source_evidence": "複数の深刻な脆弱性を修正するセキュリティアップデートを公開した。",
-        "evidence_status": "不明",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "インフラ・ネットワーク",
-          "外部公開資産"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "474b3df091d7",
-      "title": "確定拠出年金の案内システムで個人情報流出か - 三井住友信託銀",
-      "summary": "三井住友信託銀行は、顧客向けに提供している「三井住友信託ライフガイド」および関連システムが不正アクセスを受け、顧客の個人情報が流出した可能性があることを明らかにした。",
-      "url": "https://www.security-next.com/194537",
+      "id": "cebdafc18f96",
+      "title": "複数システムが侵害、個人情報流出 - ユナイテッドアローズ",
+      "summary": "アパレル事業を展開するユナイテッドアローズは、業務システムが外部より侵害され、顧客の個人情報が流出したことを明らかにした。",
+      "url": "https://www.security-next.com/194600",
       "ai_score": 1,
       "cdc_pre_score": 0,
       "vulnerability_focus": false,
@@ -1183,35 +1191,34 @@
       "source_region": "JP",
       "source_name": "Security NEXT",
       "source_tier": "B",
-      "published": "2026-12-22T23:38:28+09:00",
-      "title_ja": "三井住友信託銀行、確定拠出年金案内システムへの不正アクセスで個人情報流出の可能性",
-      "summary_ja": "三井住友信託銀行は、顧客向けに提供している「三井住友信託ライフガイド」および関連システムが不正アクセスを受けたことを公表した。この不正アクセスに伴い、顧客の個人情報が外部へ流出した可能性がある。現在、詳細な影響範囲の特定や原因の調査が進められている。",
-      "insight": "顧客向けWebポータルおよび関連連携基盤における不正アクセス事案であり、認証バイパスや認可制御の不備、サプライチェーン管理の盲点が懸念される。Webアプリケーション診断やAPI診断において、関連システム間の境界防御やアクセス制御が網羅されていたかの点検が重要となる。インシデント後の封じ込め手順および外部公開資産の再診断プロセスの確立が求められる。",
+      "published": "2026-12-23T23:12:29+09:00",
+      "title_ja": "ユナイテッドアローズで複数システム侵害、顧客個人情報流出が発生",
+      "summary_ja": "アパレル大手のユナイテッドアローズは、同社の業務システムが外部からの侵害を受けたことを発表した。このインシデントにより、複数システムへの不正アクセスと顧客の個人情報の流出が確認された。被害範囲や具体的な侵害手口の詳細調査が進められている。",
+      "insight": "国内大手小売企業における複数システムの侵害事案であり、境界突破後の横展開や権限昇格が発生した可能性が推測される。外部公開資産の脆弱性診断だけでなく、内部ネットワークのペネトレーションテストや特権ID管理の重要性を再認識させる。組織内でのインシデント検知・初動対応体制の実効性が問われる。",
       "importance": "高",
-      "importance_reason": "国内金融機関の年金関連Webシステムにおける不正アクセスおよび個人情報流出の可能性がある重大な国内インシデントであるため。",
+      "importance_reason": "国内大手アパレル企業における複数システムの侵害と個人情報流出が公表されたため。",
       "tag_main_id": "incident",
       "tag_main_label": "インシデント",
       "tag_subs": [
+        "データ侵害",
         "個人情報流出",
-        "データ侵害"
+        "情報漏洩"
       ],
       "affected_layers": [
-        "アプリ/API",
         "クラウド/サーバー",
         "ガバナンス/規制"
       ],
       "related_keywords": [
-        "三井住友信託銀行",
-        "確定拠出年金",
-        "三井住友信託ライフガイド",
-        "不正アクセス",
-        "個人情報流出"
+        "ユナイテッドアローズ",
+        "個人情報流出",
+        "業務システム侵害",
+        "不正アクセス"
       ],
       "cdc_relevance": 2,
       "cdc_context": [
         "CISO報告",
-        "顧客課題",
-        "MDR/MSSP設計"
+        "SOC運用変化",
+        "顧客課題"
       ],
       "views": 0,
       "business": {
@@ -1219,30 +1226,30 @@
         "exploitation": "悪用確認あり",
         "urgency": "早期評価",
         "lifecycle": [
-          "再診断"
+          "修正・緩和"
         ],
         "assessments": [
-          "ペネトレーションテスト"
+          "ペネトレーションテスト",
+          "ブラックボックス診断"
         ],
         "products": [
-          "三井住友信託ライフガイド"
+          "ユナイテッドアローズ 業務システム"
         ],
-        "evidence": "顧客向けに提供している「三井住友信託ライフガイド」および関連システムが不正アクセスを受け、顧客の個人情報が流出した可能性がある"
+        "evidence": "アパレル事業を展開するユナイテッドアローズは、業務システムが外部より侵害され、顧客の個人情報が流出したことを明らかにした。"
       },
       "attack": {
-        "initial_access": "不正アクセス（侵入経路の詳細は不明）",
-        "observed_impact": "顧客の個人情報が流出した可能性",
-        "japan_observation": "三井住友信託銀行にて不正アクセスと流出可能性を確認",
-        "assessment_preconditions": "外部公開Webポータル「三井住友信託ライフガイド」および関連システムが存在すること",
-        "test_scenario": "Web・API層における認証・認可不備および境界連携部分に対するブラックボックス検証の検討",
-        "human_validation": "流出疑いのあるシステムログおよびアクセス制御設定の妥当性評価",
-        "service_implication": "外部公開Webシステムおよび連携バックエンドに対する再診断スコープ拡大の検討",
-        "source_evidence": "「三井住友信託ライフガイド」および関連システムが不正アクセスを受け、顧客の個人情報が流出した可能性があることを明らかにした。",
+        "initial_access": "不明",
+        "observed_impact": "業務システム侵害、複数システムへの侵入、顧客個人情報の流出",
+        "japan_observation": "ユナイテッドアローズの業務システム侵害および個人情報流出が日本国内で公表された。",
+        "assessment_preconditions": "不明",
+        "test_scenario": "外部公開システムから内部業務システムへの横展開経路やアクセス権限の堅牢性を検証するペネトレーションテストシナリオを検討する。",
+        "human_validation": "不明",
+        "service_implication": "インシデント後のフォレンジック支援や再発防止に向けた内部侵入対策評価の需要拡大が考えられる。",
+        "source_evidence": "業務システムが外部より侵害され、顧客の個人情報が流出した",
         "evidence_status": "実被害確認",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
-          "Web・API",
-          "外部公開資産"
+          "インフラ・ネットワーク"
         ],
         "attack_methods": [],
         "weaknesses": [],
@@ -1251,6 +1258,1266 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-24",
+      "articles": [
+        {
+          "id": "28363135cc31",
+          "title": "Prompting Strategies and Confidence Filtering in Agentic LLM Vulnerability Detection: An Empirical Study",
+          "summary": "arXiv:2612.35982v1 Announce Type: cross \nAbstract: Large Language Model (LLM) agents are increasingly used for vulnerability detection. They often leverage confidence filters and non-neutral prompts, e.g., instructing the model to act like an expert, telling it that a vulnerability is present, or framing the task as identifying \"the one real bug\" among false leads. However, the effects of these strategies on detection performance and cost have not been systematically evaluated empirically. We conduct a controlled study using a fixed agentic vulnerability scanner, varying how the investigating LLM is prompted and how confidence is used to filter its findings. We evaluate three non-neutral prompting strategies, individually and in combination (i.e., expert persona, assumption injection, and needle framing), alongside two confidence-filtering mechanisms. We assess prompting strategies and confidence filters on two open-weight LLMs across 11 real-world Python repositories containing confirmed Remote Code Execution CVEs from EyeballVul and replicate the main comparisons on VulnGym. Non-neutral prompting yields modest, model-dependent F1 improvements while increasing costs, with the assumption injection prompting strategy emerging as the most promising component. Filtering reports with a checklist of concrete exploit evidence consistently outperforms filtering by the model's self-reported confidence in all considered settings (ROC-AUC 0.68 to 0.70 against 0.47 to 0.54). Our findings suggest treating aggressive vulnerability-detection prompts as configurations to test, not templates to copy blindly, and grounding confidence in explicit exploit evidence rather than model self-report.",
+          "url": "https://arxiv.org/abs/2612.35982",
+          "ai_score": 3,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "AIエージェント",
+            "診断技術・評価"
+          ],
+          "engineering_topics": [
+            "診断性能の評価"
+          ],
+          "business_score": 14,
+          "source_region": "global",
+          "source_name": "arXiv cs.CR",
+          "source_tier": "C",
+          "published": "2026-12-23T14:00:00+09:00",
+          "title_ja": "エージェント型LLM脆弱性検出におけるプロンプト戦略と信頼度フィルタリングの実証研究",
+          "summary_ja": "大規模言語モデル（LLM）エージェントを用いた脆弱性検出において、非中立的なプロンプト戦略や信頼度フィルタリングの効果を検証した。実験の結果、 assumption injection（仮定の注入）などの戦略がモデル依存でF1スコアをわずかに改善する一方、コストが増加することが示された。また、自己報告される信頼度に基づくフィルタリングよりも、具体的な悪用証拠のチェックリストを用いる方が一貫して高い性能を発揮した。",
+          "insight": "AIエージェントを活用した脆弱性診断ツールやSAST拡張を検討する際、プロンプトの過度なチューニングやモデルの自己評価による信頼度依存を避け、具体的証拠に基づく検証メカニズムを組み込むことが極めて重要である。診断結果の精度向上とコストのバランスをどのように取るべきか設計上の見直しが求められる。",
+          "importance": "中",
+          "importance_reason": "AIを活用した脆弱性検出の精度やコスト効率、プロンプト設計のベストプラクティスに関する重要な実証研究であるため。",
+          "tag_main_id": "ai_sec",
+          "tag_main_label": "AI×セキュリティ",
+          "tag_subs": [
+            "LLMセキュリティ",
+            "研究・論文",
+            "ソースコード診断"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "データ/AI",
+            "ガバナンス/規制"
+          ],
+          "related_keywords": [
+            "LLM agents",
+            "vulnerability detection",
+            "prompt engineering",
+            "confidence filtering",
+            "EyeballVul"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "AI for Security",
+            "サービス企画"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "不明"
+            ],
+            "products": [
+              "不明"
+            ],
+            "evidence": "arXiv:2612.35982v1 abstracts the empirical study on LLM agents for vulnerability detection using Python repositories containing RCE CVEs."
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "不明",
+            "source_evidence": "研究報告のみのため、特定の攻撃や被害の観測データはない。",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "ソースコード・ソフトウェア供給網"
+            ],
+            "attack_methods": [],
+            "weaknesses": [
+              "Remote Code Execution"
+            ],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "ec8868c08b44",
+          "title": "PMDetector: Detecting Price Manipulation in DeFi using Large Language Models and Program Analysis",
+          "summary": "arXiv:2510.21272v3 Announce Type: replace \nAbstract: Decentralized Finance (DeFi) smart contracts manage billions of dollars, making them a prime target for exploits. Price manipulation vulnerabilities, often via flash loans, are a devastating class of attacks causing significant financial losses. Existing detection methods are limited. Reactive approaches analyze attacks only after they occur, while proactive static analysis tools rely on rigid, predefined heuristics, limiting adaptability. Both depend on known attack patterns, failing to identify novel variants or comprehend complex economic logic. We propose PMDetector, a hybrid framework combining static analysis with Large Language Model (LLM)-based reasoning to proactively detect price manipulation vulnerabilities. Our approach uses a formal attack model and a three-stage pipeline. First, static taint analysis identifies potentially vulnerable code paths. Second, a two-stage LLM process filters paths by analyzing defenses and then simulates attacks to evaluate exploitability. Finally, a static analysis checker validates LLM results, retaining only high-risk paths and generating comprehensive vulnerability reports. To evaluate its effectiveness, we built a dataset of 73 real-world vulnerable and 288 benign DeFi protocols. With GPT-4o, PMDetector obtained 1.00 precision, 0.84 recall, and an F1-score of 0.91. On this benchmark, PMDetector outperformed the evaluated static-analysis and general-purpose LLM baselines. Using GPT-4o, it cost approximately $0.03 and took 4.0 seconds per contract. We also applied PMDetector to more than 8,000 recently deployed contracts on Ethereum and BSC. The tool identified previously unknown price-manipulation vulnerabilities. Four have been confirmed and fixed by the developers.",
+          "url": "https://arxiv.org/abs/2510.21272",
+          "ai_score": 3,
+          "cdc_pre_score": 1,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "診断技術・評価"
+          ],
+          "engineering_topics": [
+            "診断性能の評価",
+            "評価基盤・データセット"
+          ],
+          "business_score": 12,
+          "source_region": "global",
+          "source_name": "arXiv cs.CR",
+          "source_tier": "C",
+          "published": "2026-12-23T14:00:00+09:00",
+          "title_ja": "LLMとプログラム解析を組み合わせたDeFiにおける価格操作検出フレームワークPMDetector",
+          "summary_ja": "DeFiスマートコントラクトの価格操作脆弱性をプロアクティブに検出するため、静的解析とLLMの推論を組み合わせたハイブリッドフレームワークPMDetectorが提案された。静的テイント解析、LLMによる防御分析と攻撃シミュレーション、静的解析チェッカーによる検証の3段階パイプラインで構成される。評価の結果、精度1.00、リコール0.84、F1スコア0.91を達成し、実際の未報告の脆弱性も発見・修正された。",
+          "insight": "静的解析とLLM推論を組み合わせることで、従来の静的解析では捉えきれない複雑なロジックや経済的文脈に基づく脆弱性を効率的に検出できる可能性を示している。スマートコントラクト診断やWeb3領域のセキュリティレビューにおいて、ハイブリッドアプローチの有効性と導入メリットを評価する好個の事例である。",
+          "importance": "高",
+          "importance_reason": "DeFi分野における高度な脆弱性検出手法の有効性と実証結果が示されており、スマートコントラクト診断の高度化に直結するため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "ソースコード診断",
+            "研究・論文",
+            "API診断"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "データ/AI"
+          ],
+          "related_keywords": [
+            "DeFi",
+            "price manipulation",
+            "smart contracts",
+            "large language models",
+            "static analysis"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "AI for Security",
+            "サービス企画"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "不明"
+            ],
+            "products": [
+              "PMDetector"
+            ],
+            "evidence": "arXiv:2510.21272v3 proposes PMDetector combining static analysis with LLM reasoning to detect price manipulation vulnerabilities in DeFi."
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "不明",
+            "source_evidence": "研究報告ベースであり、実際のセキュリティインシデントとしての観測ではないため。",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "ソースコード・ソフトウェア供給網"
+            ],
+            "attack_methods": [
+              "flash loans"
+            ],
+            "weaknesses": [
+              "Price Manipulation"
+            ],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "83dffe28103b",
+          "title": "Reading Between the Code Lines: On the Use of Self-Admitted Technical Debt for Security Analysis",
+          "summary": "arXiv:2602.03470v3 Announce Type: replace \nAbstract: Static Analysis Tools (SATs) are central to security engineering activities, as they enable early identification of code weaknesses without requiring execution. However, their effectiveness is often limited by high false-positive rates and incomplete coverage of vulnerability classes. At the same time, developers frequently document security-related shortcuts and compromises as Self-Admitted Technical Debt (SATD) in software artifacts, such as code comments. While prior work has recognized SATD as a rich source of security information, its relevance for SAT-aided security analysis remains unclear. OBJECTIVE: This work explores (i) the extent to which SATD-encoded security information corresponds to security weaknesses flagged by SATs and (ii) SATD's perceived contribution to SAT-aided security analysis. METHOD: We followed a mixed-methods approach comprising (i) the analysis of a manually curated, SATD-annotated vulnerability dataset using three SATs and (ii) an online survey involving 72 security-aware software practitioners. RESULTS: The selected SATs flagged 114 of the 135 validated Security-related SATD instances (SSATD), yet we observed little semantic correspondence between SAT-derived and SSATD-mapped Common Weakness Enumeration (CWE) identifiers, indicating that both sources often expose different kinds of security information. In particular, SSATD documented several dynamic and context-dependent weakness types that SATs commonly overlook or struggle to detect. Survey responses further indicate that practitioners leverage SSATD to contextualize SAT findings by understanding their impact, root causes, and potential fixes. IMPLICATIONS: Our findings suggest that SSATD constitutes an additional source of security knowledge that may meaningfully complement SAT outputs and support their interpretation and further assessment.",
+          "url": "https://arxiv.org/abs/2602.03470",
+          "ai_score": 1,
+          "cdc_pre_score": 1,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "診断技術・評価"
+          ],
+          "engineering_topics": [
+            "診断性能の評価",
+            "評価基盤・データセット"
+          ],
+          "business_score": 12,
+          "source_region": "global",
+          "source_name": "arXiv cs.CR",
+          "source_tier": "C",
+          "published": "2026-12-23T14:00:00+09:00",
+          "title_ja": "コード行の間に潜む情報：セキュリティ分析における自己承認された技術的負債の活用について",
+          "summary_ja": "静的解析ツール（SAT）はコードの弱点早期特定に不可欠だが、高い誤検知率や網羅性の課題がある。一方、開発者がコードコメント等に残す「自己承認された技術的負債（SATD）」にはセキュリティ関連のショートカットや文脈が含まれている。本研究では、SATDにエンコードされたセキュリティ情報とSATがフラグする脆弱性の関係を、データセット分析と実務者アンケートにより調査し、SATDがSATの出力を補完する有用な情報源となることを示した。",
+          "insight": "静的解析ツール単体では検知しにくい動的・文脈依存の脆弱性や背景にある意図を補うため、コードコメントや技術的負債（SATD）の情報を解析プロセスに統合することは実務上非常に有益である。SASTの運用やレビューにおいて、コメント解析を組み合わせた誤検知の削減や優先度付けの高度化を検討すべきである。",
+          "importance": "中",
+          "importance_reason": "静的解析の限界を補う新しい情報源として技術的負債（SATD）の活用価値を示しており、ソースコード診断の実務改善に直結するため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "SAST",
+            "ソースコード診断",
+            "研究・論文"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "ガバナンス/規制"
+          ],
+          "related_keywords": [
+            "Self-Admitted Technical Debt",
+            "SATD",
+            "Static Analysis Tools",
+            "code comments",
+            "CWE"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "サービス企画"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "不明"
+            ],
+            "products": [
+              "不明"
+            ],
+            "evidence": "arXiv:2602.03470v3 explores the use of Self-Admitted Technical Debt for security analysis using SATs and practitioner surveys."
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "不明",
+            "source_evidence": "研究報告およびアンケート調査に基づき、具体的な攻撃事例の観測ではないため。",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "ソースコード・ソフトウェア供給網"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "c4ae9c0bd337",
+          "title": "VERA: Verified Evidence Retrieval and Alignment for RAG-based Vulnerability Detection",
+          "summary": "arXiv:2612.36500v1 Announce Type: new \nAbstract: Large language models (LLMs) show promise for automated vulnerability detection, but Retrieval-Augmented Generation (RAG) detectors remain unreliable in deployment-oriented settings. The bottleneck is often an evidence mismatch rather than context quantity: existing pipelines retrieve entire functions or coarse code chunks by lexical overlap or generic code similarity, mixing vulnerability-determining statements with irrelevant logic. Such contexts may resemble queries without aiding decisions. We propose VERA (Verified Evidence Retrieval and Alignment), an evidence-aligned RAG framework for vulnerability detection. VERA (1) constructs a knowledge base of path-validated vulnerability evidence slices from vulnerable code, fixing patches, and program structure, (2) trains a retriever with classifier-conditioned soft usefulness labels to optimize retrieval for decision utility rather than generic code similarity, and (3) separates retriever learning from classifier adaptation through disjoint data roles and fresh classifier reconstruction to reduce confirmation bias and co-adaptation. On PrimeVul and the external SVEN dataset, VERA achieves the best F1 in the main comparison, reaching 0.8048 and 0.6946, respectively, and outperforming the strongest non-VERA baseline by 5.24 and 4.68 F1 points. On the DiverseVul held-out set, VERA reaches an F1 of 0.7059 with Qwen-7B, improving over adaptation without retrieval by 8.34 F1 points. In zero-shot RAG, VERA-Retriever improves PrimeVul precision by 25.75 percentage points and raises F1 from 0.4226 to 0.6590 over Vul-RAG. Ablation studies show that verified evidence construction, usefulness-aligned retrieval, and fresh classifier reconstruction provide complementary gains. Our results suggest vulnerability-oriented RAG should prioritize verifiable, decision-relevant historical evidence over larger, less targeted context.",
+          "url": "https://arxiv.org/abs/2612.36500",
+          "ai_score": 3,
+          "cdc_pre_score": 1,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "診断技術・評価"
+          ],
+          "engineering_topics": [
+            "診断性能の評価",
+            "評価基盤・データセット"
+          ],
+          "business_score": 12,
+          "source_region": "global",
+          "source_name": "arXiv cs.SE",
+          "source_tier": "C",
+          "published": "2026-12-23T14:00:00+09:00",
+          "title_ja": "VERA：RAGを用いた脆弱性検出のための検証済みエビデンス検索と整合フレームワーク",
+          "summary_ja": "LLMを用いたRAGによる脆弱性検出では、無関係なコードを含む粗い検索が精度のボトルネックとなっている。本研究では、脆弱性スライスを構築し有用性ラベルで学習した検索器を用いるフレームワーク「VERA」を提案した。PrimeVul等の評価で最高F1スコア0.8048を達成し、非VERAベースラインを上回る改善が確認された。",
+          "insight": "コード全体ではなく実行パスや修正差分に基づいた局所的なエビデンスのスライス化が、LLM支援診断の精度向上に寄与することが示されている。SASTツールとLLM連携において、入力コンテキストの量より質の検証が優先されるべき傾向がうかがえる。自社の静的解析パイプラインにおいて、無関係なコンテキストによるハルシネーションをどう低減できるかが問われる。",
+          "importance": "中",
+          "importance_reason": "LLMベースの脆弱性検出（SAST/ソースコード診断）におけるRAGの精度課題と有効な改善アプローチを定量的に実証しているため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "SAST",
+            "ソースコード診断",
+            "研究・論文"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "データ/AI"
+          ],
+          "related_keywords": [
+            "VERA",
+            "RAG",
+            "PrimeVul",
+            "DiverseVul",
+            "脆弱性検出"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "AI for Security",
+            "サービス企画"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "不明",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "SAST",
+              "ソースコード診断"
+            ],
+            "products": [
+              "Qwen-7B"
+            ],
+            "evidence": "論文による実験結果のみで、実環境への悪用や日本国内特有の記載はない。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "SAST診断支援ツールにRAGを導入する際、コンテキストの絞り込み機能の有無を検討課題とすることが考えられる。",
+            "source_evidence": "arXivの学術論文抄録であり、攻撃やインシデントに関する記述はない。",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "ソースコード・ソフトウェア供給網"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "969c94249187",
+          "title": "SRCode: Learning to Generate Secure Code via Token-Level Rewards",
+          "summary": "arXiv:2602.23407v2 Announce Type: replace-cross \nAbstract: Large language models (LLMs) have demonstrated strong capabilities in code generation, yet they remain prone to producing security vulnerabilities. Existing approaches commonly suffer from two key limitations: the scarcity of high-quality security data and coarse-grained reinforcement learning reward signals. To address these challenges, we propose Vul2Safe, a new secure code generation framework that leverages LLM self-reflection to construct high-confidence repair pairs from real-world vulnerabilities, and further generates diverse implicit prompts to build the PrimeVul+ dataset. Meanwhile, we introduce SRCode, a novel training framework that pioneers the use of token-level rewards in reinforcement learning for code security, which enables the model to continuously attend to and reinforce the critical fine-grained security patterns during training. Compared with traditional instance-level reward schemes, our approach allows for more precise optimization of local security implementations. Extensive experiments show that PrimeVul+ and SRCode substantially reduce the security vulnerabilities in generated code while improving overall code quality across multiple benchmarks.",
+          "url": "https://arxiv.org/abs/2602.23407",
+          "ai_score": 2,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "診断技術・評価"
+          ],
+          "engineering_topics": [
+            "生成コードの安全性評価",
+            "評価基盤・データセット"
+          ],
+          "business_score": 12,
+          "source_region": "global",
+          "source_name": "arXiv cs.SE",
+          "source_tier": "C",
+          "published": "2026-12-23T14:00:00+09:00",
+          "title_ja": "SRCode：トークンレベルの報酬を用いた強化学習によるセキュアコード生成",
+          "summary_ja": "コード生成LLMは脆弱なコードを出力しやすいという課題に対し、高品質データ不足と粗い報酬信号が原因として指摘されている。本研究は、自己内省で修復ペアを生成する「Vul2Safe」と、トークン単位の報酬を与える強化学習枠組み「SRCode」を提案した。実験により、コード品質を維持しつつ生成コード内の脆弱性を大幅に低減できることが示された。",
+          "insight": "インスタンス単位ではなくトークン単位での局所的なセキュリティパターンの強化学習が、安全な自動コード生成に有効であることが示唆されている。開発現場でのAIコードアシスタント導入において、セキュアコーディング規準をモデル学習へどう反映させるかの技術的示唆となる。自社のコード自動生成ツール導入において、出力コードに対するSAST検証の自動化がどの程度担保されているかを問う必要がある。",
+          "importance": "中",
+          "importance_reason": "AIによるコード生成が普及する中で、脆弱性の混入を防ぐセキュアコード生成の新しい強化学習手法を提示しているため。",
+          "tag_main_id": "ai_sec",
+          "tag_main_label": "AI×セキュリティ",
+          "tag_subs": [
+            "LLMセキュリティ",
+            "研究・論文",
+            "修正・緩和"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "データ/AI"
+          ],
+          "related_keywords": [
+            "SRCode",
+            "Vul2Safe",
+            "PrimeVul+",
+            "セキュアコード生成",
+            "強化学習"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "Security for AI",
+            "サービス企画"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "不明",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ソースコード診断"
+            ],
+            "products": [
+              "不明"
+            ],
+            "evidence": "学術論文であり、日本市場や実際の悪用に関する言及はない。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "開発者向けAI支援ツールの診断や設定見直しにおいて、セキュアな生成モデルの選択や後段でのSAST実施プロセスの検討が挙げられる。",
+            "source_evidence": "arXiv論文による提案手法と評価の報告であり、攻撃インシデントの報告ではない。",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "ソースコード・ソフトウェア供給網"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "48bee9f05b40",
+          "title": "The Bourne Identity: Provenance-Aware Vulnerability Analysis for Python Applications",
+          "summary": "arXiv:2603.18693v4 Announce Type: replace-cross \nAbstract: Python packages often bundle third-party native libraries (e.g., OpenSSL), a practice known as vendoring that creates hidden dependencies invisible to package managers. A vendored library may be copied from an OS distribution package or compiled from upstream source. Identifying Python packages affected by vulnerabilities in these libraries is challenging: scanners often ignore vendored code, causing false negatives, or overlook its origin, causing false positives when OS distributions have backported fixes.\n  Accurate cross-ecosystem vulnerability analysis requires the exact provenance of each vendored binary: its upstream project and version, and either the specific OS package and version or the exact upstream release. We recover provenance deterministically using two observations. For binaries copied from OS packages, Python packaging tools rewrite metadata but leave executable code unchanged. We hash this code and match it against historical OS package artifacts. For libraries built from source, versions are often exposed through callable interfaces. We generate per-library dynamic analysis rules to read these versions directly from binaries.\n  Across 1,878 Python packages with vendored native libraries, we resolve exact provenance in 73.4% of cases overall and 94.9% of cases where the library has at least one CVE. Our method outperforms provenance-unaware approaches at determining whether vendored libraries are affected by known CVEs. We also combine it with Python and binary call graph generators to conduct the first cross-ecosystem reachability analysis of vulnerabilities in Python-vendored libraries. Analyzing the latest versions of the top 100,000 Python packages against 10 CVEs in native libraries, we find 39 directly vulnerable packages (over 47 million monthly downloads) and 312 transitively affected packages. We disclosed all findings to maintainers; 54 have been fixed.",
+          "url": "https://arxiv.org/abs/2603.18693",
+          "ai_score": 1,
+          "cdc_pre_score": 1,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "診断技術・評価"
+          ],
+          "engineering_topics": [
+            "診断性能の評価"
+          ],
+          "business_score": 11,
+          "source_region": "global",
+          "source_name": "arXiv cs.SE",
+          "source_tier": "C",
+          "published": "2026-12-23T14:00:00+09:00",
+          "title_ja": "Pythonアプリにおける同梱ネイティブライブラリの来歴追跡に基づく脆弱性分析手法",
+          "summary_ja": "PythonパッケージにC言語等のネイティブライブラリを直接同梱するvendoringは、パッケージマネージャから不可視な依存関係を生む。本研究はバイナリのハッシュ照合や動的呼出解析を用いて正確な来歴を特定し、既知CVEの影響有無を判定する手法を開発した。上位10万パッケージの調査ではネイティブライブラリ由来の10件のCVEに対し、39の直接脆弱なパッケージと312の間接的影響パッケージが特定された。",
+          "insight": "SCAツールがPythonパッケージ内のネイティブバイナリを見落とし、重大な誤検知・検知漏れを生んでいる実態が示されている。バイナリとPythonコードの到達可能性解析を組み合わせる手法は、今後のサプライチェーン診断の精度向上に重要となる。自社開発や利用ライブラリにおいて、 vendored された隠れた依存関係を可視化できているかを検証するべきである。",
+          "importance": "高",
+          "importance_reason": "Pythonエコシステムにおける隠れた脆弱性（vendoring）とSCAスキャナの盲点を実証し、広範な影響（月間4700万ダウンロード）を特定したため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "SCA",
+            "CVE",
+            "サプライチェーン攻撃"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "Python",
+            "Vendoring",
+            "SCA",
+            "OpenSSL",
+            "Provenance"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "MDR/MSSP設計"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "SCA",
+              "ソースコード診断"
+            ],
+            "products": [
+              "Python",
+              "OpenSSL"
+            ],
+            "evidence": "上位10万のPythonパッケージを調査し、メンテナへの開示により54件が修正された旨が記載されている。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "Pythonパッケージ内にネイティブバイナリ（vendored libraries）が含まれていること。",
+            "test_scenario": "SCA診断において、メタデータだけでなくバイナリハッシュ照合や呼出インターフェース経由のバージョン取得を行うシナリオが考えられる。",
+            "human_validation": "SCA検知結果がOSディストリビューションのバックポート修正済みバイナリによる誤検知でないか、手動での来歴確認が必要。",
+            "service_implication": "SCA診断サービスにおいて、Pythonパッケージ内に隠蔽されたC/C++系ネイティブライブラリの検知漏れリスクを留意点として顧客に提示することが考えられる。",
+            "source_evidence": "arXiv論文において上位10万Pythonパッケージ中の39直接脆弱パッケージ、312間接影響パッケージを特定した実証結果に基づく。",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "ソースコード・ソフトウェア供給網"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "607d65fdb9fd",
+          "title": "GROWIにおける情報漏えいの脆弱性",
+          "summary": "株式会社GROWIが提供するGROWIには、情報漏えいの脆弱性が存在します。",
+          "url": "https://jvn.jp/jp/JVN29322985/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 9,
+          "source_region": "JP",
+          "source_name": "JVN",
+          "source_tier": "A",
+          "published": "2026-12-23T14:00:00+09:00",
+          "title_ja": "GROWIにおける情報漏えいの脆弱性",
+          "summary_ja": "株式会社GROWIが提供する情報共有ツールGROWIにおいて脆弱性が公表されました。本脆弱性により、情報漏えいが発生するリスクが存在します。影響を受けるバージョンの詳細や修正対応についてはJVN等の公開情報に基づく確認が求められます。",
+          "insight": "ナレッジ共有ツールにおける情報漏えいリスクは社内情報の露出に直結します。ソースコード診断やWeb/API診断において適切なアクセス制御や情報返却スコープが検証されていたか、自社環境での露出範囲の確認が重要となります。認証・認可制御の再検証プロセスをどのように標準化するかが問われます。",
+          "importance": "中",
+          "importance_reason": "国内組織でも利用される情報共有ツールにおける情報漏えいリスクのため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "CVE",
+            "修正・緩和"
+          ],
+          "affected_layers": [
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "GROWI",
+            "JVN",
+            "情報漏えい",
+            "ナレッジ共有"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "Exposure管理",
+            "顧客課題"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "直接関連",
+            "exploitation": "不明",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "不明"
+            ],
+            "products": [
+              "GROWI"
+            ],
+            "evidence": "株式会社GROWIが提供するGROWIには、情報漏えいの脆弱性が存在します。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "情報漏えい",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "GROWI利用環境において意図しないデータ漏えいが発生する可能性があり、設定および修正パッチ適用の確認が必要となる可能性がある。",
+            "source_evidence": "株式会社GROWIが提供するGROWIには、情報漏えいの脆弱性が存在します。",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "Web・API"
+            ],
+            "attack_methods": [],
+            "weaknesses": [
+              "情報漏えい"
+            ],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "f6962b46cebc",
+          "title": "キーエンス製Safety Device ConfiguratorにおけるXML外部エンティティ参照（XXE）の不適切な制限の脆弱性",
+          "summary": "株式会社キーエンスが提供するSafety Device Configuratorには、XML外部エンティティ参照（XXE）の不適切な制限の脆弱性が存在します。",
+          "url": "https://jvn.jp/vu/JVNVU92853521/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 6,
+          "source_region": "JP",
+          "source_name": "JVN",
+          "source_tier": "A",
+          "published": "2026-12-23T13:00:00+09:00",
+          "title_ja": "キーエンス製Safety Device ConfiguratorにおけるXXEの脆弱性",
+          "summary_ja": "株式会社キーエンスが提供するSafety Device Configuratorにおいて脆弱性が報告されました。XML外部エンティティ参照（XXE）の不適切な制限が存在することが確認されています。攻撃者により悪意あるXMLファイルが処理された場合、システム内部の機微情報の読み取り等の影響が生じる懸念があります。",
+          "insight": "制御・安全機器の設定ツールのファイル解析処理におけるXXEは、クライアント端末やOT設定環境における脅威となります。DASTやSASTにおいてXMLパーサーのセキュア設定（外部エンティティ無効化等）が検証されているかのチェックが肝要です。産業用ソフトウェアのサプライチェーンセキュリティ確保の観点が求められます。",
+          "importance": "中",
+          "importance_reason": "産業機器・安全装置設定ソフトウェアにおけるXXE脆弱性であり、機微情報漏えい等につながる可能性があるため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "CVE",
+            "修正・緩和"
+          ],
+          "affected_layers": [
+            "デバイス/エッジ",
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "キーエンス",
+            "Safety Device Configurator",
+            "XXE",
+            "JVNVU"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "Exposure管理"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "直接関連",
+            "exploitation": "不明",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ソースコード診断"
+            ],
+            "products": [
+              "Safety Device Configurator"
+            ],
+            "evidence": "株式会社キーエンスが提供するSafety Device Configuratorには、XML外部エンティティ参照（XXE）の不適切な制限の脆弱性が存在します。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "悪意ある外部エンティティ定義を含むXML設定ファイルの読み込み処理を検証するシナリオが考えられる。",
+            "human_validation": "不明",
+            "service_implication": "当該コンフィグレータを利用する端末において、不正なXMLファイルを開くことによる影響の有無を検証する必要性が検討課題となる。",
+            "source_evidence": "Safety Device Configuratorには、XML外部エンティティ参照（XXE）の不適切な制限の脆弱性が存在します。",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "デバイス・エンドポイント"
+            ],
+            "attack_methods": [],
+            "weaknesses": [
+              "XML外部エンティティ参照（XXE）の不適切な制限"
+            ],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "1c037bb42840",
+          "title": "EC-CUBE 3系における代替パスまたはチャネルを使用した認証回避の脆弱性",
+          "summary": "株式会社イーシーキューブが提供するEC-CUBE 3系には、代替パスまたはチャネルを使用した認証回避の脆弱性が存在します。",
+          "url": "https://jvn.jp/jp/JVN03446866/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 6,
+          "source_region": "JP",
+          "source_name": "JVN",
+          "source_tier": "A",
+          "published": "2026-12-23T12:00:15+09:00",
+          "title_ja": "EC-CUBE 3系における認証回避の脆弱性",
+          "summary_ja": "株式会社イーシーキューブが提供するEC-CUBE 3系に深刻な脆弱性が公表されました。代替パスまたはチャネルを使用した認証回避の不備が確認されています。本脆弱性が悪用された場合、管理者等の認証プロセスを回避されて不正アクセスを受けるリスクがあります。",
+          "insight": "ECサイト基盤における認証回避は、個人情報窃取や不正注文などの深刻なインシデントに直結しやすい脆弱性です。Webアプリケーション診断やペネトレーションテストにおいて、正規フロー以外のアクセス制御バイパス検証が有効であったか確認する必要があります。古いバージョン（3系）の保守・移行体制のあり方も問われます。",
+          "importance": "高",
+          "importance_reason": "国内ECサイトで広く使われるプラットフォームにおける認証回避の脆弱性であり、悪用時の影響が大きいため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "認証バイパス",
+            "CVE",
+            "修正・緩和"
+          ],
+          "affected_layers": [
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "EC-CUBE",
+            "認証回避",
+            "JVN",
+            "ECサイト"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "顧客課題"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "直接関連",
+            "exploitation": "不明",
+            "urgency": "緊急",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "EC-CUBE 3系"
+            ],
+            "evidence": "株式会社イーシーキューブが提供するEC-CUBE 3系には、代替パスまたはチャネルを使用した認証回避の脆弱性が存在します。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "認証回避",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "代替パスやチャネルを経由したリクエストによって認証制御をバイパス可能か検証するシナリオが考えられる。",
+            "human_validation": "不明",
+            "service_implication": "EC-CUBE 3系稼働サイトにおけるアクセス制御検証および緊急のパッチ適用・移行対応が求められる可能性がある。",
+            "source_evidence": "EC-CUBE 3系には、代替パスまたはチャネルを使用した認証回避の脆弱性が存在します。",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "Web・API",
+              "認証・ID"
+            ],
+            "attack_methods": [],
+            "weaknesses": [
+              "代替パスまたはチャネルを使用した認証回避"
+            ],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "7bc19fcf50e5",
+          "title": "Weekly Report: Google Chromeに複数の脆弱性",
+          "summary": "Google Chromeに複数の脆弱性",
+          "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#1",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 6,
+          "source_region": "JP",
+          "source_name": "JPCERT/CC",
+          "source_tier": "A",
+          "published": "2026-12-23T09:10:00+09:00",
+          "title_ja": "Google Chromeにおける複数の脆弱性",
+          "summary_ja": "JPCERT/CCのWeekly Reportにおいて、Google Chromeに複数の脆弱性が存在することが報告された。記事抜粋には脆弱性の詳細な種別やCVE番号、影響を受けるバージョンは明示されていない。利用者は公式情報を確認し、更新プログラムの適用等の対応を検討することが求められる。",
+          "insight": "クライアント側ブラウザの脆弱性は端末侵害の典型的な侵入口となる。診断や脆弱性管理の観点では、外部からの攻撃シナリオにおいてブラウザ更新状態の管理が重要となるが、本情報のみでは詳細な影響度を評価できない。管理者は最新リリースノートと自組織の端末展開状況を照合する必要があるか確認が求められる。",
+          "importance": "中",
+          "importance_reason": "Google Chromeは広く利用されているブラウザであり、脆弱性の影響範囲が広い可能性があるため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "CVE",
+            "修正・緩和"
+          ],
+          "affected_layers": [
+            "デバイス/エッジ",
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "Google Chrome",
+            "ブラウザ",
+            "JPCERT/CC",
+            "Weekly Report"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "Exposure管理"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "不明",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "不明"
+            ],
+            "products": [
+              "Google Chrome"
+            ],
+            "evidence": "Google Chromeに複数の脆弱性とのみ記載"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "ブラウザのバージョン確認および更新適用の管理手順の確認を検討。",
+            "source_evidence": "抜粋にはGoogle Chromeに複数の脆弱性と記載",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "デバイス・エンドポイント"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "9d8e999e0c41",
+          "title": "Weekly Report: 複数のSonicWall製品に脆弱性",
+          "summary": "複数のSonicWall製品に脆弱性",
+          "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#2",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 6,
+          "source_region": "JP",
+          "source_name": "JPCERT/CC",
+          "source_tier": "A",
+          "published": "2026-12-23T09:10:00+09:00",
+          "title_ja": "複数のSonicWall製品における脆弱性",
+          "summary_ja": "JPCERT/CCのWeekly Reportにて、複数のSonicWall製品に脆弱性が存在することが報じられた。具体的な製品モデル、CVE識別子、悪用の有無などの詳細は抜粋に含まれていない。ネットワーク境界やセキュリティアプライアンスに影響する可能性があるため、一次情報の確認が推奨される。",
+          "insight": "ネットワーク境界製品の脆弱性は、外部からの侵入経路として標的になりやすい。ペネトレーションテストや外部資産診断においては、該当アプライアンスの露出状況と修正適用状況の把握が論点となる。管理者は自社ネットワーク内のSonicWall機器の特定と影響調査を行う体制があるかを問う必要がある。",
+          "importance": "中",
+          "importance_reason": "境界防御機器における脆弱性は組織全体への不正侵入リスクに繋がる懸念があるため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "CVE",
+            "パッチ未適用"
+          ],
+          "affected_layers": [
+            "ネットワーク",
+            "クラウド/サーバー"
+          ],
+          "related_keywords": [
+            "SonicWall",
+            "アプライアンス",
+            "JPCERT/CC",
+            "Weekly Report"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "SOC運用変化"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "不明",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "SonicWall製品"
+            ],
+            "evidence": "複数のSonicWall製品に脆弱性とのみ記載"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "外部公開されている該当アプライアンスの有無およびバージョンの特定を検討。",
+            "source_evidence": "抜粋には複数のSonicWall製品に脆弱性と記載",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "インフラ・ネットワーク"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "e78bb5a6e878",
+          "title": "Weekly Report: ServiceNow AI Platformに複数の脆弱性",
+          "summary": "ServiceNow AI Platformに複数の脆弱性",
+          "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#3",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 6,
+          "source_region": "JP",
+          "source_name": "JPCERT/CC",
+          "source_tier": "A",
+          "published": "2026-12-23T09:10:00+09:00",
+          "title_ja": "ServiceNow AI Platformにおける複数の脆弱性",
+          "summary_ja": "JPCERT/CCのWeekly Reportにより、ServiceNow AI Platformに複数の脆弱性が報告された。記事抜粋には脆弱性の具体的な分類や悪用事例、対象コンポーネントは記述されていない。クラウド基盤やAI機能に関連するシステムのため、ベンダーのアドバイザリに基づいた確認が必要である。",
+          "insight": "AI機能を組み込んだプラットフォームにおける脆弱性は、データアクセス権限やAPI連携の観点で精査が求められる。診断業務においては、AI機能特有の認可制御や基盤連携の安全性をどのように検証するかが課題となる。クラウドおよびAI基盤の利用部門とセキュリティ担当が連携してアドバイザリを確認できるかが論点となる。",
+          "importance": "中",
+          "importance_reason": "エンタープライズITで広く使用されるServiceNowのAIプラットフォームに関するセキュリティ情報であるため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "CVE",
+            "修正・緩和"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "データ/AI"
+          ],
+          "related_keywords": [
+            "ServiceNow",
+            "AI Platform",
+            "JPCERT/CC",
+            "Weekly Report"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Security for AI",
+            "Exposure管理"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "不明",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "API診断"
+            ],
+            "products": [
+              "ServiceNow AI Platform"
+            ],
+            "evidence": "ServiceNow AI Platformに複数の脆弱性とのみ記載"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "プラットフォーム側のパッチ適用状況およびAI連携設定の確認を検討。",
+            "source_evidence": "抜粋にはServiceNow AI Platformに複数の脆弱性と記載",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "クラウド・コンテナ",
+              "データ・AI・AIエージェント"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "8101e8a57539",
+          "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+          "summary": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities. [...]",
+          "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+          "ai_score": 3,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "AIエージェント"
+          ],
+          "engineering_topics": [],
+          "business_score": 6,
+          "source_region": "global",
+          "source_name": "Bleeping Computer",
+          "source_tier": "B",
+          "published": "2026-12-24T00:00:10+09:00",
+          "title_ja": "Eclypsiumが警告、ネットワーク機器の脆弱性悪用とAI活用攻撃の拡大",
+          "summary_ja": "Eclypsiumの12月のInfraTrustレポートは、Fortinet、F5、Cisco、Palo Alto Networksなどのネットワーク機器を標的とした攻撃への注意を喚起した。脅威アクターが脆弱性の悪用にAIエージェントを活用するケースが増加しているという。境界防御を担うアプライアンス機器への侵入リスクが高まっている。",
+          "insight": "ネットワークアプライアンスへの侵入経路として脆弱性悪用が継続しており、攻撃プロセスへのAIエージェント導入が観測されている。外部露出機器のインベントリ管理と迅速なパッチ適用プロセスの見直しが急務である。攻撃側の自動化に対抗するため、診断自動化や継続的ペネトレーションテストをどう組み込むかが設計上の論点となる。",
+          "importance": "高",
+          "importance_reason": "主要ベンダーのネットワーク機器を標的とした脆弱性悪用およびAIエージェントによる攻撃自動化の動向が報告されているため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "パッチ未適用",
+            "エクスプロイト",
+            "Exposure管理"
+          ],
+          "affected_layers": [
+            "ネットワーク",
+            "クラウド/サーバー",
+            "データ/AI"
+          ],
+          "related_keywords": [
+            "Eclypsium",
+            "InfraTrust",
+            "Fortinet",
+            "Cisco",
+            "Palo Alto Networks"
+          ],
+          "cdc_relevance": 3,
+          "cdc_context": [
+            "Exposure管理",
+            "SOC運用変化",
+            "MDR/MSSP設計"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用確認あり",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ブラックボックス診断",
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "Fortinet",
+              "F5",
+              "Cisco",
+              "Palo Alto Networks"
+            ],
+            "evidence": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities."
+          },
+          "attack": {
+            "initial_access": "ネットワーク機器の脆弱性悪用",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "外部境界アプライアンスに対する既知脆弱性の検出および外部露出設定の確認シナリオを検討する。",
+            "human_validation": "不明",
+            "service_implication": "AIツールを用いた攻撃の高度化に対応するため、動的診断やペネトレーションテストの頻度・シナリオ強化を検討する必要がある。",
+            "source_evidence": "attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities",
+            "evidence_status": "悪用確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "インフラ・ネットワーク"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "c08818ed0290",
+          "title": "Game marketplace itch.io discloses data breach affecting early users",
+          "summary": "Indie game marketplace itch.io disclosed a data breach after hackers stole information on accounts registered before April 2015 and website source code from an older server. [...]",
+          "url": "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "診断サービス",
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 6,
+          "source_region": "global",
+          "source_name": "Bleeping Computer",
+          "source_tier": "B",
+          "published": "2026-12-23T22:54:39+09:00",
+          "title_ja": "ゲーム配信プラットフォームitch.ioでデータ侵害、旧サーバーからソースコードや初期ユーザー情報が漏洩",
+          "summary_ja": "インディーズゲーム配信市場のitch.ioは、不正アクセスによるデータ侵害が発生したことを公表した。攻撃者は旧式サーバーから2015年4月以前に登録されたアカウント情報とウェブサイトのソースコードを窃取した。過去のレガシー環境が攻撃対象となった形である。",
+          "insight": "運用から外れかけた古いサーバー資産の管理不備がソースコード流出や個人情報侵害に直結した事例である。ソースコード流出は二次被害としてのゼロデイ脆弱性探索につながる懸念があり、SASTやシークレット検出の実施履歴が問われる。廃止予定資産の棚卸しとアクセス制御の監査プロセスが機能しているかを再点検する必要がある。",
+          "importance": "中",
+          "importance_reason": "レガシーサーバー経由でのソースコード流出およびアカウント情報侵害が確認されたインシデントであるため。",
+          "tag_main_id": "incident",
+          "tag_main_label": "インシデント",
+          "tag_subs": [
+            "データ侵害",
+            "情報漏洩",
+            "個人情報流出"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "itch.io",
+            "データ侵害",
+            "ソースコード流出",
+            "レガシーサーバー"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "Exposure管理",
+            "顧客課題"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用確認あり",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ソースコード診断",
+              "SAST"
+            ],
+            "products": [
+              "itch.io"
+            ],
+            "evidence": "itch.io disclosed a data breach after hackers stole information on accounts registered before April 2015 and website source code from an older server."
+          },
+          "attack": {
+            "initial_access": "古いサーバーへの不正アクセス",
+            "observed_impact": "2015年4月以前の登録アカウント情報およびウェブサイトソースコードの窃取",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "稼働中のレガシーサーバーおよび外部公開された旧環境に対する資産検出およびアクセス制御の評価シナリオを検討する。",
+            "human_validation": "不明",
+            "service_implication": "ソースコード流出後の潜在的な脆弱性悪用に備えたソースコード診断および静的解析（SAST）の強化を検討する。",
+            "source_evidence": "hackers stole information on accounts registered before April 2015 and website source code from an older server.",
+            "evidence_status": "実被害確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "ソースコード・ソフトウェア供給網"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "cebdafc18f96",
+          "title": "複数システムが侵害、個人情報流出 - ユナイテッドアローズ",
+          "summary": "アパレル事業を展開するユナイテッドアローズは、業務システムが外部より侵害され、顧客の個人情報が流出したことを明らかにした。",
+          "url": "https://www.security-next.com/194600",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 5,
+          "source_region": "JP",
+          "source_name": "Security NEXT",
+          "source_tier": "B",
+          "published": "2026-12-23T23:12:29+09:00",
+          "title_ja": "ユナイテッドアローズで複数システム侵害、顧客個人情報流出が発生",
+          "summary_ja": "アパレル大手のユナイテッドアローズは、同社の業務システムが外部からの侵害を受けたことを発表した。このインシデントにより、複数システムへの不正アクセスと顧客の個人情報の流出が確認された。被害範囲や具体的な侵害手口の詳細調査が進められている。",
+          "insight": "国内大手小売企業における複数システムの侵害事案であり、境界突破後の横展開や権限昇格が発生した可能性が推測される。外部公開資産の脆弱性診断だけでなく、内部ネットワークのペネトレーションテストや特権ID管理の重要性を再認識させる。組織内でのインシデント検知・初動対応体制の実効性が問われる。",
+          "importance": "高",
+          "importance_reason": "国内大手アパレル企業における複数システムの侵害と個人情報流出が公表されたため。",
+          "tag_main_id": "incident",
+          "tag_main_label": "インシデント",
+          "tag_subs": [
+            "データ侵害",
+            "個人情報流出",
+            "情報漏洩"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "ガバナンス/規制"
+          ],
+          "related_keywords": [
+            "ユナイテッドアローズ",
+            "個人情報流出",
+            "業務システム侵害",
+            "不正アクセス"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "CISO報告",
+            "SOC運用変化",
+            "顧客課題"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "直接関連",
+            "exploitation": "悪用確認あり",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ペネトレーションテスト",
+              "ブラックボックス診断"
+            ],
+            "products": [
+              "ユナイテッドアローズ 業務システム"
+            ],
+            "evidence": "アパレル事業を展開するユナイテッドアローズは、業務システムが外部より侵害され、顧客の個人情報が流出したことを明らかにした。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "業務システム侵害、複数システムへの侵入、顧客個人情報の流出",
+            "japan_observation": "ユナイテッドアローズの業務システム侵害および個人情報流出が日本国内で公表された。",
+            "assessment_preconditions": "不明",
+            "test_scenario": "外部公開システムから内部業務システムへの横展開経路やアクセス権限の堅牢性を検証するペネトレーションテストシナリオを検討する。",
+            "human_validation": "不明",
+            "service_implication": "インシデント後のフォレンジック支援や再発防止に向けた内部侵入対策評価の需要拡大が考えられる。",
+            "source_evidence": "業務システムが外部より侵害され、顧客の個人情報が流出した",
+            "evidence_status": "実被害確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "インフラ・ネットワーク"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        }
+      ],
+      "today_implication": "【本日の要点】\n・エージェント型LLM脆弱性検出におけるプロンプト戦略と信頼度フィルタリングの実証研究: AIエージェントを活用した脆弱性診断ツールやSAST拡張を検討する際、プロンプトの過度なチューニングやモデルの自己評価による信頼度依存を避け、具体的証拠に基づく検証メカニズムを組み込むことが極めて重要である。診断結果の精度向上とコストのバランスをどのように取るべきか設計上の見直しが求められる。\n・LLMとプログラム解析を組み合わせたDeFiにおける価格操作検出フレームワークPMDetector: 静的解析とLLM推論を組み合わせることで、従来の静的解析では捉えきれない複雑なロジックや経済的文脈に基づく脆弱性を効率的に検出できる可能性を示している。スマートコントラクト診断やWeb3領域のセキュリティレビューにおいて、ハイブリッドアプローチの有効性と導入メリットを評価する好個の事例である。\n・コード行の間に潜む情報：セキュリティ分析における自己承認された技術的負債の活用について: 静的解析ツール単体では検知しにくい動的・文脈依存の脆弱性や背景にある意図を補うため、コードコメントや技術的負債（SATD）の情報を解析プロセスに統合することは実務上非常に有益である。SASTの運用やレビューにおいて、コメント解析を組み合わせた誤検知の削減や優先度付けの高度化を検討すべきである。"
+    },
     {
       "date": "2026-12-23",
       "articles": [
