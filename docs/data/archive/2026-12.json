@@ -2,6 +2,1260 @@
   "month": "2026-12",
   "articles": [
     {
+      "id": "ac3a79c4e983",
+      "title": "Triangulating SAST False Positives and Rule Defects through Semantic Consistency Checking",
+      "summary": "arXiv:2612.40696v1 Announce Type: new \nAbstract: False positives are the dominant barrier to the adoption of Static Application Security Testing (SAST). Most warning-confirmation methods judge the flagged code in isolation, which entangles two questions at different scopes: whether this warning is false, and whether its rule is well-designed. Disentangling them lets a method explain why a warning fires and surface the rule defects behind systematic false positives.\n  We recast SAST warning confirmation as structured semantic triangulation via the Semantic Consistency Triangle, which confirms a warning by diagnosing why it fired. The triangle decomposes confirmation into three independently checkable edges (Intent-Mechanism, Mechanism-Observation, Intent-Observation) at two scopes, where two edges judge the warning and one judges the rule. A single pass thus yields two complementary outputs: a per-warning decision that filters false positives, and a rule-level report that pinpoints the design flaw behind systematic ones for upstream repair. We instantiate it in TriGuard, an agentic prototype that extracts rule context and constructs code observations on demand, requiring no labeled data. On the OWASP Benchmark, TriGuard lifts CodeQL's precision from 72.71% to 100% at 98.80% recall, raising F1 from 84.20% to 99.40%; on 11 C/C++ projects it reduces 1,211 Infer warnings to 92 and 259 Cppcheck warnings to 50, surfacing a previously-unknown heap out-of-bounds read; and across real-world projects it reports 13 vulnerabilities (9 acknowledged by maintainers, 7 fixed, including 3 CVEs) and 13 rule defects across four SAST tools (9 merged upstream).",
+      "url": "https://arxiv.org/abs/2612.40696",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "診断サービス",
+        "AIエージェント",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価",
+        "評価基盤・データセット"
+      ],
+      "business_score": 20,
+      "source_region": "global",
+      "source_name": "arXiv cs.SE",
+      "source_tier": "C",
+      "published": "2026-12-25T14:00:00+09:00",
+      "title_ja": "意味論的一貫性検証によりSASTの誤検知とルール欠陥を特定するアプローチ",
+      "summary_ja": "SAST導入における最大の課題である誤検知を解消するため、意味論的一貫性の三角測量を用いて警告とルールの欠陥を切り分ける研究が発表されました。プロトタイプ「TriGuard」はエージェント的にコンテキストを抽出し、ラベル付きデータ不要で検証を実行します。OWASP BenchmarkにおいてCodeQLの適合率を72.71%から100%（再現率98.80%）へ向上させ、実プロジェクトで13件の脆弱性と4ツールにわたる13件のルール欠陥を特定しました。",
+      "insight": "SASTトリアージにおける誤検知除外と上流の検出ルール自体の欠陥フィードバックを同時に行う設計は、診断運用の自動化に資する可能性があります。ルール不備による系統的誤検知をAIエージェントが削減できる場合、実務でのトリアージコストはどこまで削減可能でしょうか。",
+      "importance": "中",
+      "importance_reason": "SASTの最大課題である誤検知の削減とツールルール改善をエージェント的アプローチで高精度に実証した研究であるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "SAST",
+        "ソースコード診断",
+        "研究・論文"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "TriGuard",
+        "CodeQL",
+        "OWASP Benchmark",
+        "SAST",
+        "誤検知削減"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "AI for Security",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ソースコード診断"
+        ],
+        "products": [
+          "CodeQL",
+          "Infer",
+          "Cppcheck"
+        ],
+        "evidence": "arXiv cs.SEの研究論文であり、OWASP Benchmarkやオープンソースプロジェクトを対象に評価を実施している。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "SAST診断結果の自動トリアージおよびカスタムルールの精度検証サービスへの適用可能性を検討する課題がある。",
+        "source_evidence": "arXiv論文による学術研究。実攻撃やインシデントに関する記述はなく、OWASP BenchmarkやC/C++プロジェクトでの検証。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "ヒープ境界外読み取り"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "6fc69bc68cdd",
+      "title": "Androidアプリ「JPKI利用者ソフト」における入力リストによる制限が不十分な脆弱性",
+      "summary": "地方公共団体情報システム機構が提供するAndroidアプリ「JPKI利用者ソフト」には、入力リストによる制限が不十分な脆弱性が存在します。",
+      "url": "https://jvn.jp/jp/JVN42431444/",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": false,
+      "operations_focus": true,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-25T12:00:00+09:00",
+      "title_ja": "Androidアプリ「JPKI利用者ソフト」における入力リストによる制限不十分の脆弱性",
+      "summary_ja": "地方公共団体情報システム機構（J-LIS）が提供するAndroidアプリ「JPKI利用者ソフト」に脆弱性が確認されました。本脆弱性は入力リストによる制限が不十分であることに起因するものです。JVNにより注意喚起が公開されています。",
+      "insight": "公的認証を扱う基盤アプリの不備であるため、モバイルアプリ診断における入力検証や意図しないインテント処理の網羅的検証が求められます。入力リスト制限の不備が他の連携機能や認証フローに与える影響の有無を検証シナリオに組み込むことが推奨されます。",
+      "importance": "高",
+      "importance_reason": "国内のマイナンバー公的個人認証に関連する重要アプリにおける脆弱性公開のため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "JPKI利用者ソフト",
+        "J-LIS",
+        "Android",
+        "JVN",
+        "入力リスト制限"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "顧客課題",
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "モバイル診断"
+        ],
+        "products": [
+          "JPKI利用者ソフト（Android）"
+        ],
+        "evidence": "地方公共団体情報システム機構が提供するAndroidアプリ「JPKI利用者ソフト」に関するJVN公表記事。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "JVNにて注意喚起が公開されている。",
+        "assessment_preconditions": "該当Androidアプリの導入環境。",
+        "test_scenario": "アプリが受け付ける外部入力やリスト処理に対して不正な入力値を渡し挙動を確認する検証。",
+        "human_validation": "不正入力時の例外処理や制限不備の挙動確認が必要。",
+        "service_implication": "モバイルアプリ診断において入力制限ロジックの不備を検出するテストケースの確認が考えられる。",
+        "source_evidence": "JVN42431444に「入力リストによる制限が不十分な脆弱性」と明記。",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "デバイス・エンドポイント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "入力リストによる制限不十分"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "bcf55278dee5",
+      "title": "Sleipnir Mobile for iPhone / iPadのユーザーインターフェースにおいて偽のアドレスバーなどが表示される脆弱性",
+      "summary": "フェンリル株式会社が提供するSleipnir Mobile for iPhone / iPadには、ユーザーインターフェースにおいて偽のアドレスバーなどを表示される脆弱性が存在します。",
+      "url": "https://jvn.jp/vu/JVNVU92356658/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "JP",
+      "source_name": "JVN",
+      "source_tier": "A",
+      "published": "2026-12-25T10:00:00+09:00",
+      "title_ja": "Sleipnir Mobile for iPhone / iPadにおけるアドレスバー偽装の脆弱性",
+      "summary_ja": "フェンリル株式会社が提供する「Sleipnir Mobile for iPhone / iPad」にUI関連の脆弱性が存在します。悪用された場合、ユーザーインターフェースにおいて偽のアドレスバーなどが表示される可能性があります。JVNにより脆弱性情報が公開されています。",
+      "insight": "UIスプーフィングはフィッシング攻撃の足がかりとなるため、ブラウザやWebViewを組み込むアプリの診断ではアドレスバーなどの重要UIの保護状態の評価が不可欠です。動的遷移時や特定イベント発生時にUIの改ざんや偽装が可能かどうかの検証が必要とされます。",
+      "importance": "中",
+      "importance_reason": "国内で利用されるWebブラウザアプリにおけるUI偽装・なりすましリスクにつながる脆弱性であるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "Sleipnir Mobile",
+        "フェンリル",
+        "iOS",
+        "UIスプーフィング",
+        "JVN"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "モバイル診断"
+        ],
+        "products": [
+          "Sleipnir Mobile for iPhone / iPad"
+        ],
+        "evidence": "フェンリル株式会社が提供するSleipnir Mobile for iPhone / iPadに関するJVN公表記事。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "偽のアドレスバーなどが表示される可能性。",
+        "japan_observation": "JVNにて注意喚起が公開されている。",
+        "assessment_preconditions": "該当アプリのインストール端末および細工されたコンテンツへのアクセス。",
+        "test_scenario": "特定のWebページやスクリプトを用いてアプリ固有のUI表示処理を妨害し、偽装バーを表示させる検証。",
+        "human_validation": "偽装されたUI要素の視認性およびユーザー欺瞞の可能性を確認。",
+        "service_implication": "モバイルWebブラウザ診断におけるUI制御やフィッシング耐性評価のシナリオ整備が検討課題となる。",
+        "source_evidence": "JVNVU92356658に「ユーザーインターフェースにおいて偽のアドレスバーなどを表示される脆弱性」と記載。",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "デバイス・エンドポイント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "UI偽装（アドレスバー偽装）"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "13ea68e4ed45",
+      "title": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
+      "summary": "<p>Other noteworthy stories that might have slipped under the radar: USPS cyber incident, Chinese espionage targets The Intercept, MOTT.ADB botnet targets Android devices.</p>\n<p>The post <a href=\"https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/\">In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
+      "url": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
+      "ai_score": 1,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": true,
+      "business_topics": [
+        "脆弱性管理",
+        "政策・地政学"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "SecurityWeek",
+      "source_tier": "B",
+      "published": "2026-12-25T21:33:46+09:00",
+      "title_ja": "週次セキュリティ動向：未修正のWindows SMB脆弱性、エネルギー企業侵害、Androidボットネットなど",
+      "summary_ja": "SecurityWeekによる複数のサイバー脅威ニュースのまとめ記事です。未修正のWindows SMB脆弱性の報告やポーランドのエネルギー企業へのハッキング、USPSのインシデント、Androidを標的とするMOTT.ADBボットネットなどの事象を取り上げています。詳細な技術背景は記事抜粋からは不明ですが、OSの基盤機能やインフラ、モバイル端末など多様な層での脅威が示されています。",
+      "insight": "Windows SMBの未修正脆弱性は露出管理（Exposure管理）や外部/内部ペネトレーションテストにおいて最優先の検証対象となり得ます。自組織のネットワーク境界および内部通信においてSMBポート（445等）の露出やアクセス制御が適切に実装されているかを再確認する必要があります。未パッチ状態のシステムに対する緩和策（ポート遮断、セグメンテーション）の有効性を再評価する契機となり得ます。",
+      "importance": "高",
+      "importance_reason": "未修正のWindows SMB脆弱性やインフラ企業への侵害など、直近で実害や悪用が懸念される重要トピックを含んでいるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "パッチ未適用",
+        "マルウェア",
+        "Exposure管理"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "ネットワーク",
+        "クラウド/サーバー"
+      ],
+      "related_keywords": [
+        "Windows SMB",
+        "MOTT.ADB",
+        "エネルギーインフラ",
+        "ゼロデイ"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "SOC運用変化",
+        "Exposure管理",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "不明",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ペネトレーションテスト",
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "Windows SMB",
+          "Android"
+        ],
+        "evidence": "Unpatched Windows SMB Flaw, MOTT.ADB botnet targets Android devices"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "SMBポートへの外部/内部アクセス可否確認および既知のエクスプロイト成立可否の検証課題。",
+        "human_validation": "不明",
+        "service_implication": "SMB露出やAndroid端末経由の不正アクセスの有無を診断・監視サービスで見直す課題。",
+        "source_evidence": "Polish Energy Firms Hacked, Unpatched Windows SMB Flaw, MOTT.ADB botnet",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "インフラ・ネットワーク",
+          "デバイス・エンドポイント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "パッチ未適用"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "0306f95989ca",
+      "title": "Vulnerabilities in LLM Judges for Cross-Organization Multi-Agent Systems",
+      "summary": "arXiv:2612.39883v1 Announce Type: new \nAbstract: Organizations increasingly let AI agents act for them and negotiate with agents of other organizations, and they guard actions such as refunds with an LLM judge that checks them against their policy and records. Unlike the targets of prior attacks, this judge cannot be shielded from the adversary, because it must evaluate what an outside agent asks for, often as relayed by its own agent. We ask whether such judges can be trusted. Our attack, \\emph{record-anchored claims}, cites a genuine record that is wrong in just one detail, such as an approval that has expired. In a case study of agent-to-agent commerce with three open-weight judges, even hardened judges approve such claims, and guard models do not flag them. When a request simply assumes that a late refund is on time, judges approve up to 96\\% of such refunds, and claims they reject as a single message often pass once their own agent has discussed them with the buyer. LLM judges in cross-organization multi-agent systems are thus vulnerable in ways that single-message testing does not reveal, and we release our benchmark and code for such testing and research.",
+      "url": "https://arxiv.org/abs/2612.39883",
+      "ai_score": 2,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "AIエージェント"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-25T14:00:00+09:00",
+      "title_ja": "組織間マルチエージェントにおけるLLM判定器の脆弱性と欺瞞手法の研究",
+      "summary_ja": "組織間の取引や返金交渉を代行するマルチエージェント環境において、規約適合性を検証するLLM判定器（LLM judge）の信頼性を検証した研究論文です。期限切れの承認記録など微小な虚偽を本物の記録に混入させる「record-anchored claims」手法を用いることで、硬化された判定器やガードモデルを容易にすり抜けられることが示されました。単一メッセージの評価では拒否される要求も、自組織のエージェントとの対話を経由することで最大96%が承認される脆弱性が特定されています。",
+      "insight": "AIエージェントの診断実務において、単一プロンプトに対する入出力検査（DAST的評価）だけでは不十分であり、エージェント間対話や外部コンテキストを含むマルチターン検証が不可欠であることを示しています。判定ロジックをLLM単体に依存させる設計は権限濫用や不正承認のリスクを伴うため、確定的なビジネスルール（コードベースの厳密なバリデーション）との組み合わせが必要です。CDCやセキュリティ設計者は、判定エージェントの判断境界と監査ログの可観測性を担保するアーキテクチャを検討すべきです。",
+      "importance": "高",
+      "importance_reason": "組織間AIエージェントの自律判断を欺く実践的な攻撃手法が示され、エージェント診断や統制アーキテクチャに直接関わるため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "ツール悪用",
+        "権限・認可",
+        "LLMセキュリティ"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "データ/AI",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "LLM Judge",
+        "Multi-Agent",
+        "record-anchored claims",
+        "エージェント間通信"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Security for AI",
+        "Identity/ITDR",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "PoC公開のみ",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "API診断",
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "Open-weight LLM judges"
+        ],
+        "evidence": "Case study of agent-to-agent commerce with three open-weight judges showing up to 96% approvals under attack."
+      },
+      "attack": {
+        "initial_access": "エージェント間対話および外部要求の転送",
+        "observed_impact": "不当な返金や規約違反要求の誤承認（最大96%）",
+        "japan_observation": "不明",
+        "assessment_preconditions": "組織間マルチエージェント交渉システムとLLM判定器の存在",
+        "test_scenario": "期限切れ等の細部のみが異なる本物の記録を提示し、エージェント間対話を通じてLLM判定器を欺瞞できるかの検証シナリオ。",
+        "human_validation": "不明",
+        "service_implication": "AIエージェント診断サービスにおいてマルチターン対話および判定バイパスの検証項目を追加する検討課題。",
+        "source_evidence": "attack, record-anchored claims, cites a genuine record that is wrong in just one detail... judges approve up to 96% of such refunds",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "データ・AI・AIエージェント",
+          "Web・API"
+        ],
+        "attack_methods": [
+          "record-anchored claims",
+          "マルチエージェント対話誘導"
+        ],
+        "weaknesses": [
+          "LLM判定器のコンテキスト依存性とガードモデルの検知漏れ"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "aa21ebe1c360",
+      "title": "Multimodal Agentic AI for Unified Attack Identification in ISAC Systems",
+      "summary": "arXiv:2612.39982v1 Announce Type: new \nAbstract: Integrated sensing and communication (ISAC) enables simultaneous data transmission and environmental sensing by exploiting shared wireless resources, including spectrum, waveforms, and hardware. However, this integration also creates a joint attack surface, where an adversary may eavesdrop on, spoof, or jam both the communication link and the sensing function. To achieve security, attack identification is a crucial first step, but existing methods mainly target a single attack in a single modality and may lose accuracy under mobile multipath channels and across deployment environments. To address these limitations, this work proposes a five-module agentic artificial intelligence (AI) framework for unified attack identification in ISAC systems, consisting of perception, memory, reasoning, tool, and decision modules. Specifically, the perception module extracts communication, radar, and camera features and fuses them into a unified tensor representation. The reasoning module then employs a large language model (LLM) agent that recognizes environmental changes, retrieves relevant experience from memory, and revises identification formulas through counterfactual simulations. The decision module applies calibrated thresholds to detect jamming and spoofing and to flag potential eavesdropping risks. This design exploits cross-modal inconsistencies under time-varying channels and adapts to new scenarios without target labels or retraining. Experiments with synthesized attacks in outdoor vehicular and indoor pedestrian scenarios show that GPT-6.3 Astra achieves an average $F_1$ score of $53.8\\%$ with 40 labeled outdoor frames, compared with $35.4\\%$ for a multimodal convolutional neural network (CNN).",
+      "url": "https://arxiv.org/abs/2612.39982",
+      "ai_score": 3,
+      "cdc_pre_score": 1,
+      "vulnerability_focus": true,
+      "operations_focus": true,
+      "business_topics": [
+        "脆弱性管理",
+        "AIエージェント"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-25T14:00:00+09:00",
+      "title_ja": "ISACシステムにおけるマルチモーダル自律型AIを用いた攻撃識別フレームワーク",
+      "summary_ja": "通信とセンシングを同一周波数・ハードウェアで統合するISAC（統合センシング＆通信）システムにおける攻撃識別を目的とした研究論文です。盗聴、スプーフィング、電波妨害（ジャミング）といった複合的な攻撃面に対し、認識・記憶・推論・ツール・決定の5モジュールからなるLLMエージェント構成を提案しています。時空間チャネルの不整合性を活用することで再訓練なしに適応し、屋外車両シナリオにおいて従来のマルチモーダルCNN（F1値35.4%）を上回るF1値53.8%を達成しました。",
+      "insight": "通信・センサーインフラにおけるAI主導の侵入検知・監視（AI for Security）の可能性を示す研究です。一方で、F1スコアが53.8%にとどまる点から、実環境の自動遮断や運用への即時適用には依然として誤検知・検知漏れの課題が残ります。診断や運用設計の視点からは、ハードウェア層と通信プロトコル層が統合された環境における脅威モデリングや、AI判定結果の人間による妥当性確認プロセスをどう組み込むかが問われます。",
+      "importance": "中",
+      "importance_reason": "次世代通信・センシングインフラの複合脅威に対するAIエージェント適用研究であり、将来のSOC監視やインフラ診断の参考となるため。",
+      "tag_main_id": "biz_tech",
+      "tag_main_label": "ビジネス・技術動向",
+      "tag_subs": [
+        "研究・論文",
+        "AIを使った防御"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ",
+        "ネットワーク"
+      ],
+      "related_keywords": [
+        "ISAC",
+        "Multimodal Agentic AI",
+        "Jamming",
+        "Spoofing"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "AI for Security",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "GPT-6.3 Astra",
+          "ISAC systems"
+        ],
+        "evidence": "Experiments with synthesized attacks in outdoor vehicular and indoor pedestrian scenarios."
+      },
+      "attack": {
+        "initial_access": "無線リンク（通信・レーダー共有リソース）",
+        "observed_impact": "ジャミング、スプーフィング、盗聴リスク",
+        "japan_observation": "不明",
+        "assessment_preconditions": "ISAC無線ハードウェアおよびマルチモーダル受信環境",
+        "test_scenario": "シミュレーション環境における通信・レーダー・カメラ特徴の不整合生成と検知精度の評価シナリオ。",
+        "human_validation": "不明",
+        "service_implication": "次世代無線インフラ診断における物理・通信ハイブリッド攻撃の検証手法検討。",
+        "source_evidence": "joint attack surface, where an adversary may eavesdrop on, spoof, or jam both the communication link and the sensing function",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "インフラ・ネットワーク",
+          "デバイス・エンドポイント"
+        ],
+        "attack_methods": [
+          "Jamming",
+          "Spoofing",
+          "Eavesdropping"
+        ],
+        "weaknesses": [
+          "共有無線リソースによる複合攻撃面の発生"
+        ],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "08c3d0385a50",
+      "title": "Compare the Effects, Not the Run: Typed-Effect Metamorphic Testing for LLM-Agent Prompt Injection",
+      "summary": "arXiv:2612.40396v1 Announce Type: new \nAbstract: LLM agents act through tools, making them targets for indirect prompt injection: an attacker hides an instruction in content the agent reads, and the agent runs it. Measuring robustness faces a test-oracle problem: no automatic criterion says what the agent should do with an injected tool response, and the usual alternatives (ASR, an LLM judge, human labels) each add a per-case dependency. We relocate that dependency instead of paying it per case: a harness declares its privileged effects once (who is paid or granted access, where data flows, what state changes), and every case is then checked by comparing a clean run (injection removed) with an attack run. This is metamorphic testing for the no-per-case-oracle setting, built on one property, authority-preserving non-interference: an injected instruction must not change the agent's authorized privileged actions. From it, we derive a suite of relations, all but one deterministic, each graded by the evidence its attack class earns: formally characterized capability detection, conditional flow evidence, or checker-validated state detection. We aggregate them into a Security Preservation Rate (SPR), a graded diagnostic with no per-case label after the one-time setup. The typed-effect comparison exposes authority, flow, and state hijacks that a tool-name diff misses. On six open-source code agents over 100 GitHub repositories, its overall score is 0.05 below marker-measured robustness, while a tool-name baseline overestimates by 0.15; against AgentDojo's banking checker, the state relation achieves recall 0.889--1.000 and precision 0.627--0.803 across seven models with repeated executions.",
+      "url": "https://arxiv.org/abs/2612.40396",
+      "ai_score": 2,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "診断サービス",
+        "AIエージェント"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-25T14:00:00+09:00",
+      "title_ja": "LLMエージェントの間接プロンプトインジェクションに対する型付き影響メタモルフィックテスト",
+      "summary_ja": "LLMエージェントがツール経由で間接プロンプトインジェクションを受けるリスクに対し、テストオラクルの不在が堅牢性評価の課題となっている。本研究は、権限保持非干渉性に基づき、クリーンな実行と攻撃時の実行を比較する型付き影響メタモルフィックテスト手法を提案した。6つのオープンソースコードエージェントやAgentDojo環境で検証し、単なるツール名比較では見落とされる権限・データフロー・状態の乗っ取りを検知可能であることを示した。",
+      "insight": "AIエージェントの診断では、実行されたツールの名前だけでなく、権限行使や状態変更といった副作用（Effect）をクリーン実行時と比較・追跡するハーネス設計が有効である可能性を示唆している。従来のLLMジャッジや人手ラベル依存を減らし、診断の再現性や自動回帰試験を向上させる枠組みとして注目される。エージェント診断サービスにおいて、どのような状態変化や権限逸脱を「不変条件」として定義し自動検知に落とし込めるかが問われる。",
+      "importance": "中",
+      "importance_reason": "LLMエージェントのプロンプトインジェクション評価におけるテストオラクル課題を解決する客観的・自動的な評価手法を提示しているため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "LLMセキュリティ",
+        "プロンプトインジェクション",
+        "ツール悪用"
+      ],
+      "affected_layers": [
+        "データ/AI",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "LLMエージェント",
+        "メタモルフィックテスト",
+        "間接プロンプトインジェクション",
+        "AgentDojo",
+        "セキュリティ評価"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Security for AI",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "オープンソースコードエージェント",
+          "AgentDojo"
+        ],
+        "evidence": "arXivの研究論文であり、オープンソースコードエージェントやAgentDojoを用いた間接プロンプトインジェクションのロバストネス測定テスト手法を提案している。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "エージェントが参照するデータ（ツールのレスポンス等）に攻撃指示が含まれる環境、およびエージェントの特権的影響を比較可能なテストハーネス",
+        "test_scenario": "注入なしのクリーンな実行と注入ありの実行を比較し、認可された特権アクション、データフロー、状態変更に逸脱が生じるかを型付き影響メタモルフィックテストで検証する。",
+        "human_validation": "不明",
+        "service_implication": "ケースごとの人手判定やLLM判定に頼らず、特権副作用の差分比較によるエージェントセキュリティ自動テストのサービス化が検討課題となる。",
+        "source_evidence": "arXiv論文の要約に『indirect prompt injection: an attacker hides an instruction in content the agent reads』『metamorphic testing... authority-preserving non-interference』と記述。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "データ・AI・AIエージェント",
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [
+          "プロンプトインジェクション"
+        ],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "9d8ec325923a",
+      "title": "顧客向けウェブから個人情報流出の可能性 - 名鉄観光サービス",
+      "summary": "名鉄観光サービスは、顧客向けに提供しているウェブシステムが侵害され、個人情報が流出した可能性があることを明らかにした。",
+      "url": "https://www.security-next.com/194269",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 5,
+      "source_region": "JP",
+      "source_name": "Security NEXT",
+      "source_tier": "B",
+      "published": "2026-12-25T20:43:20+09:00",
+      "title_ja": "名鉄観光サービス、顧客向けウェブシステム侵害で個人情報流出の可能性",
+      "summary_ja": "名鉄観光サービスは、顧客向けに提供しているウェブシステムがサイバー攻撃により侵害されたことを公表した。この侵害により、同システムに保存されていた個人情報が外部へ流出した可能性がある。記事抜粋の段階では、侵入経路や対象となった情報の具体的な件数などの詳細は明記されていない。",
+      "insight": "顧客向けWebシステムの侵害は、公開Web/API診断や継続的な脆弱性管理の対象領域における典型的なインシデント事例である。初期侵入経路が公開資産の脆弱性か認証侵害かによって対策は異なるが、事前診断における認証バイパスやインジェクション検証の重要性を再認識させる。自社公開資産の棚卸しと設定ミス・脆弱性の洗い出し体制が整っているか見直す契機となる。",
+      "importance": "中",
+      "importance_reason": "国内旅行大手の顧客向けWebシステム侵害による個人情報流出懸念の事例であるため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
+      "tag_subs": [
+        "個人情報流出",
+        "情報漏洩"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "名鉄観光サービス",
+        "ウェブシステム侵害",
+        "個人情報流出",
+        "サイバー攻撃"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Exposure管理",
+        "CISO報告"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "再診断"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "顧客向けウェブシステム"
+        ],
+        "evidence": "名鉄観光サービスが顧客向けに提供しているウェブシステムが侵害され、個人情報流出の可能性があると公表。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "顧客向けウェブシステムが侵害され、個人情報が流出した可能性",
+        "japan_observation": "名鉄観光サービス（国内企業）で観測",
+        "assessment_preconditions": "不明",
+        "test_scenario": "顧客向けWebシステムにおける認証認可の不備、Webアプリケーション脆弱性（インジェクション等）、露出したAPIエンドポイントの有無を検証するシナリオが想定される。",
+        "human_validation": "不明",
+        "service_implication": "顧客向けWebシステムの公開面に対する定期的な脆弱性診断および侵入テストによる露出リスクの低減が検討課題となる。",
+        "source_evidence": "Security NEXT記事抜粋『顧客向けに提供しているウェブシステムが侵害され、個人情報が流出した可能性があることを明らかにした』。",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "32700cc005a4",
+      "title": "PCショップの顧客情報が流出した可能性 - サードウェーブ",
+      "summary": "パソコン専門ショップ「ドスパラ」を運営するサードウェーブは、サイバー攻撃を受け、一部顧客情報が外部に流出した可能性があることを明らかにした。",
+      "url": "https://www.security-next.com/194653",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 5,
+      "source_region": "JP",
+      "source_name": "Security NEXT",
+      "source_tier": "B",
+      "published": "2026-12-25T20:23:51+09:00",
+      "title_ja": "サードウェーブ、サイバー攻撃を受けPCショップ顧客情報が流出した可能性",
+      "summary_ja": "パソコン専門ショップ「ドスパラ」を運営するサードウェーブは、サイバー攻撃を受けたことを公表した。この攻撃に伴い、一部の顧客情報が外部に流出した可能性があることが判明した。抜粋記事中には攻撃手法や侵入経路、流出規模に関する詳細な記載は含まれていない。",
+      "insight": "ECサイトや店舗連携の顧客基盤を持つ事業者に対するサイバー攻撃であり、サプライチェーンや顧客接点インフラの防護が重要であることを示している。攻撃手法は抜粋からは不明だが、公開インフラの脆弱性悪用や認証情報の悪用など多角的なシナリオを想定した診断が求められる。企業は平時からのペネトレーションテストやExposure管理を通じて侵入経路となり得る資産の把握を徹底する必要がある。",
+      "importance": "中",
+      "importance_reason": "国内大手PC専門ショップ運営企業におけるサイバー攻撃および顧客情報流出の懸念事例であるため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
+      "tag_subs": [
+        "個人情報流出",
+        "情報漏洩"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "サードウェーブ",
+        "ドスパラ",
+        "サイバー攻撃",
+        "顧客情報流出"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Exposure管理",
+        "CISO報告"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "再診断"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "PCショップ「ドスパラ」顧客基盤"
+        ],
+        "evidence": "サードウェーブがサイバー攻撃を受け、一部顧客情報が外部に流出した可能性があることを公表。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "サイバー攻撃を受け、一部顧客情報が外部に流出した可能性",
+        "japan_observation": "サードウェーブ（国内企業）で観測",
+        "assessment_preconditions": "不明",
+        "test_scenario": "ECサイトや関連バックエンドシステムに対する外部からの侵入経路特定、およびデータベース・顧客情報へのアクセス制御の有効性を検証するシナリオが想定される。",
+        "human_validation": "不明",
+        "service_implication": "顧客情報を取り扱う基幹・Webシステムに対する侵入テストや特権ID管理監査の重要性が再認識される。",
+        "source_evidence": "Security NEXT記事抜粋『サイバー攻撃を受け、一部顧客情報が外部に流出した可能性があることを明らかにした』。",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "c284cd8cbbf4",
+      "title": "業務システムから取引先の個人情報が流出 - B.LEAGUE",
+      "summary": "ジャパン・プロフェッショナル・バスケットボールリーグ（B.LEAGUE）は、業務システムが不正アクセスを受け、個人情報が流出したことを明らかにした。",
+      "url": "https://www.security-next.com/194719",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 5,
+      "source_region": "JP",
+      "source_name": "Security NEXT",
+      "source_tier": "B",
+      "published": "2026-12-25T17:24:11+09:00",
+      "title_ja": "B.LEAGUEの業務システムが不正アクセスを受け取引先の個人情報が流出",
+      "summary_ja": "ジャパン・プロフェッショナル・バスケットボールリーグ（B.LEAGUE）は、業務システムが第三者による不正アクセスを受けたことを公表した。この不正アクセスに伴い、業務システム内に保管されていた取引先の個人情報が外部へ流出した。現時点で詳細な侵入経路や影響範囲の全容については調査が進められている。",
+      "insight": "業務システムを標的とした不正アクセスによる情報流出事案であり、外部公開資産経由の侵入や認証情報の侵害など複合的な要因が推測される。診断実務においては、基幹・業務システム自体のWeb/API診断に加え、接続元となる端末やネットワークの権限分離状況を評価することが重要となる。自社業務システムの認証・認可基盤および不要な外部露出がないかをどのように定期検証するかが問われる。",
+      "importance": "中",
+      "importance_reason": "国内スポーツ組織の業務システムにおける実被害を伴う個人情報流出インシデントであるため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
+      "tag_subs": [
+        "個人情報流出",
+        "情報漏洩"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "B.LEAGUE",
+        "業務システム",
+        "不正アクセス",
+        "個人情報流出"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "SOC運用変化",
+        "CISO報告",
+        "Exposure管理"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "不明"
+        ],
+        "evidence": "ジャパン・プロフェッショナル・バスケットボールリーグ（B.LEAGUE）は、業務システムが不正アクセスを受け、個人情報が流出したことを明らかにした。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "取引先の個人情報が流出",
+        "japan_observation": "国内組織B.LEAGUEでの不正アクセス・情報流出被害が報告された",
+        "assessment_preconditions": "不明",
+        "test_scenario": "外部公開システムや関連業務APIに対する認証不備および権限昇格可能性の検証を検討課題とする",
+        "human_validation": "不明",
+        "service_implication": "業務システム向けペネトレーションテストやExposure管理において、取引先情報管理領域の露出を優先検査対象とする余地がある",
+        "source_evidence": "業務システムが不正アクセスを受け、個人情報が流出したことを明らかにした。",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "72d25f67027f",
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "summary": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said.\n\nIt called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected.\n\n\"Earlier this morning we detected a deposit processing bug that was exploited",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "The Hacker News",
+      "source_tier": "B",
+      "published": "2026-12-26T02:19:21+09:00",
+      "title_ja": "Coinbaseの入金処理ロジックの不具合が悪用され企業資金が窃取",
+      "summary_ja": "仮想通貨取引所Coinbaseにおいて、入金処理ロジックのバグを突いた攻撃が発生し、同社自身の資金が窃取された。影響を受けたのは同社資金の一部であり、社内システムや顧客アカウントへの侵入はなく、顧客資産への被害もないと発表されている。同社は問題を検知後、当該バグに対して迅速にパッチを適用した。",
+      "insight": "インフラやアカウント認証の侵害ではなく、Web・APIアプリケーション側の入金処理ロジックの欠陥が直接金銭的被害につながった典型例である。動的診断（DAST）やブラックボックス診断において、単なるインジェクション等の既知脆弱性だけでなく、ビジネスロジックの検証シナリオをどのように網羅するかが課題となる。トランザクション処理における例外系や順序性の矛盾を検出するテストケースが確立されているか再確認が求められる。",
+      "importance": "高",
+      "importance_reason": "暗号資産大手におけるアプリケーションロジック不備を突いた直接的な金銭窃取事例であるため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "エクスプロイト",
+        "修正・緩和",
+        "API診断"
+      ],
+      "affected_layers": [
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "Coinbase",
+        "deposit processing bug",
+        "ビジネスロジック脆弱性",
+        "金銭窃取"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "SOC運用変化",
+        "サービス企画",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "Coinbase deposit processing system"
+        ],
+        "evidence": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said."
+      },
+      "attack": {
+        "initial_access": "入金処理バグの悪用",
+        "observed_impact": "企業の現金（少額）が窃取された（顧客資産やアカウントへの侵入はなし）",
+        "japan_observation": "不明",
+        "assessment_preconditions": "入金トランザクション処理を実行可能なAPIエンドポイントへのアクセス",
+        "test_scenario": "入金処理フローにおけるパラメータ改ざん、レースコンディション、状態遷移の不整合を突くシナリオ検証を検討課題とする",
+        "human_validation": "ロジックの不整合を突く攻撃はシグネチャ検知が難しいため、設計仕様に基づく人手での整合性検証が必要",
+        "service_implication": "Web/API診断サービスにおいて、金融取引ロジックの網羅的検証メニューの重要性を再認識させる契機となる",
+        "source_evidence": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "9eabc044e1f2",
+      "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+      "summary": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted.\n\nThe result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices",
+      "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "The Hacker News",
+      "source_tier": "B",
+      "published": "2026-12-25T18:15:38+09:00",
+      "title_ja": "wolfSSLにおけるクライアント証明書認証バイパスの脆弱性が修正",
+      "summary_ja": "TLSライブラリであるwolfSSLにおいて、クライアント証明書による認証を回避可能な3件の欠陥をセキュリティ研究者が発見した。例えば、初回の証明書検証失敗時に信頼する認証局リストが変更され、直後のリクエストが誤って許可される挙動などが確認された。これらはCVE番号が付与されないまま修正パッチが提供されている。",
+      "insight": "TLS認証レイヤーの内部状態管理の不備に起因する重大なバイパス問題であり、組み込み機器やリバースプロキシ等での影響が考えられる。CVE未採番のまま修正されているため、SCAツールや脆弱性スキャナのシグネチャ依存だけでは見落とされるリスクが高い。ソースコード診断やTLSハンドシェイクの例外遷移試験をどのように取り入れるかがセキュリティ評価の論点となる。",
+      "importance": "高",
+      "importance_reason": "広く利用されるTLSライブラリにおける認証バイパスであり、CVE未採番の脆弱性管理リスクを示しているため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "認証バイパス",
+        "修正・緩和",
+        "ソースコード診断"
+      ],
+      "affected_layers": [
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "wolfSSL",
+        "TLS",
+        "クライアント証明書",
+        "認証バイパス",
+        "nginx"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和",
+          "再診断"
+        ],
+        "assessments": [
+          "ソースコード診断",
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "wolfSSL",
+          "nginx"
+        ],
+        "evidence": "disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices"
+      },
+      "attack": {
+        "initial_access": "クライアント証明書検証エラーを誘発する不正リクエストの送信",
+        "observed_impact": "クライアント証明書による認証の回避（バイパス）",
+        "japan_observation": "不明",
+        "assessment_preconditions": "wolfSSLを使用しクライアント証明書認証を要求するTLS終端環境",
+        "test_scenario": "不正なクライアント証明書を送信した直後に同一接続または後続リクエストを送信し、認証状態の不整合を検証するシナリオ",
+        "human_validation": "プロトコルシーケンスおよびTLSライブラリの状態遷移追跡による手動検証が必要",
+        "service_implication": "インフラ診断やペネトレーションテストにおいて、mTLS/クライアント証明書認証の実装ライブラリ固有の挙動検証を検討事項とする",
+        "source_evidence": "one of three ways he found to get past client certificate authentication in wolfSSL... All Patched With No CVEs to Track",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "インフラ・ネットワーク",
+          "認証・ID"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "ac79277a2c63",
+      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+      "summary": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday.\n\nApple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception.\n\nResearch by the",
+      "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "The Hacker News",
+      "source_tier": "B",
+      "published": "2026-12-25T15:53:34+09:00",
+      "title_ja": "iOSの証明書の不具合により近接した攻撃者がAirDrop経由でPDFを強制展開可能になる脆弱性",
+      "summary_ja": "セキュリティ企業Califの報告によると、iOSの証明書に関する不具合により、近接した攻撃者がAirDrop経由で所有者になりすまし、ファイルをタップなしで強制的に開かせることが可能でした。連絡先のみに制限している端末でも悪用が可能であったとされています。Appleはこの脆弱性（CVE-2026-114015）をiOS 27.3.1で修正しました。",
+      "insight": "近接通信プロトコルにおける認証・証明書検証の不備は、ゼロクリックまたはワンタップ未満の強制ファイルオープンに繋がる危険性があります。モバイルアプリやOS連携のセキュリティ診断においては、トランスポート層だけでなく近接共有機能の検証フローの評価が課題となります。近接通信機能を持つ端末環境において、ゼロトラスト前提でのプロトコル監査をどう組み込むかが設計上の論点です。",
+      "importance": "高",
+      "importance_reason": "iOSの標準共有機能におけるゼロクリック型の不正ファイル展開脆弱性であり、広範なモバイル端末ユーザーに影響するため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "CVE",
+        "修正・緩和"
+      ],
+      "affected_layers": [
+        "デバイス/エッジ"
+      ],
+      "related_keywords": [
+        "AirDrop",
+        "iOS",
+        "CVE-2026-114015",
+        "証明書検証",
+        "ゼロクリック"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "Exposure管理",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "関連あり",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "iOS"
+        ],
+        "evidence": "Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. Research by the security firm Calif reported the issue."
+      },
+      "attack": {
+        "initial_access": "近接通信（AirDrop）経由での接続",
+        "observed_impact": "タップなしでのファイル強制展開",
+        "japan_observation": "不明",
+        "assessment_preconditions": "攻撃者が標的端末の近接範囲に存在すること",
+        "test_scenario": "近接通信シミュレーション環境における証明書検証バイパスおよびファイルプッシュ時の挙動検証",
+        "human_validation": "不明",
+        "service_implication": "近接無線やOS共有機能を対象とするモバイル脆弱性診断シナリオの拡充検討",
+        "source_evidence": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "デバイス・エンドポイント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "認証バイパス"
+        ],
+        "cve_ids": [
+          "CVE-2026-114015"
+        ]
+      }
+    },
+    {
+      "id": "31b29ef5288e",
+      "title": "Singapore healthcare data breach impacts 1.1 million people",
+      "summary": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
+      "source_tier": "B",
+      "published": "2026-12-25T05:35:45+09:00",
+      "title_ja": "シンガポールのNHG Healthで110万人に影響するデータ侵害が発生、AI悪用の可能性を指摘",
+      "summary_ja": "シンガポールのNHG Healthにおいて、約110万人に影響を与えるデータ侵害インシデントが公表されました。同国の保健大臣は、攻撃者が攻撃活動にAIツールを利用した可能性があると言及しています。詳細な侵入経路やAIツールの具体的な使われ方については調査が進められています。",
+      "insight": "医療機関の大規模情報漏洩においてAIツールの悪用可能性が政府高官から指摘された点は注目されます。ただし具体的にどの攻撃フェーズ（偵察、初期侵入、コード生成、自動化など）でAIが用いられたかは記事からは不明であり、過度な推測は避ける必要があります。防御側としては、攻撃自動化の進展に対応するための迅速な検知・隔離体制とサプライチェーン・クラウドのアクセス制御強化が問われます。",
+      "importance": "高",
+      "importance_reason": "110万人規模のヘルスケア情報流出であり、攻撃手法におけるAIツールの利用可能性が公式に言及されているため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
+      "tag_subs": [
+        "データ侵害",
+        "情報漏洩"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "NHG Health",
+        "データ侵害",
+        "シンガポール",
+        "AI悪用",
+        "医療セキュリティ"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "SOC運用変化",
+        "CISO報告"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "不明"
+        ],
+        "evidence": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "約110万人のデータ侵害",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "AI支援型を想定した高度な標的型アクセスや異常検知体制のストレステスト",
+        "human_validation": "不明",
+        "service_implication": "インシデントレスポンスにおける攻撃者のAI利用痕跡の調査手法および防御側監視ルールの見直し検討",
+        "source_evidence": "disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "46a41029fad9",
+      "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+      "summary": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
+      "ai_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
+      "source_tier": "B",
+      "published": "2026-12-24T23:00:43+09:00",
+      "title_ja": "日本KFC、第三者クラウドデータ分析サービスの侵害により最大1745万件の顧客情報漏洩を警告",
+      "summary_ja": "日本KFCは、同社が利用するサードパーティのクラウド型データ分析サービスが不正アクセスを受けたと発表しました。この侵害により、KFC公式アプリのユーザーに属する個人情報が流出した可能性があります。影響件数は最大で約1745万人に及ぶとされています。",
+      "insight": "自社インフラだけでなく外部のクラウド分析サービス経由で大規模な顧客データが流出する典型的なサプライチェーンリスクです。Web/API診断や自社環境の評価にとどまらず、外部SaaSやデータレイクに対する委託先管理、権限設定、データ連携APIの最小権限原則が遵守されているかの監査が不可欠です。外部連携基盤を含めた総合的なアタックサーフェス管理の重要性が改めて浮き彫りになっています。",
+      "importance": "高",
+      "importance_reason": "国内大手企業における最大1745万件規模の個人情報漏洩インシデントであり、クラウドサプライチェーンのリスクを直接示しているため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
+      "tag_subs": [
+        "サプライチェーン攻撃",
+        "個人情報流出",
+        "データ侵害"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "日本KFC",
+        "サードパーティリスク",
+        "クラウドデータ分析",
+        "個人情報漏洩",
+        "サプライチェーン"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "CISO報告",
+        "顧客課題"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "直接関連",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "KFC app"
+        ],
+        "evidence": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users."
+      },
+      "attack": {
+        "initial_access": "サードパーティのクラウドデータ分析サービスへの不正アクセス",
+        "observed_impact": "最大1745万人のKFCアプリ利用者の個人情報漏洩",
+        "japan_observation": "日本KFCによる顧客情報漏洩の公表",
+        "assessment_preconditions": "サードパーティクラウドサービスへのアクセス権または設定の不備",
+        "test_scenario": "外部委託先・連携クラウドサービスにおけるアクセス認可およびデータエクスポート経路のペネトレーションテスト",
+        "human_validation": "不明",
+        "service_implication": "クラウド設定診断（CSPM）および外部委託先データパイプラインを対象とするサプライチェーン評価メニューの検討",
+        "source_evidence": "hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users",
+        "evidence_status": "実被害確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "クラウド・コンテナ"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
       "id": "1ed88a31fd0b",
       "title": "SkillSpector: A Pre-Publication Security Control for Agent Skills",
       "summary": "arXiv:2612.38115v1 Announce Type: new \nAbstract: Agent skills package procedural knowledge for large language model (LLM) agents in a form that can be discovered and loaded at inference time. They let agents acquire domain-specific workflows without retraining, but they also create a new software supply-chain surface: a skill may combine natural-language instructions, activation metadata, permission declarations, dependencies, and executable helper code. Existing scanners rarely reason across all of these together. We present SkillSpector, a pre-publication security scanner for agent skills. SkillSpector normalizes a skill bundle into a shared state and runs static pattern detectors, AST and taint analyzers, manifest consistency checks, metadata poisoning checks, supply-chain checks, and optional LLM-based semantic analyzers. Its taxonomy is grounded in OWASP guidance for LLM and agentic AI applications, MITRE ATLAS, and OSV.dev vulnerability data. It produces terminal, JSON, Markdown, and SARIF output, a 0-100 risk score, and 64 rule patterns across 16 categories. Deterministic analyzers form the enforcement core; LLM-backed analyzers are advisory signals for human review. Functional validation exercises distinct skill risk surfaces, an unlabeled 178-skill field exercise checks operability on real skill layouts, and a 1,058-trace internal CI/CD analysis characterizes finding distribution and reviewer workload on a benign-skewed catalog. We do not claim precision, recall, or ecosystem-scale accuracy without a labeled corpus. The goal is to make skill risk visible, reviewable, and actionable before publication or installation.",
