@@ -10,7 +10,7 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     permissions:
       contents: write
 
@@ -60,15 +60,16 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4 5; do
             if python scripts/fetch_and_summarize.py; then
               exit 0
             fi
-            if [ "$attempt" -eq 3 ]; then
+            if [ "$attempt" -eq 5 ]; then
               exit 1
             fi
-            echo "News generation failed; retrying in 120 seconds (attempt $attempt/3)"
-            sleep 120
+            delay=$((60 * 2 ** (attempt - 1)))
+            echo "News generation failed; retrying in ${delay} seconds (attempt $attempt/5)"
+            sleep "$delay"
           done
 
       - name: Build website
