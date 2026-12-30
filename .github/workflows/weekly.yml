@@ -13,7 +13,7 @@ on:
 jobs:
   generate-weekly:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     permissions:
       contents: write
 
@@ -39,7 +39,16 @@ jobs:
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             FORCE_FLAG="--force"
           fi
-          python scripts/generate_weekly.py $FORCE_FLAG
+          for attempt in 1 2 3; do
+            if python scripts/generate_weekly.py $FORCE_FLAG; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "Weekly generation failed; retrying in 120 seconds (attempt $attempt/3)"
+            sleep 120
+          done
 
       - name: Build website
         run: python scripts/build_site.py
