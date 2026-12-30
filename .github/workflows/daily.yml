@@ -10,7 +10,7 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     permissions:
       contents: write
 
@@ -59,7 +59,17 @@ jobs:
         if: steps.check_today.outputs.today_count == '0'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python scripts/fetch_and_summarize.py
+        run: |
+          for attempt in 1 2 3; do
+            if python scripts/fetch_and_summarize.py; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "News generation failed; retrying in 120 seconds (attempt $attempt/3)"
+            sleep 120
+          done
 
       - name: Build website
         if: steps.check_today.outputs.today_count == '0'
