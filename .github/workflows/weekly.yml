@@ -3,6 +3,8 @@ name: Weekly AI Security Digest
 on:
   schedule:
     - cron: '0 22 * * 0'  # 月曜 07:00 JST（日曜 22:00 UTC）
+    - cron: '0 1 * * 1'   # 月曜 10:00 JST バックアップ1
+    - cron: '0 4 * * 1'   # 月曜 13:00 JST バックアップ2
   workflow_dispatch:
     inputs:
       force:
@@ -13,7 +15,7 @@ on:
 jobs:
   generate-weekly:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     permissions:
       contents: write
 
@@ -39,15 +41,16 @@ jobs:
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             FORCE_FLAG="--force"
           fi
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4 5; do
             if python scripts/generate_weekly.py $FORCE_FLAG; then
               exit 0
             fi
-            if [ "$attempt" -eq 3 ]; then
+            if [ "$attempt" -eq 5 ]; then
               exit 1
             fi
-            echo "Weekly generation failed; retrying in 120 seconds (attempt $attempt/3)"
-            sleep 120
+            delay=$((60 * 2 ** (attempt - 1)))
+            echo "Weekly generation failed; retrying in ${delay} seconds (attempt $attempt/5)"
+            sleep "$delay"
           done
 
       - name: Build website
