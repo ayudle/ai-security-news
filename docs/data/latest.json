@@ -1,400 +1,61 @@
 {
-  "updated": "2026-12-31T09:39:08.586464+09:00",
-  "today": "2026-12-31",
+  "updated": "2027-01-01T09:29:49.686643+09:00",
+  "today": "2027-01-01",
   "articles": [
     {
-      "id": "2007fdbbddd3",
-      "title": "LoRA Fine-Tuning of Small Language Models for CWE-Aware Software Vulnerability Detection: A Comparative Study of Four Instruction-Tuned Models",
-      "summary": "arXiv:2612.47034v1 Announce Type: new \nAbstract: Software vulnerability detection at function level remains a high-value but unreliable target for deep learning, and large language models that improve accuracy are often too costly or too slow for CI/CD pipelines, on-premise audits, or regulated environments. We fine-tune four general-purpose instruction-tuned small language models (SLMs), Qwen2.5-1.5B-Instruct, Gemma-2-2B-it, Llama-3.2-1B-Instruct, and SmolLM2-1.7B-Instruct, with one LoRA adapter each on a CWE-enriched C/C++ corpus derived from DiverseVul, and evaluate every model before and after fine-tuning on the same fixed 200-sample held-out test set. We report a label-based view (vulnerable/safe verdict and CWE exact match) and a semantic-similarity view (Sentence-BERT cosine similarity and BERTScore F1). Averaged across the four models, fine-tuning raises classification accuracy by 15.4 percentage points over the parseable subsets (from 6.8% to 63.6% when all 200 items are scored and unparseable outputs count as wrong), mean cosine similarity from 0.523 to 0.785, and mean BERTScore F1 from 0.816 to 0.937. CWE exact-match accuracy rises from 0.0% to an average of 25.75%, with a best of 40.0% for Gemma-2-2B-it. No fine-tuned model exceeds the F1 of a trivial always-vulnerable predictor (0.697), although three of four clearly exceed its accuracy and precision. GPT-4o-mini, evaluated without fine-tuning as an external reference, attains the highest coarse F1 (0.7229) among the fine-tuned and reference conditions but a CWE exact-match accuracy of only 8.5%. Much of the gain reflects learning the output format, and the results describe relative responsiveness to a shared fine-tuning recipe rather than deployment-grade detection accuracy.",
-      "url": "https://arxiv.org/abs/2612.47034",
-      "ai_score": 3,
+      "id": "02161e210121",
+      "title": "Silent Mixed-Record Linkage in Network Security Telemetry: Packet-Truth Evaluation of Flow and Alert Correlation Under Observability Contracts",
+      "summary": "arXiv:2612.48033v1 Announce Type: cross \nAbstract: Network monitoring and security operations routinely join flow-export records with intrusion-detection alerts and treat a single surviving match as a same-session label. Export interfaces leave cross-source session identity to implementations, so identifier reuse, clock declarations, network address translation (NAT), export windows, and sessionization can make one exported record compatible with several packet histories. This study measures that failure under packet-owner truth fixed before export. A preregistered benchmark crosses 12 mechanism arms, 12 pseudorandom seeds, two Suricata versions, and two independently implemented exporter stages, and applies four truth-blind linkage rules to 3,456 generator-side pairs in 576 toolchain invocations. For every exported record, packet counts derived from the private packet ledger agree with the exporters' own counts, supporting the reconstructed record membership. Unsafe joins were silent; multiplicity abstention never occurred, and in five unsafe arms every singleton accepted by declared-contract linkage was mixed or wrong. An interval-freshness guard mainly exchanged coverage for abstention, leaving those five accepted-case rates at 1.0 while abstaining on 206 content-correct pair-level feed draws. The two exporter stages agreed on every outcome and selected generator session, yet closed the target record at different times for 432 pairs. An enterprise-firewall audit and a public-testbed stress test show the practical relevance of reuse and export-window sensitivity without being pooled with the controlled results. The frozen benchmark gives exporter, collector, and correlator operators a regression test that separates observed uniqueness, same-session truth, and implementation agreement at the outcome and record layers.",
+      "url": "https://arxiv.org/abs/2612.48033",
+      "ai_score": 1,
       "cdc_pre_score": 1,
       "vulnerability_focus": true,
-      "operations_focus": false,
+      "operations_focus": true,
       "business_topics": [
-        "脆弱性管理",
+        "企業インシデント",
         "診断技術・評価"
       ],
       "engineering_topics": [
-        "診断性能の評価",
+        "修正・再診断の評価",
         "評価基盤・データセット"
       ],
       "business_score": 12,
       "source_region": "global",
       "source_name": "arXiv cs.CR",
       "source_tier": "C",
-      "published": "2026-12-30T14:00:00+09:00",
-      "title_ja": "CWE認識型ソフトウェア脆弱性検出のための小規模言語モデルのLoRAファインチューニング",
-      "summary_ja": "本研究では、Qwen2.5-1.5B-InstructやGemma-2-2B-itなどの4つの汎用インストラクションチューニング済み小規模言語モデル（SLM）に対し、DiverseVulから派生したCWE強化C/C++コーパスを用いてLoRAアダプターを適用し、脆弱性検出能力を評価した。ファインチューニングにより、分類精度は平均で15.4パーセントポイント向上し、平均コサイン類似度およびBERTScore F1もそれぞれ向上した。一方で、CWE完全一致精度は平均25.75%に留まり、出力フォーマットの学習が多くの向上を占めていることが示されている。",
-      "insight": "ソースコード診断におけるSLMの活用において、ファインチューニングによる出力フォーマットの学習効果と検出精度の限界を理解する上で重要な知見である。SASTや静的解析ツールの補助としてSLMを導入する際、正確なCWE分類やデプロイ品質の評価には慎重な検証が必要となる。",
+      "published": "2026-12-31T14:00:00+09:00",
+      "title_ja": "ネットワークセキュリティテレメトリにおける混合レコード誤紐付けの実証評価",
+      "summary_ja": "フロー出力レコードと侵入検知アラートを突合する運用において、同一セッション判定の誤りが生じる課題を評価した研究です。識別子再利用やNAT、出力ウィンドウ等の影響を事前検証可能なパケット台帳を用いて12種類の機構とSuricata等で計測しました。宣言された契約に基づく単一合致判定でも混合や誤りが静かに発生し、鮮度ガードの導入はカバレッジ低下を招くことが示されました。",
+      "insight": "ログ相関やNDR、SIEMでのアラート紐付けにおいて、単一一致であっても別セッションが誤結合されるリスクが実験的に示されています。インシデント調査やペネトレーションテストのログ追跡では、フロー情報の完全一致を過信せず多層的な検証が必要です。監視パイプラインの設計者は、同一セッション判定の誤結合を検知・制御する仕組みをどう担保すべきかという問いに向き合う必要があります。",
       "importance": "中",
-      "importance_reason": "小規模言語モデルを用いたソースコード脆弱性検出の実用性と限界に関する具体的な研究データを示しているため。",
+      "importance_reason": "SOCやインシデント分析の基盤となるフローとIDSアラートの突合における構造的な誤結合リスクを実証しているため。",
       "tag_main_id": "vuln",
       "tag_main_label": "脆弱性",
       "tag_subs": [
-        "ソースコード診断",
-        "SAST",
-        "研究・論文"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "データ/AI"
-      ],
-      "related_keywords": [
-        "LoRA",
-        "SLM",
-        "CWE",
-        "DiverseVul",
-        "SAST"
-      ],
-      "cdc_relevance": 1,
-      "cdc_context": [
-        "AI for Security"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "情報収集",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "不明"
-        ],
-        "products": [
-          "Qwen2.5-1.5B-Instruct",
-          "Gemma-2-2B-it",
-          "Llama-3.2-1B-Instruct",
-          "SmolLM2-1.7B-Instruct"
-        ],
-        "evidence": "arXiv:2612.47034v1 abstract regarding LoRA fine-tuning of four SLMs for CWE-aware vulnerability detection"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "不明",
-        "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "研究論文に基づく評価であり、実際の攻撃や脆弱性悪用に関する記述はない",
-        "evidence_status": "研究報告のみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "ソースコード・ソフトウェア供給網"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "9d8e66dd172b",
-      "title": "Language-Based Partition Testing",
-      "summary": "arXiv:2612.46945v1 Announce Type: new \nAbstract: Fuzzing programs that take complex inputs, such as images, archives or documents, is often inefficient: their input spaces are large and heavily constrained, and most inputs are invalid or uninteresting. Recent language-based generators use a grammar with constraints to describe a format's valid inputs, allowing them to reach deeper parser code. Just valid, however, is not enough. Valid inputs can be grouped into equivalence classes according to format choices that may affect parser behavior. Without a class target, a generator leaves each input's class to chance: common classes can repeat, rare ones may remain unseen within a finite run, and coupled constraints can make some classes especially hard to generate. The grammar and constraints, however, already contain the distinctions behind these classes. In this paper, we present language-based partition testing, which infers the classes from the grammar and constraints alone, builds every input inside one class, and covers every class in turn. We implement Tablao, the generation algorithm of language-based partition testing, on top of Fandango, a language-based generator, and evaluate it on eight formats. At equal valid-input budgets, Tablao covers 59.8% more parser branches on average than the stronger of Fandango and the fuzzer Peach, and leads both on all eight formats. An input from a new equivalence class reaches new parser branch behavior 1.55 times as often as an input from a class already seen. Tablao exposed 93 bugs and 14 vulnerabilities in third-party readers. Five bugs and one denial-of-service vulnerability were exposed only by partitioning.",
-      "url": "https://arxiv.org/abs/2612.46945",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理",
-        "診断技術・評価"
-      ],
-      "engineering_topics": [
-        "診断性能の評価"
-      ],
-      "business_score": 11,
-      "source_region": "global",
-      "source_name": "arXiv cs.SE",
-      "source_tier": "C",
-      "published": "2026-12-30T14:00:00+09:00",
-      "title_ja": "言語ベースパーティションテストによるファジングの効率化と脆弱性検出",
-      "summary_ja": "複雑な入力を処理するプログラムのファジングにおいて、入力空間の非効率性を解消するため、文法と制約から同値クラスを推論して網羅する「言語ベースパーティションテスト」の手法が提案された。提案アルゴリズムであるTablaoは、Fandangoをベースに実装され、8つのフォーマットでの評価において既存のFandangoやPeachを上回るパーサー分岐の網羅性を達成した。サードパーティ製リーダーにおいて93件のバグと14件の脆弱性を検出し、そのうち5件のバグと1件のDoS脆弱性はパーティションテストによってのみ発見された。",
-      "insight": "ブラックボックス診断やDAST、ファジングツールの高度化において、文法制約に基づく入力空間の網羅的分割が未知の脆弱性検出に有効であることを示している。複雑なパーサーを持つソフトウェアのセキュリティ評価手法として取り入れる価値がある。",
-      "importance": "中",
-      "importance_reason": "新しいファジング手法により多数の脆弱性が発見されており、脆弱性検出技術のトレンドとして重要であるため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
-      "tag_subs": [
-        "ブラックボックス診断",
-        "エクスプロイト",
-        "研究・論文"
-      ],
-      "affected_layers": [
-        "アプリ/API"
-      ],
-      "related_keywords": [
-        "ファジング",
-        "パーティションテスト",
-        "Tablao",
-        "Fandango",
-        "Peach"
-      ],
-      "cdc_relevance": 1,
-      "cdc_context": [
-        "AI for Security"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "情報収集",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "ブラックボックス診断"
-        ],
-        "products": [
-          "Tablao",
-          "Fandango",
-          "Peach"
-        ],
-        "evidence": "arXiv:2612.46945v1 abstract regarding language-based partition testing and Tablao"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "不明",
-        "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "研究におけるファジングテストによるバグおよび脆弱性検出の報告",
-        "evidence_status": "研究報告のみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "ソースコード・ソフトウェア供給網"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "0bffc5a86d7f",
-      "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
-      "summary": "<p>The max-severity flaw was fixed in UI-TARS source code, but the patch was never pushed to NPM.</p>\n<p>The post <a href=\"https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/\">Critical ByteDance AI Agent Vulnerability Exploited in Attacks</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
-      "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
-      "ai_score": 3,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理",
-        "診断サービス",
-        "AIエージェント"
-      ],
-      "engineering_topics": [],
-      "business_score": 9,
-      "source_region": "global",
-      "source_name": "SecurityWeek",
-      "source_tier": "B",
-      "published": "2026-12-30T17:22:42+09:00",
-      "title_ja": "ByteDance製AIエージェントの重大な脆弱性が攻撃に悪用される",
-      "summary_ja": "UI-TARSのソースコードにおいて最高深刻度の脆弱性が修正されたものの、そのパッチがNPMにプッシュされていなかった問題に関連し、当該脆弱性が実際の攻撃で悪用されたと報じられている。AIエージェントのコンポーネントやパッケージ管理における反映漏れが、実被害や攻撃の契機となった事例である。サプライチェーンやパッケージの追従におけるガバナンスの重要性を示している。",
-      "insight": "AIエージェントや関連ライブラリを利用する際、ソースコードレベルの修正とパッケージリポジトリへの反映タイムラグがリスクになることを示唆している。ツール実行層やサプライチェーン全体の脆弱性管理と迅速な追従が不可欠である。",
-      "importance": "高",
-      "importance_reason": "AIエージェント関連の脆弱性が実際に攻撃に悪用された事例であり、即時の情報収集と対策が必要なため。",
-      "tag_main_id": "ai_sec",
-      "tag_main_label": "AI×セキュリティ",
-      "tag_subs": [
-        "ツール悪用",
-        "サプライチェーン攻撃"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "データ/AI",
-        "ガバナンス/規制"
-      ],
-      "related_keywords": [
-        "ByteDance",
-        "UI-TARS",
-        "NPM",
-        "AIエージェント"
-      ],
-      "cdc_relevance": 3,
-      "cdc_context": [
-        "SOC運用変化",
         "Exposure管理",
-        "Security for AI"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用確認あり",
-        "urgency": "緊急",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "不明"
-        ],
-        "products": [
-          "UI-TARS"
-        ],
-        "evidence": "SecurityWeek article about Critical ByteDance AI Agent Vulnerability Exploited in Attacks and unpushed NPM patch"
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "攻撃への悪用確認",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "不明",
-        "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "SecurityWeek reporting that the max-severity flaw in UI-TARS was exploited in attacks due to unpushed NPM patch",
-        "evidence_status": "悪用確認",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "データ・AI・AIエージェント",
-          "ソースコード・ソフトウェア供給網"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "6a7126c2bd40",
-      "title": "Rethinking Maintainability Evaluation for Agent-Generated Code: A Multi-Role, Multi-Maintainer Framework",
-      "summary": "arXiv:2612.45894v1 Announce Type: new \nAbstract: Agent-generated code is often the starting point for later work. Functional correctness tests show whether the current task is done. They do not show how difficult the next task will be. Existing maintainability benchmarks usually measure one downstream activity, and most let an agent work on its own output, so the score mixes the artifact with the worker. To separate the two, we propose a multi-role, multi-maintainer evaluation framework, instantiated in CarryBench. Nine producer models write repository-scale programs for 13 cases in Python, Go, Rust, and C++, and frozen outputs are evaluated on three maintenance demands. Each demand is a targeted downstream task under three fixed maintainer profiles. An observer predicts behavior from source for Analysability, a consumer builder constructs a new use for Reusability, and a tester writes a black-box test suite for Testability. Static Modularity is measured on the same source as a traditional proxy. Rankings agree most across maintainers for Reusability, and less for Analysability and Testability. Different downstream outcomes produce different producer orderings. Systematic within-case analysis shows that higher state cohesion need not coincide with easier downstream work. Ablations of prespecified source-feature blocks find conditional associations with lexical organization, observable entry-to-result paths, and behavior localization. Those associations differ across maintenance demands and maintainer profiles. CarryBench treats maintainability as the difficulty a fixed downstream worker experiences on a specified next task over a frozen artifact. It reports that difficulty for each maintenance demand and each maintainer profile, from the executable tasks and the source-level associations, without combining those results into a universal score.",
-      "url": "https://arxiv.org/abs/2612.45894",
-      "ai_score": 1,
-      "cdc_pre_score": 1,
-      "vulnerability_focus": true,
-      "operations_focus": true,
-      "business_topics": [
-        "診断技術・評価"
-      ],
-      "engineering_topics": [
-        "診断性能の評価"
-      ],
-      "business_score": 8,
-      "source_region": "global",
-      "source_name": "arXiv cs.SE",
-      "source_tier": "C",
-      "published": "2026-12-30T14:00:00+09:00",
-      "title_ja": "AIエージェント生成コードの保守性評価：マルチロール・マルチメンテナ型ベンチマーク「CarryBench」の提案",
-      "summary_ja": "AIエージェントが生成したコードの機能的正しさは現タスクの完了を示すのみであり、後続の保守タスクの難易度を反映しないという課題がある。本研究では成果物と作業者を分離して評価するため、9つのモデルが生成した4言語のコードに対し、分析性・再利用性・テスト性の3要求を固定プロファイルで評価する「CarryBench」を提案した。実験の結果、従来の凝集度指標と後続作業の容易さは必ずしも一致せず、保守要求によってモデルの序列が異なることが判明した。",
-      "insight": "AI支援開発や自律エージェントが生成したコードの受入検査において、単に単体テストの合格や機能要件の充足だけでなく、後続のセキュリティ診断や修正作業（保守性・テスト容易性）のコスト増大リスクを考慮する必要がある。静的メトリクス（凝集度など）が必ずしも人間の保守容易性に直結しないという実証結果は、開発ライフサイクルにおけるSASTや品質ゲートの再定義を迫るものである。AI生成成果物の保守性低下がセキュリティパッチ適用遅延を招く可能性について、設計上の評価指標をどう設定すべきかが論点となる。",
-      "importance": "中",
-      "importance_reason": "AIエージェントによる自動生成コードの品質・保守性評価手法を提示し、後続の修正・保守ライフサイクルに影響を与える研究であるため。",
-      "tag_main_id": "ai_sec",
-      "tag_main_label": "AI×セキュリティ",
-      "tag_subs": [
-        "LLMセキュリティ",
-        "安全性評価"
-      ],
-      "affected_layers": [
-        "アプリ/API",
-        "データ/AI",
-        "ガバナンス/規制"
-      ],
-      "related_keywords": [
-        "CarryBench",
-        "AIエージェント",
-        "コード保守性",
-        "ソフトウェアテスト",
-        "SAST"
-      ],
-      "cdc_relevance": 1,
-      "cdc_context": [
-        "サービス企画",
-        "顧客課題"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "不明",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "情報収集",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "ソースコード診断",
-          "ブラックボックス診断"
-        ],
-        "products": [
-          "Python",
-          "Go",
-          "Rust",
-          "C++"
-        ],
-        "evidence": "CarryBench treats maintainability as the difficulty a fixed downstream worker experiences on a specified next task over a frozen artifact."
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "不明",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "不明",
-        "human_validation": "不明",
-        "service_implication": "AIが生成したコードに対するセキュリティ診断やパッチ適用時に、保守性やテスト容易性の低さから工数増大や改修ミスが生じる懸念がある。",
-        "source_evidence": "研究論文であり攻撃や脆弱性悪用を扱っていない。",
-        "evidence_status": "研究報告のみ",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "ソースコード・ソフトウェア供給網"
-        ],
-        "attack_methods": [],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "8d3ae65ef7ea",
-      "title": "ENS-LLM-IDS: Ensembles of Large Language Models for Network Intrusion Detection",
-      "summary": "arXiv:2612.45647v1 Announce Type: new \nAbstract: Network attacks continue to grow in number and complexity, which calls for accurate and adaptable intrusion detection. Large language models (LLMs) can classify network flows from a short prompt and need little or no training data. However, the performance of a single LLM varies strongly with the model, the prompting mode and the chosen examples. In this work, we study whether ensemble learning can overcome this limitation. We therefore develop ENS-LLM-IDS, a framework that combines the decisions of several LLMs without retraining them. ENS-LLM-IDS uses five open-weight LLMs, namely Qwen2.5, Gemma4, Llama3.3, Qwen3.8 and Phi4, in zero-shot, few-shot and retrieval modes. It covers more than 20 ways of combining them, including voting, bagging, boosting, stacking and hybrids with classical models. We evaluate these methods on two public datasets, 5G-NIDD and IDS2025. The experiments show that stacking helps most when the single models are weak. For example, it raises zero-shot accuracy on 5G-NIDD from 0.513 to 0.834. In retrieval mode, no LLM-only ensemble is significantly better than the best single LLM. A random forest trained on the same labelled flows is also stronger than stacked LLMs in zero-shot and few-shot modes. The LLMs add value on attack types that are absent from all labelled data. Combining them with a random forest raises mean recall on such attacks from 0.55 to 0.69 on 5G-NIDD, with a false positive rate of 0.07. We release our source code to support further research.",
-      "url": "https://arxiv.org/abs/2612.45647",
-      "ai_score": 3,
-      "cdc_pre_score": 1,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "診断サービス",
-        "企業インシデント"
-      ],
-      "engineering_topics": [],
-      "business_score": 6,
-      "source_region": "global",
-      "source_name": "arXiv cs.CR",
-      "source_tier": "C",
-      "published": "2026-12-30T14:00:00+09:00",
-      "title_ja": "ネットワーク侵入検知における大規模言語モデルのアンサンブル手法「ENS-LLM-IDS」の検証",
-      "summary_ja": "ネットワーク攻撃の高度化に伴いLLMを用いたフロー分類が注目されるが、単一モデルではプロンプトや例示への依存による性能変動が大きい。本研究では5つのオープンウェイトLLM（Qwen2.5、Llama3.3等）と20以上のアンサンブル手法を組み合わせた「ENS-LLM-IDS」を開発し、公開データセットで評価した。単一モデルが脆弱な場合はスタッキングが有効（ゼロショット精度0.513から0.834へ改善）であり、未知の攻撃タイプに対してはランダムフォレストと併用することで再現率が0.55から0.69に向上することを示した。",
-      "insight": "LLMを侵入検知（IDS/SOC運用）に組み込む際、単体利用よりも従来の機械学習モデル（ランダムフォレスト等）とのハイブリッドアンサンブルが未知脅威の検知補完として現実的であることが示されている。一方で、検索拡張（retrieval）モードではアンサンブルによる優位性が限定的であるなど、導入コストと推論レイテンシに対する投資対効果の精査が不可欠である。検知パイプラインへのLLM組み込みが誤検知率（FPR 0.07）を含め実運用に耐えうるか、CDC運用設計者は見極める必要がある。",
-      "importance": "中",
-      "importance_reason": "SOC/IDS運用の自動化におけるLLM活用限界とアンサンブルによる実用的な検知改善を数値で実証しているため。",
-      "tag_main_id": "ai_sec",
-      "tag_main_label": "AI×セキュリティ",
-      "tag_subs": [
-        "AIを使った防御",
-        "LLMセキュリティ"
+        "ペネトレーションテスト"
       ],
       "affected_layers": [
         "ネットワーク",
-        "データ/AI"
+        "ガバナンス/規制"
       ],
       "related_keywords": [
-        "ENS-LLM-IDS",
-        "侵入検知システム",
-        "アンサンブル学習",
-        "5G-NIDD",
-        "ランダムフォレスト"
+        "Suricata",
+        "Flow-export",
+        "Telemetry",
+        "Sessionization",
+        "NAT"
       ],
       "cdc_relevance": 3,
       "cdc_context": [
         "SOC運用変化",
-        "AI for Security"
+        "MDR/MSSP設計"
       ],
       "views": 0,
       "business": {
         "japan_relevance": "不明",
         "exploitation": "悪用未確認と明記",
-        "urgency": "早期評価",
+        "urgency": "情報収集",
         "lifecycle": [
           "不明"
         ],
@@ -402,23 +63,19 @@
           "不明"
         ],
         "products": [
-          "Qwen2.5",
-          "Gemma4",
-          "Llama3.3",
-          "Qwen3.8",
-          "Phi4"
+          "Suricata"
         ],
-        "evidence": "We evaluate these methods on two public datasets, 5G-NIDD and IDS2025."
+        "evidence": "Suricataの2バージョンを含むツールチェーンでのフローとアラートの突合に関する研究論文であり、実攻撃や悪用に関する記載はない。"
       },
       "attack": {
-        "initial_access": "ネットワークフローの流入",
+        "initial_access": "不明",
         "observed_impact": "不明",
         "japan_observation": "不明",
-        "assessment_preconditions": "ネットワークパケット/フロー情報の取得およびラベル付き/未ラベルデータの入力",
-        "test_scenario": "未知の攻撃パケットを含むフローデータをIDSモデルに入力し、単一モデルとアンサンブルモデル間での検知率・誤検知率を比較検証する。",
-        "human_validation": "誤検知（FPR 0.07）や未知攻撃検知時のアラート内容をアナリストが精査する。",
-        "service_implication": "従来のシグネチャや単一モデルでは見逃されるゼロデイ攻撃や未知の攻撃手法に対する検知カバレッジ拡大支援。",
-        "source_evidence": "Combining them with a random forest raises mean recall on such attacks from 0.55 to 0.69 on 5G-NIDD, with a false positive rate of 0.07.",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "監視・相関分析基盤において、フロー出力とアラートの結合ロジックが誤ったセッション同一視を起こしていないか回帰試験で検証する課題が考えられる。",
+        "source_evidence": "研究論文（arXiv:2612.48033v1）であり、サイバー攻撃や侵害インシデントに関する記述はない。",
         "evidence_status": "研究報告のみ",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
@@ -430,12 +87,265 @@
       }
     },
     {
-      "id": "3cb8fbf8ac45",
-      "title": "MCP-TRIDENT: Finding MCP Server Vulnerabilities through Repository-Adaptive Query Synthesis",
-      "summary": "arXiv:2612.46434v1 Announce Type: new \nAbstract: Model Context Protocol (MCP) connects AI agents to external systems, but vulnerabilities in otherwise trusted server code can expose sensitive operations to untrusted inputs. Detecting such flaws is challenging because inputs arrive through multiple MCP capabilities and server interfaces, while their paths to sensitive operations depend on each repository's implementation. We present MCP-TRIDENT, a repository-adaptive approach to detecting vulnerabilities in MCP servers. It identifies externally influenced inputs in MCP capabilities and server-facing interfaces, combines reusable CodeQL models with repository-specific query generation to recover candidate data flows, and assesses each flow against capability intent and security checks. We also construct MCP-RepoCVE, a benchmark of 129 disclosed CVEs organized into 114 vulnerable-patched version pairs. On this benchmark, MCP-TRIDENT achieves a best-observed recall of 91.47% and F1 score of 79.46%, while avoiding false positives on patched versions for up to 90 of the 129 CVEs. An ablation study shows that repository-adaptive query generation improves detection, and further analysis shows strong performance across diverse MCP entry points and code-flow complexities.",
-      "url": "https://arxiv.org/abs/2612.46434",
+      "id": "e798905ba7f0",
+      "title": "Agent-Based Test Assertion Generation via Diverse Perspective Aggregation",
+      "summary": "arXiv:2608.05822v2 Announce Type: replace \nAbstract: Test assertions are critical elements of unit tests, serving as checkpoints to validate expected behavior and ensure software correctness. Numerous techniques have been proposed to automate assertion generation, with recent progress notably driven by large language models (LLMs). Despite the promise, existing approaches such as ChatAssert suffer from modest accuracy, heavy reliance on oversampling, and vulnerability to model randomness due to one-shot prompting. To address these limitations, we propose AssertMate, a novel agent-based assertion generation framework that enhances the quality and reliability of LLM-generated assertions through three key components: (1) actual value construction that identifies assertion targets via static analysis and type-aware heuristics; (2) multi-perspective expected value prediction using code generation, retrieval-augmented generation (RAG), and chain-of-thought (CoT) reasoning agents; and (3) an LLM-as-a-Judge collaboration mechanism to select the most appropriate assertion. On Defects4J cases with human-written test prefixes, AssertMate achieves the highest compilation success, pass, and bug detection rates among the evaluated techniques. With EvoSuite-generated test prefixes, AssertMate covers and kills more mutants than any evaluated baseline while also detecting more real bugs. Ablation studies further support the effectiveness of its key components, particularly multi-perspective generation and candidate selection. Together, these findings suggest that combining static analysis with diverse reasoning perspectives and candidate aggregation can improve LLM-based assertion generation.",
+      "url": "https://arxiv.org/abs/2608.05822",
       "ai_score": 3,
-      "cdc_pre_score": 1,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価",
+        "生成コードの安全性評価"
+      ],
+      "business_score": 12,
+      "source_region": "global",
+      "source_name": "arXiv cs.SE",
+      "source_tier": "C",
+      "published": "2026-12-31T14:00:00+09:00",
+      "title_ja": "多様な視点の集約によるエージェントベースのテストアサーション自動生成手法",
+      "summary_ja": "単体テストにおける期待値検証を行うアサーションの生成を、LLMエージェントを用いて高度化する研究です。既存手法ChatAssertの精度課題に対し、静的解析による対象特定、RAGやCoTを用いた複数視点での生成、LLM-as-a-Judgeによる選定を組み合わせたAssertMateを提案しています。Defects4JやEvoSuite環境で評価し、コンパイル成功率やバグ検出率、ミュータント検出数の向上を確認しました。",
+      "insight": "ソースコード診断後の修正コードに対する回帰テスト生成や自動検証において、静的解析とLLM推論のハイブリッド構成が実用的な精度向上をもたらす可能性を示しています。修正案の機能維持や不具合検出を担保する自動テスト設計において、生成AIの出力選定に審査エージェントを用いる構成は参考になります。診断・修正パイプライン設計者は、自動生成されたアサーションが既存仕様を正しく網羅しているかをどう判定するか検討すべきです。",
+      "importance": "中",
+      "importance_reason": "ソフトウェアテスト自動化におけるバグ検出率向上と、静的解析とエージェント連携の実効性を示しているため。",
+      "tag_main_id": "biz_tech",
+      "tag_main_label": "ビジネス・技術動向",
+      "tag_subs": [
+        "研究・論文"
+      ],
+      "affected_layers": [
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "AssertMate",
+        "Defects4J",
+        "EvoSuite",
+        "Static Analysis",
+        "LLM-as-a-Judge"
+      ],
+      "cdc_relevance": 1,
+      "cdc_context": [
+        "サービス企画",
+        "AI for Security"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ソースコード診断",
+          "SAST"
+        ],
+        "products": [
+          "AssertMate",
+          "ChatAssert",
+          "EvoSuite"
+        ],
+        "evidence": "単体テストアサーション生成手法AssertMateの性能をDefects4J等のベンチマークで測定した研究であり悪用に関する記載はない。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "脆弱性修正後の回帰試験において、静的解析とLLMを組み合わせたテストケース生成ツールの導入効果を検証する課題が考えられる。",
+        "source_evidence": "研究論文（arXiv:2608.05822v2）であり、攻撃手法や実被害を扱ったものではない。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "ソースコード・ソフトウェア供給網"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "fb64167be288",
+      "title": "When Does a Tool-Using Agent Probe Again? A Falsifiable Black-Box Test of Circuit-Breaker Behavior in a Single-Configuration Pilot",
+      "summary": "arXiv:2612.48064v1 Announce Type: new \nAbstract: When a primary tool fails, engineers often wrap it in a Circuit Breaker: routing traffic to a fallback during cooldown, issuing one half-open probe once recovery is plausible, and restoring or re-opening the service from the probe outcome. Observing an LLM agent execute \"back off, retry once, recover\" in logs does not prove Circuit-Breaker reasoning: a blind timer, generic horizon exploration, or harness retries generate identical traces. We formulate a falsifiable black-box test as a finite-horizon partially observable restless service-selection task with zero access to weights, hidden chain-of-thought, or live services. Crossing remaining horizon ($T_{\\mathrm{end}}=4$ vs. $3$) with cross-slot persistence ($S$: persistent recovery vs. $I$: marginal-matched independent outcomes) at identical immediate payoffs yields an exact rational probing wedge $p/(1-p) < v/u < 2p/(1-p)$ where probing is optimal in $(S, T_{\\mathrm{end}}=4)$ alone ($D^\\star = 1$), whereas closed-loop $S$ traces alone are non-identifiable from a blind two-step timer ($D = 0$). We build ProbeGate, pairing public/oracle separation and role-swapped neutral aliases with an AST-isolated verifier enumerating all $N_h \\in \\{2, 6, 42, 1806\\}$ policy trees. After validating 10 scripted policies with zero model calls (Stage B0), a strictly budgeted pilot (Stage B1: 6 blocks, 168 isolated tool-free calls on gpt-5.3-codex at reasoning_effort=low, 0 retries) achieves 100.0% valid JSON, $D = 1.00$ (Manski bounds $[1.00, 1.00]$), 100.0% high-cost $(u,v)=(2,5)$ abstention, 100.0% role-swap accuracy, and $12/12$ exact closed-loop trajectories ($0.000$ gap). Per our $n < 20$ gate, we withhold population significance claims and identify explicit finite-tree arithmetic ($304.5$ reasoning tokens/call) as the strongest rival explanation, motivating a pivot to table-free health-log transfer (Stage B2).",
+      "url": "https://arxiv.org/abs/2612.48064",
+      "ai_score": 2,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断ハーネス",
+        "診断性能の評価"
+      ],
+      "business_score": 9,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-31T14:00:00+09:00",
+      "title_ja": "ツール利用AIエージェントのサーキットブレーカー挙動を検証するブラックボックステスト",
+      "summary_ja": "外部ツール障害時にフォールバックや再試行を行うAIエージェントのサーキットブレーカー挙動が、真の合理的推論か単なるタイマーかを判別する手法の研究です。重みや内部CoTにアクセスしないブラックボックステスト環境ProbeGateを構築し、特定条件下でのみ再試行が最適となるタスクを設計しました。パイロット実験において、gpt-5.3-codexを対象に検証を行い、閉ループ挙動の識別可能性と課題を整理しています。",
+      "insight": "AIエージェントが自律的にツールを呼び出す際の耐障害性や権限濫用、無限ループ防止メカニズムの評価に資する知見です。ブラックボックス診断において、エージェントの再試行やフォールバックが安全設計に基づくものかを外側から検証する手法の確立につながる可能性があります。AIセキュリティ評価者は、エージェントのツール再試行ロジックをどの評価ハーネスで安全にテストすべきかを検討する必要があります。",
+      "importance": "中",
+      "importance_reason": "AIエージェントのツール呼び出し・耐障害性の挙動をブラックボックスで厳密に検証する評価枠組みを提示しているため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
+      "tag_subs": [
+        "ツール悪用",
+        "監査・可観測性"
+      ],
+      "affected_layers": [
+        "データ/AI",
+        "アプリ/API"
+      ],
+      "related_keywords": [
+        "ProbeGate",
+        "Circuit Breaker",
+        "Black-Box Test",
+        "gpt-5.3-codex",
+        "Tool Use"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Security for AI",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用未確認と明記",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ブラックボックス診断",
+          "API診断"
+        ],
+        "products": [
+          "gpt-5.3-codex",
+          "ProbeGate"
+        ],
+        "evidence": "ツール利用エージェントのサーキットブレーカー挙動を評価するブラックボックステスト手法の研究であり、悪用に関する言及はない。"
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "不明",
+        "human_validation": "不明",
+        "service_implication": "AIエージェントが外部ツール障害時に意図せず過度な再試行や不適切なフォールバックを行わないか、ブラックボックステストで挙動検証を行う課題が考えられる。",
+        "source_evidence": "研究論文（arXiv:2612.48064v1）であり、攻撃インシデントや実際の悪用を扱ったものではない。",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "データ・AI・AIエージェント"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "bdab14238659",
+      "title": "Comparing Industries in Automated Web Security Assessments: Measurement, Standardization, and Blinded Archive Audit",
+      "summary": "arXiv:2612.47919v1 Announce Type: new \nAbstract: Peak Security completed 5,660 AI-assisted web security assessments across two operational waves in November 2026 (4,488 two-hour lead assessments and 1,172 3.5-hour enterprise assessments). We investigate how industry comparisons across ten economic verticals shift once assessment access, outcome-blind application structure, evidence adjudication, and intra-sector business heterogeneity are measured explicitly. In the lead cohort, original High or Critical report yield was 21.5 percentage points higher in real estate and hospitality (57.7%) than in finance and insurance (36.2%); in the separate enterprise cohort, the same contrast was +14.7 points (42.4% vs. 27.7%). Direct standardization on outcome-blind homepage archetype and achieved access reduced the lead contrast modestly to +18.2 points (95% CI 9.4 to 24.8; n >= 5 cells: +16.9 points), whereas conditioning on report-derived assessed surface -- a post-outcome variable subject to collider bias and 60% transcript concordance -- compressed the descriptive contrast to +12.5 points (n = 840). Across 240 stratified lead packets undergoing blinded multi-LLM archive review (no independent human security-engineer validation yet), model-adjudicated High or Critical yield declined from 44.0% to 35.5% (stratum-FPC Taylor-linearized 95% CI 32.2% to 38.8%), with independent model reviewers disagreeing by 7.1 points (42.2% vs. 35.1%; 95% CI 4.0 to 10.1). Continuous homepage embeddings reveal 35-to-38-point yield spreads inside single verticals (e.g., public REITs 29.5% vs. property-management SaaS 65.1%), showing that coarse industry labels mask substantial product-surface and review-calibration variation.",
+      "url": "https://arxiv.org/abs/2612.47919",
+      "ai_score": 2,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "診断技術・評価"
+      ],
+      "engineering_topics": [
+        "診断性能の評価"
+      ],
+      "business_score": 8,
+      "source_region": "global",
+      "source_name": "arXiv cs.CR",
+      "source_tier": "C",
+      "published": "2026-12-31T14:00:00+09:00",
+      "title_ja": "AI支援Webセキュリティ診断における業界間比較：測定・標準化・ブラインド監査の検証",
+      "summary_ja": "Peak Securityによる計5,660件のAI支援Web診断データを分析し、業界ごとの検出傾向や評価バイアスを検証した研究です。初期報告では不動産・宿泊業のHigh/Critical検出率が金融・保険業より最大21.5ポイント高い数値を示しました。しかし、ブラインド状態の複数LLMによるアーカイブレビュー（人間のセキュリティエンジニア検証は未実施）では重度検出率が44.0%から35.5%へ低下し、LLM間でも7.1ポイントの乖離が確認され、同一業界内でも製品特性により大きなばらつきが生じています。",
+      "insight": "AIを活用した自動Web診断はスクリーニングの高速化に寄与する一方で、LLMによる判定基準の不一致や誤検知・過大評価のリスクを抱えています。人間の専門家による最終トリアージを欠いた自動レポートの数値をそのままリスク評価に直結させる運用には慎重さが求められます。AI診断ツールの出力を過信せず、評価プロンプトやモデル特性に応じた検証設計をどのように組み込むべきかが問われます。",
+      "importance": "中",
+      "importance_reason": "AIを活用した脆弱性診断の大規模データをもとに、モデル間の判定ブレやバイアスなどの測定限界を実証しているため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
+      "tag_subs": [
+        "DAST",
+        "優先順位付け"
+      ],
+      "affected_layers": [
+        "アプリ/API",
+        "クラウド/サーバー",
+        "データ/AI"
+      ],
+      "related_keywords": [
+        "Peak Security",
+        "LLM監査",
+        "Webセキュリティ診断",
+        "自動評価バイアス"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "AI for Security",
+        "サービス企画"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "不明",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "不明"
+        ],
+        "products": [
+          "不明"
+        ],
+        "evidence": "Peak Security completed 5,660 AI-assisted web security assessments across two operational waves in November 2026."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "AI支援によるWeb診断時のHigh/Critical判定に対し、プロンプトやモデル監査による過大検出の検証を検討。",
+        "human_validation": "no independent human security-engineer validation yetと記載",
+        "service_implication": "AI自動診断レポートの判定を直接採用せず、人間のアナリストによる精査手順を診断サービスに組み込む検討が必要。",
+        "source_evidence": "Across 240 stratified lead packets undergoing blinded multi-LLM archive review (no independent human security-engineer validation yet), model-adjudicated High or Critical yield declined from 44.0% to 35.5%",
+        "evidence_status": "研究報告のみ",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "9b294a5fd670",
+      "title": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
+      "summary": "<p>AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs.</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/\">Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash </a> appeared first on <a href=\"https://www.microsoft.com/en-us/security/blog\">Microsoft Security Blog</a>.</p>",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
       "vulnerability_focus": true,
       "operations_focus": false,
       "business_topics": [
@@ -445,87 +355,253 @@
       "engineering_topics": [],
       "business_score": 6,
       "source_region": "global",
-      "source_name": "arXiv cs.CR",
-      "source_tier": "C",
-      "published": "2026-12-30T14:00:00+09:00",
-      "title_ja": "リポジトリ適応型クエリ生成によりMCPサーバーの脆弱性を検出する「MCP-TRIDENT」",
-      "summary_ja": "Model Context Protocol（MCP）はAIエージェントを外部システムに接続するが、信頼されたサーバー側の脆弱性により機密操作が信頼できない入力に晒されるリスクがある。本研究では、外部入力の特定とCodeQLモデル、リポジトリ固有のクエリ生成を組み合わせた静的解析手法「MCP-TRIDENT」を提案した。129件の既知CVEを含むベンチマーク「MCP-RepoCVE」において、再現率91.47%、F1スコア79.46%を達成し、修正版における誤検知も効果的に抑制することを示した。",
-      "insight": "AIエージェントのツール連携基盤として急速に普及するMCPサーバーに対するソースコード静的解析（SAST）の実装論として極めて実用性が高い。MCPケイパビリティを経由する外部入力から危険な操作へのデータフローを追跡する仕組みは、従来のWeb/API診断を拡張したエージェント連携層の診断サービス設計に直結する。MCPサーバー導入時のセキュリティレビューにおいて、ベンダー提供クエリだけでなくリポジトリ固有のフロー解析をどこまで自動化できるかが問われる。",
-      "importance": "高",
-      "importance_reason": "AIエージェントエコシステムの中核であるMCPサーバーの脆弱性検出を目的としたSAST手法とベンチマークを提示しており影響が大きいため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
+      "source_name": "Microsoft Security",
+      "source_tier": "B",
+      "published": "2027-01-01T05:00:00+09:00",
+      "title_ja": "MAI Cyber 2 Flashによるエージェント型サイバーセキュリティの経済性改善",
+      "summary_ja": "MicrosoftはMDASH向けにMAI Cyber 2 Flashを発表し、防御側のAI運用コストの最適化を打ち出しました。攻撃側のAI利用に伴う攻撃コスト低下に対抗し、防御側が脆弱性特定やペネトレーションテストの範囲を拡大できるよう支援します。モデル利用の経済性を改善することで、自律型エージェントを用いたセキュリティ運用の普及と効率化を目指しています。",
+      "insight": "AIエージェントによる自動ペネトレーションテストや診断支援は、診断カバレッジの向上とコスト低減の両立を促す可能性があります。一方で、ベンダーによる製品紹介の段階であり、実際の検出精度や安全性、誤検知率は外部検証が必要です。防御組織としてモデルの実行権限や自律エージェントの安全な運用枠組みをどう担保するかが重要です。",
+      "importance": "中",
+      "importance_reason": "大手ベンダーによるペンテストおよび脆弱性特定向けAIエージェントの低コスト化動向を示しているため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
       "tag_subs": [
-        "SAST",
-        "ソースコード診断",
-        "CVE"
+        "AIを使った防御",
+        "ペネトレーションテスト",
+        "LLMセキュリティ"
       ],
       "affected_layers": [
         "アプリ/API",
+        "クラウド/サーバー",
         "データ/AI"
       ],
       "related_keywords": [
-        "Model Context Protocol",
-        "MCP-TRIDENT",
-        "CodeQL",
-        "SAST",
-        "MCP-RepoCVE"
+        "MAI Cyber 2 Flash",
+        "MDASH",
+        "ペネトレーションテスト",
+        "エージェント型セキュリティ"
       ],
       "cdc_relevance": 2,
       "cdc_context": [
-        "Exposure管理",
-        "サービス企画",
-        "Security for AI"
+        "AI for Security",
+        "SOC運用変化",
+        "サービス企画"
       ],
       "views": 0,
       "business": {
         "japan_relevance": "不明",
-        "exploitation": "悪用未確認と明記",
+        "exploitation": "不明",
+        "urgency": "情報収集",
+        "lifecycle": [
+          "不明"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "MAI Cyber 2 Flash",
+          "MDASH"
+        ],
+        "evidence": "MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs."
+      },
+      "attack": {
+        "initial_access": "不明",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "AIエージェントによる自動ペンテストシナリオの再現性および対象資産への影響範囲の検証。",
+        "human_validation": "不明",
+        "service_implication": "ペンテストサービスでのAIエージェント活用に向け、テストの品質と安全性を担保するプロセスの策定が課題。",
+        "source_evidence": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing",
+        "evidence_status": "不明",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "外部公開資産",
+          "Web・API"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "9f4380cfc303",
+      "title": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+      "summary": "<p>Other noteworthy stories that might have slipped under the radar: Pentagon unveils new cyber strategy, ZeroTier hacked via suspected zero-day, Google adds cryptanalysis safeguards.</p>\n<p>The post <a href=\"https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/\">In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
+      "url": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "脆弱性管理",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "SecurityWeek",
+      "source_tier": "B",
+      "published": "2026-12-31T19:47:21+09:00",
+      "title_ja": "Anthropicのサイバー攻撃阻止、Starlinkハック、ZeroTierのゼロデイ疑いインシデント",
+      "summary_ja": "Anthropicによるサイバー攻撃阻止や10万ドルのStarlinkハッキング、Linuxバックドアなど複数インシデントが報じられています。また、ZeroTierがゼロデイ脆弱性の疑いによりハッキングを受けた事例や米国防総省の新サイバー戦略も紹介されています。最先端AI企業から通信、ネットワーク基盤に至る幅広い層で攻撃活動が表面化しています。",
+      "insight": "AI事業者やネットワーク基盤製品が直接的な標的となっており、ゼロデイの悪用疑いも含まれることからサプライチェーン全体の警戒が不可欠です。外部公開されたインフラ管理層の侵害は広範なラテラルムーブメントを招く懸念があります。未知の脆弱性やゼロデイの疑いがあるインシデントに対し、外部資産の即時隔離と露出管理をいかに迅速に実行できるかが問われます。",
+      "importance": "高",
+      "importance_reason": "AI企業への攻撃阻止やZeroTierのゼロデイ疑いなど、基盤層への攻撃事例が複数報告されているため。",
+      "tag_main_id": "attack",
+      "tag_main_label": "攻撃・脅威",
+      "tag_subs": [
+        "ゼロデイ",
+        "マルウェア",
+        "サプライチェーン攻撃"
+      ],
+      "affected_layers": [
+        "ネットワーク",
+        "クラウド/サーバー",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "Anthropic",
+        "ZeroTier",
+        "Starlink",
+        "Linuxバックドア",
+        "ゼロデイ"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Exposure管理",
+        "MDR/MSSP設計",
+        "CISO報告"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ペネトレーションテスト"
+        ],
+        "products": [
+          "ZeroTier",
+          "Starlink"
+        ],
+        "evidence": "ZeroTier hacked via suspected zero-day, Anthropic Foils Cyberattacks, Linux Backdoor."
+      },
+      "attack": {
+        "initial_access": "ZeroTierの疑われるゼロデイ等（抜粋記載）",
+        "observed_impact": "ZeroTierへのハッキング被害等（抜粋記載）",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "ZeroTierなどネットワーク基盤製品における既知・未知の露出状況を点検するシナリオの検討。",
+        "human_validation": "不明",
+        "service_implication": "基盤ネットワーク製品のゼロデイ疑い発生時に、対象資産の特定と緩和策を迅速に顧客へ提供するフローの整備。",
+        "source_evidence": "ZeroTier hacked via suspected zero-day, Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+        "evidence_status": "悪用確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "インフラ・ネットワーク",
+          "外部公開資産"
+        ],
+        "attack_methods": [],
+        "weaknesses": [],
+        "cve_ids": []
+      }
+    },
+    {
+      "id": "e1752da85130",
+      "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+      "summary": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week.\n\nThe AI behemoth detected and successfully blocked attempts to breach its systems, Reuters reported, citing a person familiar with the matter.\n\nThere is no evidence that the incident had any material impact, with no source code, customer or",
+      "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
+      "business_topics": [
+        "診断サービス",
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 6,
+      "source_region": "global",
+      "source_name": "The Hacker News",
+      "source_tier": "B",
+      "published": "2026-12-31T17:51:31+09:00",
+      "title_ja": "Anthropic社へのサイバー攻撃未遂、GoogleのGeminiコード窃取と類似の手法か",
+      "summary_ja": "AI開発企業Anthropic社が、GoogleのGemini関連コード窃取事案と類似したサイバー攻撃の標的となっていたことが報じられた。同社は侵入の試みを検知し防御に成功したとされている。現時点でソースコードや顧客情報への影響を含む重大な被害は確認されていない。",
+      "insight": "AIモデルを開発・運用する企業におけるソースコードや知的財産を標的とした攻撃の試みが表面化している。AI開発基盤やサプライチェーンを対象とする侵入経路の特定と、検知・防御体制の多層化が求められる。組織のAI開発環境やリポジトリの境界防御・アクセス制御が十分であるかを検証する設計が重要となる。",
+      "importance": "中",
+      "importance_reason": "主要AI企業を狙った攻撃試行であり、AIサプライチェーンおよびソースコード資産への脅威を示唆するため。",
+      "tag_main_id": "attack",
+      "tag_main_label": "攻撃・脅威",
+      "tag_subs": [
+        "サプライチェーン攻撃",
+        "APT"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "データ/AI",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "Anthropic",
+        "Google",
+        "Gemini",
+        "ソースコード窃取",
+        "AIセキュリティ"
+      ],
+      "cdc_relevance": 2,
+      "cdc_context": [
+        "Security for AI",
+        "Exposure管理",
+        "CISO報告"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
         "urgency": "早期評価",
         "lifecycle": [
           "不明"
         ],
         "assessments": [
-          "ソースコード診断",
-          "SAST"
+          "ペネトレーションテスト"
         ],
         "products": [
-          "Model Context Protocol (MCP) Server",
-          "CodeQL"
+          "不明"
         ],
-        "evidence": "On this benchmark, MCP-TRIDENT achieves a best-observed recall of 91.47% and F1 score of 79.46%... on a benchmark of 129 disclosed CVEs"
+        "evidence": "Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google"
       },
       "attack": {
-        "initial_access": "MCPケイパビリティおよびサーバー向けインターフェースからの外部入力",
-        "observed_impact": "機密操作の不正実行や外部からの不審なデータフローによる影響",
+        "initial_access": "不明",
+        "observed_impact": "重大な影響（ソースコードや顧客情報への被害）は確認されず防御に成功",
         "japan_observation": "不明",
-        "assessment_preconditions": "MCPサーバーのソースコードおよびCodeQL実行環境",
-        "test_scenario": "MCPインターフェースから入力を受領し機密操作関数へ到達するテイント解析クエリを実行し、入力検証の不備を検出する。",
-        "human_validation": "特定されたデータフローが意図した権限チェックやサニタイズを適切に経由しているかをコード上で目視確認する。",
-        "service_implication": "AIエージェント連携システムの導入・開発フェーズにおけるソースコード診断サービスメニューの拡張（MCP特化型SASTルールの適用）。",
-        "source_evidence": "inputs arrive through multiple MCP capabilities and server interfaces, while their paths to sensitive operations depend on each repository's implementation... benchmark of 129 disclosed CVEs",
-        "evidence_status": "研究報告のみ",
+        "assessment_preconditions": "不明",
+        "test_scenario": "AI開発環境やリポジトリへの不正アクセス経路および境界防御の検証シナリオが検討課題となる",
+        "human_validation": "不明",
+        "service_implication": "AI開発環境やモデルソースコード資産を対象とした侵入テスト・アクセス管理診断の要請が増加する可能性",
+        "source_evidence": "detected and successfully blocked attempts to breach its systems, no evidence that the incident had any material impact",
+        "evidence_status": "実被害確認",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
           "ソースコード・ソフトウェア供給網",
           "データ・AI・AIエージェント"
         ],
         "attack_methods": [],
-        "weaknesses": [
-          "外部入力の不適切な検証",
-          "不適切な権限チェック"
-        ],
+        "weaknesses": [],
         "cve_ids": []
       }
     },
     {
-      "id": "05763f56481f",
-      "title": "脆弱性悪用リストに4件追加、対応期限は元日 - 米当局",
-      "summary": "米当局は現地時間2026年12月29日、「悪用が確認された脆弱性カタログ（KEV）」に4件の脆弱性を追加した。米行政機関の対応期限は2027年1月1日と指定されている。",
-      "url": "https://www.security-next.com/194827",
+      "id": "1e223fc85bf4",
+      "title": "「PaperCut」や「Trellix」などの脆弱性悪用で注意喚起 - 米当局",
+      "summary": "米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は、悪用が確認されている脆弱性8件について注意喚起を行った。4製品が対象でいずれも年明け1月2日を対応期限としており、侵害調査も必要となる。",
+      "url": "https://www.security-next.com/194844",
       "ai_score": 1,
       "cdc_pre_score": 0,
-      "vulnerability_focus": true,
+      "vulnerability_focus": false,
       "operations_focus": false,
       "business_topics": [
         "脆弱性管理"
@@ -535,17 +611,17 @@
       "source_region": "JP",
       "source_name": "Security NEXT",
       "source_tier": "B",
-      "published": "2026-12-30T23:24:51+09:00",
-      "title_ja": "米CISA、悪用が確認された脆弱性カタログに4件を追加",
-      "summary_ja": "米当局は2026年12月29日、悪用が確認された脆弱性カタログ（KEV）に新たに4件の脆弱性を追加した。米行政機関に対しては2027年1月1日までの対応期限が指定されている。具体的な脆弱性の詳細や影響を受ける製品については記事内で個別に言及されていない。",
-      "insight": "KEVへの追加は悪用事実に基づく優先順位付けの重要な指標となる。脆弱性管理担当者は自社環境における対象資産の有無を迅速に確認し、パッチ適用の優先度を判断する必要がある。国内企業においてもCISAのKEV動向は外部公開資産のリスク管理における重要な参考情報となる。",
-      "importance": "中",
-      "importance_reason": "米CISAのKEVカタログへの追加情報であり、脆弱性管理における優先順位付けに直結するため。",
+      "published": "2026-12-31T23:22:36+09:00",
+      "title_ja": "CISA、PaperCutやTrellixなど悪用が確認された脆弱性8件について注意喚起",
+      "summary_ja": "米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は、悪用が確認された脆弱性8件に関する注意喚起を発表した。対象はPaperCutやTrellixなど4製品に及び、期日を定めた迅速な対応と侵害調査の実施を求めている。米連邦機関を主な対象としつつも、同製品を利用する組織全体にリスク低減を促す内容となっている。",
+      "insight": "既知の悪用脆弱性に対しては、単なるパッチ適用にとどまらず過去の侵害調査が必須とされるケースが増えている。診断実務においては、対象製品のバージョン調査だけでなく、すでに侵害を受けている可能性を考慮したログ分析や設定評価の連携が求められる。組織は悪用確認情報の公開を受け、自組織のExposure管理プロセスを迅速に稼働できるかが論点となる。",
+      "importance": "高",
+      "importance_reason": "CISAが悪用を確認した複数製品の脆弱性であり、侵害調査を含めた迅速な対応が求められているため。",
       "tag_main_id": "vuln",
       "tag_main_label": "脆弱性",
       "tag_subs": [
         "KEV",
-        "優先順位付け",
+        "修正・緩和",
         "パッチ未適用"
       ],
       "affected_layers": [
@@ -555,42 +631,47 @@
       "related_keywords": [
         "CISA",
         "KEV",
-        "脆弱性"
+        "PaperCut",
+        "Trellix",
+        "侵害調査"
       ],
-      "cdc_relevance": 2,
+      "cdc_relevance": 3,
       "cdc_context": [
         "Exposure管理",
+        "SOC運用変化",
         "CISO報告"
       ],
       "views": 0,
       "business": {
         "japan_relevance": "関連あり",
         "exploitation": "悪用確認あり",
-        "urgency": "早期評価",
+        "urgency": "緊急",
         "lifecycle": [
-          "不明"
+          "修正・緩和"
         ],
         "assessments": [
-          "不明"
+          "ブラックボックス診断"
         ],
         "products": [
-          "不明"
+          "PaperCut",
+          "Trellix"
         ],
-        "evidence": "米当局は現地時間2026年12月29日、悪用が確認された脆弱性カタログ（KEV）に4件の脆弱性を追加した。"
+        "evidence": "米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は、悪用が確認されている脆弱性8件について注意喚起を行った。"
       },
       "attack": {
         "initial_access": "不明",
-        "observed_impact": "不明",
+        "observed_impact": "侵害調査が必要とされる悪用の発生",
         "japan_observation": "不明",
         "assessment_preconditions": "不明",
-        "test_scenario": "不明",
+        "test_scenario": "PaperCutおよびTrellix製品における対象脆弱性の有無および侵害痕跡の確認が検討課題となる",
         "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "悪用が確認された脆弱性カタログ（KEV）に4件の脆弱性を追加した",
+        "service_implication": "該当製品を抱えるシステムに対する優先的な脆弱性診断および設定監査・インシデント兆候調査の実施",
+        "source_evidence": "悪用が確認されている脆弱性8件について注意喚起を行った。4製品が対象でいずれも年明け1月2日を対応期限としており、侵害調査も必要となる。",
         "evidence_status": "悪用確認",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
-          "外部公開資産"
+          "外部公開資産",
+          "インフラ・ネットワーク"
         ],
         "attack_methods": [],
         "weaknesses": [],
@@ -598,10 +679,10 @@
       }
     },
     {
-      "id": "4a9d86d4e885",
-      "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
-      "summary": "<div class=\"OutlineElement Ltr SCXW227576086 BCX8\">\n<p>CISA has added eight new vulnerabilities to its <a class=\"Hyperlink SCXW227576086 BCX8\" href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\" rel=\"noreferrer noopener\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p>\n<ul>\n<li>\n<div class=\"ListContainerWrapper SCXW225340855 BCX8\">\n<p lang=\"EN-US\"><a class=\"Hyperlink SCXW225340855 BCX8\" href=\"https://www.cve.org/CVERecord?id=",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "id": "b648ebb01cff",
+      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "summary": "<p>CISA has added one new vulnerability to its&nbsp;<a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\">Known Exploited Vulnerabilities (KEV) Catalog</a>, based on evidence of active exploitation.</p>\n<ul type=\"disc\">\n<li><a class=\"Hyperlink SCXW36387464 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-160777\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-160777</u></a> Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnera",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
       "ai_score": 1,
       "cdc_pre_score": 1,
       "vulnerability_focus": true,
@@ -614,36 +695,123 @@
       "source_region": "global",
       "source_name": "CISA",
       "source_tier": "A",
-      "published": "2026-12-30T21:00:00+09:00",
-      "title_ja": "米CISA、KEVカタログに新たに8件の脆弱性を追加",
-      "summary_ja": "CISAはアクティブな悪用の証拠に基づき、既知の悪用された脆弱性（KEV）カタログに新たに8件の脆弱性を追加した。これにより、組織は優先的な脆弱性対策と対応を求められる。具体的な脆弱性の詳細や影響範囲はCISAの公式カタログページに記載されている。",
-      "insight": "活発に悪用されている脆弱性が追加された事実を受け、自社ネットワークや公開資産における該当製品の有無を早急にスキャンする必要がある。脅威インテリジェンスを活用した効率的な脆弱性管理プロセスの構築が求められる。",
-      "importance": "中",
-      "importance_reason": "アクティブな悪用に基づくCISAのカタログ更新であり、迅速なリスク評価が必要なため。",
+      "published": "2026-12-31T21:00:00+09:00",
+      "title_ja": "CISA、HaloPSAの認証バイパス脆弱性（CVE-2026-160777）をKEVカタログに追加",
+      "summary_ja": "米CISAは、実環境での悪用が確認されたとしてHalo Service Solutions製「HaloPSA」の脆弱性（CVE-2026-160777）をKEVカタログに追加した。本脆弱性は代替パスまたはチャネルによる認証バイパスに起因するものである。悪用の事実に基づき、該当ソリューションを利用する組織に対して迅速な是正対応が求められている。",
+      "insight": "PSA（プロフェッショナルサービス自動化）ツールなどの運用管理製品における認証バイパスは、侵害時に広範な顧客環境や運用情報へアクセスされる重大なリスクとなる。診断業務においては、管理系APIやWebインターフェースの代替パスによる認証不備をブラックボックス／グレーボックスで漏れなく検出するテスト設計が求められる。再診断時にも修正が根本的なバイパス防止につながっているかを慎重に検証する必要がある。",
+      "importance": "高",
+      "importance_reason": "認証バイパス脆弱性の実悪用が確認され、KEVカタログに追加された緊急性の高い情報であるため。",
       "tag_main_id": "vuln",
       "tag_main_label": "脆弱性",
       "tag_subs": [
+        "認証バイパス",
         "KEV",
-        "エクスプロイト",
-        "優先順位付け"
+        "CVE"
       ],
       "affected_layers": [
-        "クラウド/サーバー",
-        "アプリ/API"
+        "アプリ/API",
+        "クラウド/サーバー"
       ],
       "related_keywords": [
         "CISA",
         "KEV",
-        "Known Exploited Vulnerabilities"
+        "HaloPSA",
+        "CVE-2026-160777",
+        "認証バイパス"
+      ],
+      "cdc_relevance": 3,
+      "cdc_context": [
+        "Exposure管理",
+        "SOC運用変化",
+        "MDR/MSSP設計"
+      ],
+      "views": 0,
+      "business": {
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
+        "urgency": "緊急",
+        "lifecycle": [
+          "修正・緩和"
+        ],
+        "assessments": [
+          "ブラックボックス診断"
+        ],
+        "products": [
+          "Halo Service Solutions HaloPSA"
+        ],
+        "evidence": "based on evidence of active exploitation... CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability"
+      },
+      "attack": {
+        "initial_access": "代替パスまたはチャネルによる認証バイパス",
+        "observed_impact": "不明",
+        "japan_observation": "不明",
+        "assessment_preconditions": "不明",
+        "test_scenario": "代替エンドポイントや特定チャネル経由での認証回避が可能かどうかのWeb/API検証が検討課題となる",
+        "human_validation": "不明",
+        "service_implication": "管理系SaaSやPSA製品のAPI診断・ペネトレーションテストにおいて、認証迂回パターンの検証項目を強化する必要性",
+        "source_evidence": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+        "evidence_status": "悪用確認",
+        "blackbox_testability": "判断材料不足",
+        "target_layers": [
+          "Web・API",
+          "外部公開資産"
+        ],
+        "attack_methods": [],
+        "weaknesses": [
+          "認証バイパス"
+        ],
+        "cve_ids": [
+          "CVE-2026-160777"
+        ]
+      }
+    },
+    {
+      "id": "804cc1dc9c41",
+      "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+      "summary": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+      "ai_score": 3,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
+      "operations_focus": false,
+      "business_topics": [
+        "企業インシデント"
+      ],
+      "engineering_topics": [],
+      "business_score": 3,
+      "source_region": "global",
+      "source_name": "Bleeping Computer",
+      "source_tier": "B",
+      "published": "2027-01-01T05:56:54+09:00",
+      "title_ja": "米バージニア州、AIを悪用したサイバー攻撃の激化を受けて非常事態を宣言",
+      "summary_ja": "米バージニア州のアビゲイル・スパンバーガー知事は、州機関を標的としたサイバー脅威および継続的な攻撃の激化を受けて非常事態を宣言した。この脅威の拡大には人工知能（AI）が悪用されていると指摘されている。州政府は重要インフラおよび行政機能の保護に向けて警戒と対策を強化している。",
+      "insight": "AIを利用した自動化・高頻度攻撃に対して、従来の境界防御や単発の診断では追従が困難になる可能性が考えられる。継続的なExposure管理と迅速な修正サイクルの確立が求められる。防御側における検知・初動対応の自動化をどの程度許容し統制すべきかが問われる。",
+      "importance": "高",
+      "importance_reason": "州政府がAI悪用攻撃の激化を理由に非常事態宣言を発令した異例の政策・インシデント事象であるため。",
+      "tag_main_id": "attack",
+      "tag_main_label": "攻撃・脅威",
+      "tag_subs": [
+        "AIを使った攻撃"
+      ],
+      "affected_layers": [
+        "クラウド/サーバー",
+        "ガバナンス/規制"
+      ],
+      "related_keywords": [
+        "バージニア州",
+        "AI悪用サイバー攻撃",
+        "非常事態宣言",
+        "州政府機関"
       ],
       "cdc_relevance": 2,
       "cdc_context": [
         "Exposure管理",
-        "CISO報告"
+        "CISO報告",
+        "AI for Security"
       ],
       "views": 0,
       "business": {
-        "japan_relevance": "関連あり",
+        "japan_relevance": "不明",
         "exploitation": "悪用確認あり",
         "urgency": "早期評価",
         "lifecycle": [
@@ -655,17 +823,17 @@
         "products": [
           "不明"
         ],
-        "evidence": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation."
+        "evidence": "Virginia Governor declared a state of emergency in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence."
       },
       "attack": {
         "initial_access": "不明",
-        "observed_impact": "不明",
+        "observed_impact": "州政府機関に対する継続的なサイバー攻撃と脅威の激化",
         "japan_observation": "不明",
         "assessment_preconditions": "不明",
         "test_scenario": "不明",
         "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "based on evidence of active exploitation",
+        "service_implication": "AI悪用攻撃に対する迅速な脆弱性特定とExposure管理サービスの需要が高まる可能性がある。",
+        "source_evidence": "ongoing cyberattacks targeting state agencies, fueled by artificial intelligence",
         "evidence_status": "悪用確認",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
@@ -677,162 +845,81 @@
       }
     },
     {
-      "id": "871d4ce5161f",
-      "title": "Abuse With RMMs: The Needle in a Haystack",
-      "summary": "<p>Discover how attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware, and how defenders can hunt malicious RMM abuse.</p>\n<p>The post <a href=\"https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/\">Abuse With RMMs: The Needle in a Haystack</a> appeared first on <a href=\"https://unit42.paloaltonetworks.com\">Unit 42</a>.</p>",
-      "url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
-      "vulnerability_focus": true,
-      "operations_focus": false,
-      "business_topics": [
-        "脆弱性管理"
-      ],
-      "engineering_topics": [],
-      "business_score": 4,
-      "source_region": "global",
-      "source_name": "Palo Alto Unit 42",
-      "source_tier": "A",
-      "published": "2026-12-29T00:00:14+09:00",
-      "title_ja": "正当なRMMツールを悪用したマルウェア展開の手法と防御策",
-      "summary_ja": "攻撃者がScreenConnectやAnyDeskといった正当なリモート監視・管理（RMM）ツールを悪用してマルウェアを展開する手口について解説している。ディフェンダーがこのような悪意あるRMMの乱用を検出・ハンティングする方法が示されている。セキュリティ監視における正規ツールの不正利用検知の重要性が強調されている。",
-      "insight": "正規ツールの悪用（Living off the Land）は従来のシグネチャベースの検知をすり抜けるため、行動分析や異常検知の導入が不可欠である。SOC運用においては、RMMツールの利用状況を常時監視し、承認されていない接続や挙動を検知するルールのチューニングが求められる。",
-      "importance": "高",
-      "importance_reason": "正規ツールの悪用手口と具体的な脅威ハンティングの手法を扱っており、SOC運用に直接役立つため。",
-      "tag_main_id": "attack",
-      "tag_main_label": "攻撃・脅威",
-      "tag_subs": [
-        "マルウェア",
-        "APT"
-      ],
-      "affected_layers": [
-        "デバイス/エッジ",
-        "ネットワーク"
-      ],
-      "related_keywords": [
-        "RMM",
-        "ScreenConnect",
-        "AnyDesk",
-        "Unit 42"
-      ],
-      "cdc_relevance": 3,
-      "cdc_context": [
-        "SOC運用変化",
-        "AI for Security"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "悪用確認あり",
-        "urgency": "情報収集",
-        "lifecycle": [
-          "不明"
-        ],
-        "assessments": [
-          "不明"
-        ],
-        "products": [
-          "ScreenConnect",
-          "AnyDesk"
-        ],
-        "evidence": "Discover how attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware, and how defenders can hunt malicious RMM abuse."
-      },
-      "attack": {
-        "initial_access": "不明",
-        "observed_impact": "マルウェアの展開",
-        "japan_observation": "不明",
-        "assessment_preconditions": "不明",
-        "test_scenario": "不明",
-        "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware",
-        "evidence_status": "悪用確認",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "デバイス・エンドポイント"
-        ],
-        "attack_methods": [
-          "RMMツールの悪用"
-        ],
-        "weaknesses": [],
-        "cve_ids": []
-      }
-    },
-    {
-      "id": "4f24812ffcbe",
-      "title": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks",
-      "summary": "<p>Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week.</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/\">Turning threat intelligence into action: Strengthening defenses against em",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+      "id": "4412bcfe3f67",
+      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+      "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
       "ai_score": 3,
-      "cdc_pre_score": 1,
-      "vulnerability_focus": true,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": false,
       "operations_focus": false,
       "business_topics": [
-        "AIエージェント"
+        "企業インシデント"
       ],
       "engineering_topics": [],
       "business_score": 3,
       "source_region": "global",
-      "source_name": "Microsoft Security",
+      "source_name": "Bleeping Computer",
       "source_tier": "B",
-      "published": "2026-12-31T06:00:00+09:00",
-      "title_ja": "AIを活用した攻撃に対する防御強化：脅威インテリジェンスの実践的活用",
-      "summary_ja": "Microsoftは、AIを活用した新たな脅威に対する防御策について、Microsoft PerceptionやMicrosoft Defenderの適用状況を発表した。12月11日の顧客向けガイダンスや12月21日のエージェント型防御の導入を基盤としている。報告された脅威インテリジェンスを具体的な防御アクションへと落とし込む手法を解説している。",
-      "insight": "AIを活用した攻撃の高度化に伴い、AIシステム自身の挙動監視やエージェント型防御の実装が求められる。自社のAI環境において、脅威インテリジェンスを迅速に検知ルールや防御策へ統合するプロセスを見直す必要がある。エージェント間の通信やツール実行時の権限管理は適切に実施されているか。",
+      "published": "2027-01-01T01:14:11+09:00",
+      "title_ja": "Anthropic、Google AI侵害の最中に受けた標的型サイバー攻撃の失敗を確認",
+      "summary_ja": "Anthropicは、攻撃者がGoogleに侵入しGemini AIモデル2件のコードを窃取したのと同時期に、自社もサイバー攻撃の標的となっていたことを確認した。同社によると、この攻撃は未遂に終わり失敗に終わったとされている。フロンティアAI開発企業に対する高度な偵察やサプライチェーン標的化が顕在化している。",
+      "insight": "AIモデルの重みやソースコードを狙う標的型攻撃がモデル開発基盤へ直接向かっている実態が示唆される。開発環境やCI/CDパイプライン、ソースコードリポジトリの厳格なアクセス制御とシークレット管理が急務となる。AIエコシステム全体の機密性を保証するためのペネトレーションテスト設計が今後の焦点となる。",
       "importance": "高",
-      "importance_reason": "AIを活用した新種の攻撃に対する具体的な防御アプローチを示しているため。",
-      "tag_main_id": "ai_sec",
-      "tag_main_label": "AI×セキュリティ",
+      "importance_reason": "主要フロンティアAIベンダーに対する同時多発的な攻撃と知的財産窃取の脅威を示すため。",
+      "tag_main_id": "attack",
+      "tag_main_label": "攻撃・脅威",
       "tag_subs": [
-        "LLMセキュリティ",
-        "AIを使った攻撃"
+        "APT",
+        "サプライチェーン攻撃"
       ],
       "affected_layers": [
-        "データ/AI",
-        "ネットワーク",
-        "クラウド/サーバー"
+        "クラウド/サーバー",
+        "データ/AI"
       ],
       "related_keywords": [
-        "Microsoft",
-        "Microsoft Defender",
-        "AI-powered attacks",
-        "Threat Intelligence"
+        "Anthropic",
+        "Google",
+        "Gemini",
+        "モデルコード窃取",
+        "未遂攻撃"
       ],
-      "cdc_relevance": 3,
+      "cdc_relevance": 2,
       "cdc_context": [
-        "AI for Security",
-        "Security for AI",
-        "SOC運用変化"
+        "Exposure管理",
+        "CISO報告",
+        "Security for AI"
       ],
       "views": 0,
       "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "情報収集",
+        "japan_relevance": "不明",
+        "exploitation": "悪用確認あり",
+        "urgency": "早期評価",
         "lifecycle": [
           "不明"
         ],
         "assessments": [
-          "不明"
+          "ソースコード診断",
+          "ペネトレーションテスト"
         ],
         "products": [
-          "Microsoft Defender",
-          "Microsoft Perception"
+          "Gemini"
         ],
-        "evidence": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week."
+        "evidence": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models."
       },
       "attack": {
         "initial_access": "不明",
-        "observed_impact": "不明",
+        "observed_impact": "GoogleからGemini AIモデル2件のコード窃取（Anthropic側は攻撃失敗）",
         "japan_observation": "不明",
         "assessment_preconditions": "不明",
-        "test_scenario": "不明",
+        "test_scenario": "AIモデルコードを管理するリポジトリおよび開発基盤への外部侵入経路をペネトレーションテストで検証する。",
         "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week.",
-        "evidence_status": "不明",
+        "service_implication": "AI開発サプライチェーンおよびコードリポジトリを対象としたセキュリティ評価・監査メニューの必要性が高まる可能性がある。",
+        "source_evidence": "Anthropic was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models",
+        "evidence_status": "実被害確認",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
+          "ソースコード・ソフトウェア供給網",
           "データ・AI・AIエージェント"
         ],
         "attack_methods": [],
@@ -841,86 +928,81 @@
       }
     },
     {
-      "id": "59f2aa42681d",
-      "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
-      "summary": "<p>The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog.</p>\n<p>The post <a href=\"https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/\">CISA Urges Immediate Patching of Seven Exploited Vulnerabilities</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
-      "url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+      "id": "a633e3ca1963",
+      "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+      "summary": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
       "ai_score": 1,
       "cdc_pre_score": 0,
-      "vulnerability_focus": true,
+      "vulnerability_focus": false,
       "operations_focus": false,
       "business_topics": [
-        "脆弱性管理"
+        "企業インシデント"
       ],
       "engineering_topics": [],
       "business_score": 3,
       "source_region": "global",
-      "source_name": "SecurityWeek",
+      "source_name": "Bleeping Computer",
       "source_tier": "B",
-      "published": "2026-12-31T02:34:33+09:00",
-      "title_ja": "CISA、悪用が確認された7件の脆弱性に対する即時パッチ適用を要請",
-      "summary_ja": "米CISAは、実際に悪用が確認された7件の脆弱性をKEVカタログに追加した。対象にはGLPI、Carel boss、Nu.Validator、Movable Type、SonicWall SMA 1000、Rocketの脆弱性が含まれている。組織に対して速やかなパッチ適用と脆弱性管理の徹底を求めている。",
-      "insight": "KEVカタログに追加された脆弱性は悪用リスクが極めて高いため、資産管理データベースと照合した迅速な優先順位付けとパッチ適用が必須である。自社環境に該当製品が存在するかどうかを速やかにスキャンし、影響度を評価するプロセスの確実性を高める必要がある。",
-      "importance": "高",
-      "importance_reason": "悪用が確認された複数の脆弱性がKEVに追加され、即時の対応が求められるため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
+      "published": "2027-01-01T00:49:47+09:00",
+      "title_ja": "Vail Resortsでデータ侵害発生、約890万人の顧客個人情報が漏えい",
+      "summary_ja": "脅迫グループ「Inception」が窃取データを公開したことを受け、Vail Resortsのシステムから約900万件のメールアドレスが漏洩したことが判明した。流出したデータには約890万人の顧客の個人情報が含まれているとされる。同グループによる金銭目的の恐喝活動の一環とみられている。",
+      "insight": "外部公開システムや関連インフラの脆弱性を起点とした恐喝・データ侵害インシデントへの対策強化が必要である。顧客データを保持するストレージやAPIに対する動的・静的診断による認証・認可不備の洗い出しが予防策として考慮される。二重恐喝モデルに対する再発防止策としてデータ最小化や暗号化の検証が問われる。",
+      "importance": "中",
+      "importance_reason": "約890万人規模という極めて大規模な個人情報漏洩インシデントであり、恐喝グループの活動を示すため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
       "tag_subs": [
-        "KEV",
-        "パッチ未適用",
-        "優先順位付け"
+        "データ侵害",
+        "個人情報流出"
       ],
       "affected_layers": [
         "クラウド/サーバー",
-        "ネットワーク"
+        "アプリ/API"
       ],
       "related_keywords": [
-        "CISA",
-        "KEV",
-        "SonicWall",
-        "Movable Type",
-        "GLPI"
+        "Vail Resorts",
+        "Inception",
+        "恐喝グループ",
+        "データ侵害",
+        "メールアドレス流出"
       ],
-      "cdc_relevance": 2,
+      "cdc_relevance": 1,
       "cdc_context": [
-        "Exposure管理",
+        "顧客課題",
         "CISO報告"
       ],
       "views": 0,
       "business": {
-        "japan_relevance": "関連あり",
+        "japan_relevance": "不明",
         "exploitation": "悪用確認あり",
-        "urgency": "緊急",
+        "urgency": "情報収集",
         "lifecycle": [
           "不明"
         ],
         "assessments": [
-          "不明"
+          "DAST",
+          "API診断"
         ],
         "products": [
-          "GLPI",
-          "Carel boss",
-          "Nu.Validator",
-          "Movable Type",
-          "SonicWall SMA 1000",
-          "Rocket"
+          "不明"
         ],
-        "evidence": "The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog."
+        "evidence": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data."
       },
       "attack": {
         "initial_access": "不明",
-        "observed_impact": "不明",
+        "observed_impact": "約890万人（約900万件のメールアドレス）の顧客個人情報の流出・公開",
         "japan_observation": "不明",
         "assessment_preconditions": "不明",
-        "test_scenario": "不明",
+        "test_scenario": "外部公開Web/APIや認証基盤からの不正データエクスポート可能性をDASTおよびAPI診断で検証するシナリオが考えられる。",
         "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog.",
-        "evidence_status": "複数機関が観測",
+        "service_implication": "顧客情報データベースやAPIエンドポイントにおけるデータ漏洩リスクを特定する診断シナリオの精緻化が考えられる。",
+        "source_evidence": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data.",
+        "evidence_status": "実被害確認",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
           "外部公開資産",
-          "インフラ・ネットワーク"
+          "Web・API"
         ],
         "attack_methods": [],
         "weaknesses": [],
@@ -928,100 +1010,12 @@
       }
     },
     {
-      "id": "607c8b9a6c3e",
-      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
-      "summary": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar.\n\nThe activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by",
-      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "id": "4c48a9f63eff",
+      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "summary": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform.\n\nAccording to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories.\n\nIn",
+      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
       "ai_score": 1,
       "cdc_pre_score": 1,
-      "vulnerability_focus": true,
-      "operations_focus": true,
-      "business_topics": [
-        "脆弱性管理"
-      ],
-      "engineering_topics": [],
-      "business_score": 3,
-      "source_region": "global",
-      "source_name": "The Hacker News",
-      "source_tier": "B",
-      "published": "2026-12-31T00:18:58+09:00",
-      "title_ja": "Citrix NetScalerの致命的な脆弱性を突いた大規模な悪用キャンペーンが発生",
-      "summary_ja": "SOCRadarの調査によると、認証バイパスの脆弱性（CVE-2026-19490）を悪用した大規模な攻撃キャンペーンが確認された。12月24日に69カ国の9,337台のCitrix NetScalerエンドポイントがスキャンされ、短時間で不正なセッションが取得された。該当の脆弱性はすでに修正されている。",
-      "insight": "認証バイパスの脆弱性は外部公開されたロードバランサーやVPN機器において極めて深刻な初期アクセス経路となる。外部公開資産に対するアタックサーフェス管理と、異常なセッション生成を検知する監視体制の構築が急務である。類似の機器において迅速な修正プログラムの適用が確実に行われていたか再診断を通じて検証すべきである。",
-      "importance": "高",
-      "importance_reason": "パッチ適用前の脆弱性を狙った大規模かつ高速な悪用キャンペーンが観測されたため。",
-      "tag_main_id": "attack",
-      "tag_main_label": "攻撃・脅威",
-      "tag_subs": [
-        "エクスプロイト",
-        "認証バイパス",
-        "CVE"
-      ],
-      "affected_layers": [
-        "ネットワーク"
-      ],
-      "related_keywords": [
-        "Citrix NetScaler",
-        "CVE-2026-19490",
-        "SOCRadar",
-        "認証バイパス"
-      ],
-      "cdc_relevance": 3,
-      "cdc_context": [
-        "SOC運用変化",
-        "Exposure管理",
-        "Identity/ITDR"
-      ],
-      "views": 0,
-      "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "悪用確認あり",
-        "urgency": "緊急",
-        "lifecycle": [
-          "修正・緩和"
-        ],
-        "assessments": [
-          "ペネトレーションテスト"
-        ],
-        "products": [
-          "Citrix NetScaler"
-        ],
-        "evidence": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar."
-      },
-      "attack": {
-        "initial_access": "認証バイパス脆弱性を利用したネットワーク経由のアクセス",
-        "observed_impact": "複数エンドポイントでの不正セッションの取得",
-        "japan_observation": "不明",
-        "assessment_preconditions": "対象機器にパッチが適用されていないこと",
-        "test_scenario": "CVE-2026-19490を悪用したセッション取得の成否検証",
-        "human_validation": "不明",
-        "service_implication": "外部公開VPN・ロードバランサー経由での内部ネットワークへの侵入リスク",
-        "source_evidence": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
-        "evidence_status": "悪用確認",
-        "blackbox_testability": "判断材料不足",
-        "target_layers": [
-          "外部公開資産",
-          "認証・ID"
-        ],
-        "attack_methods": [
-          "認証バイパス",
-          "スキャンおよび一括悪用"
-        ],
-        "weaknesses": [
-          "認証不備"
-        ],
-        "cve_ids": [
-          "CVE-2026-19490"
-        ]
-      }
-    },
-    {
-      "id": "f2b3a83bc2ad",
-      "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
-      "summary": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication.\n\nThe list of critical- and high-severity flaws is below -\n\n\n  CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the",
-      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
-      "ai_score": 1,
-      "cdc_pre_score": 0,
       "vulnerability_focus": true,
       "operations_focus": false,
       "business_topics": [
@@ -1032,79 +1026,82 @@
       "source_region": "global",
       "source_name": "The Hacker News",
       "source_tier": "B",
-      "published": "2026-12-31T00:07:26+09:00",
-      "title_ja": "Ubiquiti、UniFiルーター等の認証バイパスなど複数の重大な脆弱性を修正",
-      "summary_ja": "UbiquitiはUniFi OSにおける10件のセキュリティ不具合に対処するため、セキュリティアップデートをリリースした。これには機密情報の露出や認証バイパスにつながる可能性のある重大なバグが含まれている。影響を受ける製品にはUniFiルーター、ゲートウェイ、ファイアウォールが含まれる。",
-      "insight": "ネットワーク機器や境界防御デバイスの認証バイパスはインフラ全体の信頼を脅かすため、迅速な資産把握とパッチ適用の自動化が不可欠である。診断実務においては、外部公開資産やネットワーク機器のバージョン管理状況および設定不備の継続的なスキャンが求められる。",
+      "published": "2027-01-01T00:17:26+09:00",
+      "title_ja": "ZeroTierが未知の脆弱性悪用による侵害を発表、ネットワーク再作成を推奨",
+      "summary_ja": "仮想ネットワーキングソリューションを提供するZeroTierは、Legacy Centralプラットフォームの未知の脆弱性（ゼロデイの疑い）を悪用された不正アクセスインシデントを公表しました。同社によると侵害は2026年12月18日から22日の間に発生し、社内ネットワーク、データベース、限定的な請求データ、およびコードリポジトリが標的となりました。ZeroTierは影響を受けたユーザーに対してネットワークの再作成を呼びかけています。",
+      "insight": "インフラ仮想化サービスの侵害は、顧客側の論理ネットワーク全体や認証信頼境界に波及する恐れがあります。SaaS型ネットワーク基盤の侵害発生時に、サービス側が推奨する再構成措置を迅速に実行できるプロビジョニング体制が問われます。コードリポジトリへのアクセス懸念がある場合、製品の整合性検証および再診断プロセスの適用をどう担保すべきか検討が必要です。",
       "importance": "高",
-      "importance_reason": "重要度の高いネットワーク機器の認証バイパスおよび情報漏洩の脆弱性のため。",
-      "tag_main_id": "vuln",
-      "tag_main_label": "脆弱性",
+      "importance_reason": "ネットワーク基盤ベンダーにおけるゼロデイ悪用と顧客ネットワーク再作成を伴う侵害インシデントであるため。",
+      "tag_main_id": "incident",
+      "tag_main_label": "インシデント",
       "tag_subs": [
-        "CVE",
-        "パッチ未適用"
+        "データ侵害",
+        "ゼロデイ",
+        "情報漏洩"
       ],
       "affected_layers": [
         "ネットワーク",
-        "クラウド/サーバー"
+        "クラウド/サーバー",
+        "ガバナンス/規制"
       ],
       "related_keywords": [
-        "Ubiquiti",
-        "UniFi",
-        "CVE-2026-162355",
-        "認証バイパス"
+        "ZeroTier",
+        "Legacy Central",
+        "ゼロデイ",
+        "コードリポジトリ",
+        "不正アクセス"
       ],
-      "cdc_relevance": 2,
+      "cdc_relevance": 3,
       "cdc_context": [
-        "Exposure管理",
-        "SOC運用変化"
+        "SOC運用変化",
+        "MDR/MSSP設計",
+        "CISO報告",
+        "Exposure管理"
       ],
       "views": 0,
       "business": {
         "japan_relevance": "関連あり",
-        "exploitation": "悪用未確認と明記",
-        "urgency": "早期評価",
+        "exploitation": "悪用確認あり",
+        "urgency": "緊急",
         "lifecycle": [
-          "不明"
+          "修正・緩和",
+          "再診断"
         ],
         "assessments": [
-          "不明"
+          "ペネトレーションテスト"
         ],
         "products": [
-          "UniFi OS"
+          "ZeroTier Legacy Central"
         ],
-        "evidence": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs"
+        "evidence": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform."
       },
       "attack": {
-        "initial_access": "ネットワーク経由",
-        "observed_impact": "機密情報の露出、認証バイパス",
+        "initial_access": "Legacy Centralプラットフォームにおけるゼロデイの疑いがある脆弱性の悪用",
+        "observed_impact": "社内ネットワーク、データベース、一部の請求データ、コードリポジトリへの不正アクセス",
         "japan_observation": "不明",
         "assessment_preconditions": "不明",
-        "test_scenario": "不明",
+        "test_scenario": "外部公開管理コンソールおよび認証基盤における未知の認証バイパスやインジェクション脆弱性の検証シナリオ",
         "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "external control of file name or path vulnerability that could be exploited by an attacker",
-        "evidence_status": "PoCのみ",
+        "service_implication": "インフラ提供事業者の侵害に伴う、加入ネットワークの再構成支援や影響調査サービスの提供要否検討",
+        "source_evidence": "leveraging a suspected zero-day vulnerability in its Legacy Central platform... targeted its internal network, databases and limited billing data, and potentially code repositories.",
+        "evidence_status": "実被害確認",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
+          "外部公開資産",
           "インフラ・ネットワーク"
         ],
         "attack_methods": [
-          "パス遊走・制御"
+          "ゼロデイ"
         ],
-        "weaknesses": [
-          "認証バイパス"
-        ],
-        "cve_ids": [
-          "CVE-2026-162355"
-        ]
+        "weaknesses": [],
+        "cve_ids": []
       }
     },
     {
-      "id": "f4998619f064",
-      "title": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
-      "summary": "If you think targeted advertising is bad—wait until you see what happens when you ask AI agents to fix your life.",
-      "url": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/",
+      "id": "b203a72b0fdf",
+      "title": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security",
+      "summary": "",
+      "url": "https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security",
       "ai_score": 2,
       "cdc_pre_score": 0,
       "vulnerability_focus": false,
@@ -1115,151 +1112,1426 @@
       "engineering_topics": [],
       "business_score": 3,
       "source_region": "global",
-      "source_name": "Wired Security",
+      "source_name": "Dark Reading",
       "source_tier": "B",
-      "published": "2026-12-30T20:00:00+09:00",
-      "title_ja": "AIエージェントによる新たなオンラインプライバシーの侵害懸念",
-      "summary_ja": "ユーザーの生活やタスクを支援するために利用されるAIエージェントが、これまでにない全く新しい方法でオンラインプライバシーを破壊しているという懸念が指摘されている。従来のターゲティング広告を上回る範囲で個人情報や行動履歴が処理・収集されるリスクがある。利便性の裏にあるプライバシー侵害の構造的な課題が浮き彫りになっている。",
-      "insight": "AIエージェントが自律的に個人データを収集・処理する際の情報漏えいや意図しないデータ流出は、データ・AIレイヤーにおけるガバナンス上の大きな課題である。診断や評価においては、エージェントがアクセスする外部ツールやメモリ領域の権限管理、プライバシー保護の仕組みの検証が重要となる。",
+      "published": "2026-12-31T23:30:54+09:00",
+      "title_ja": "Quote-to-Cashシステムは自律型AIセキュリティの学習・検証には不適格",
+      "summary_ja": "自律型エージェントAIのセキュリティ検証において、基幹業務プロセスであるQuote-to-Cash（見積から回収まで）システムを対象とすることのリスクが指摘されています。提供抜粋では詳細な本文は記載されていませんが、タイトルにおいて重要な業務トランザクションをAIセキュリティの初期学習や実験環境とすることへの警鐘が示されています。AIエージェントの統制・権限検証の場を適切に選定することが提起されています。",
+      "insight": "AIエージェントの導入において、財務や受発注に直結する基幹プロセスへ安易に権限を付与することは、予期せぬ実行エラーやプロンプトインジェクション等による業務停止・金銭的損失を招く恐れがあります。エージェント検証においては、サンドボックス環境や隔離されたテスト環境を整備し、アクセス権限を最小化する段階的アプローチが重要です。AIエージェントの権限統制および監査ログ機構の確立がセキュリティ評価の前提となります。",
       "importance": "中",
-      "importance_reason": "AIエージェントの普及に伴う新たなプライバシーリスクとガバナンス上の課題を示すため。",
-      "tag_main_id": "ai_risk",
-      "tag_main_label": "AIリスク",
+      "importance_reason": "基幹ビジネスプロセスへのAIエージェント適用に伴うセキュリティ設計の注意点を提起しているため。",
+      "tag_main_id": "ai_sec",
+      "tag_main_label": "AI×セキュリティ",
       "tag_subs": [
-        "プライバシー侵害",
+        "権限・認可",
+        "ツール悪用",
         "LLMセキュリティ"
       ],
       "affected_layers": [
+        "アプリ/API",
         "データ/AI",
-        "アプリ/API"
+        "ガバナンス/規制"
       ],
       "related_keywords": [
-        "AIエージェント",
-        "プライバシー",
-        "パーソナライゼーション"
+        "Quote-to-Cash",
+        "Agentic AI",
+        "AIセキュリティ",
+        "権限管理"
       ],
       "cdc_relevance": 1,
       "cdc_context": [
-        "AI for Security"
+        "Security for AI",
+        "サービス企画",
+        "顧客課題"
       ],
       "views": 0,
       "business": {
         "japan_relevance": "不明",
-        "exploitation": "悪用未確認と明記",
+        "exploitation": "不明",
         "urgency": "情報収集",
         "lifecycle": [
           "不明"
         ],
         "assessments": [
-          "不明"
+          "API診断"
         ],
         "products": [
-          "AI Agents"
+          "不明"
         ],
-        "evidence": "AI Agents Are Destroying Online Privacy in Entirely New Ways"
+        "evidence": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security"
       },
       "attack": {
         "initial_access": "不明",
-        "observed_impact": "プライバシー侵害の可能性",
+        "observed_impact": "不明",
         "japan_observation": "不明",
         "assessment_preconditions": "不明",
-        "test_scenario": "不明",
+        "test_scenario": "AIエージェントに対する不正入力や権限昇格テストを非本番のサンドボックス環境で実施する検証計画",
         "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "ask AI agents to fix your life",
+        "service_implication": "AIエージェント診断サービスにおいて、業務インパクトの高いシステムへの適用リスクを評価する基準の策定検討",
+        "source_evidence": "不明",
         "evidence_status": "不明",
         "blackbox_testability": "判断材料不足",
-        "target_layers": [],
+        "target_layers": [
+          "データ・AI・AIエージェント"
+        ],
         "attack_methods": [],
         "weaknesses": [],
         "cve_ids": []
       }
     },
     {
-      "id": "f1b2739c63cf",
-      "title": "Oscar Health Data Breaches Impact 8.1 Million People",
-      "summary": "<p>Contact information, Social Security numbers, and health insurance details were stolen in three separate incidents.</p>\n<p>The post <a href=\"https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/\">Oscar Health Data Breaches Impact 8.1 Million People</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
-      "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
+      "id": "789533c02943",
+      "title": "The Good News: Cybersecurity's Bright Spots in 2026",
+      "summary": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year.",
+      "url": "https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026",
       "ai_score": 1,
-      "cdc_pre_score": 1,
-      "vulnerability_focus": false,
-      "operations_focus": true,
+      "cdc_pre_score": 0,
+      "vulnerability_focus": true,
+      "operations_focus": false,
       "business_topics": [
-        "企業インシデント"
+        "脆弱性管理"
       ],
       "engineering_topics": [],
       "business_score": 3,
       "source_region": "global",
-      "source_name": "SecurityWeek",
+      "source_name": "Dark Reading",
       "source_tier": "B",
-      "published": "2026-12-30T18:06:43+09:00",
-      "title_ja": "Oscar Healthで3件のデータ侵害が発生し、810万人規模に影響",
-      "summary_ja": "Oscar Healthにおいて3件の異なるインシデントによりデータ侵害が発生し、合計810万人に影響が及んだ。流出したデータには連絡先情報、社会保障番号（SSN）、健康保険の詳細が含まれている。大規模な個人情報の流出事案として、医療分野におけるセキュリティ管理の重要性を示している。",
-      "insight": "大規模な個人情報流出インシデントは、サプライチェーンやデータ保管レイヤーのセキュリティ不備に起因することが多い。実務においては、機密データへのアクセス制御、ダークウェブ監視、およびインシデント発生時の早期検知体制の整備が急務である。",
-      "importance": "高",
-      "importance_reason": "810万人という大規模な個人情報流出と医療セクターにおける深刻なデータ侵害のため。",
-      "tag_main_id": "incident",
-      "tag_main_label": "インシデント",
+      "published": "2026-12-31T23:00:00+09:00",
+      "title_ja": "2026年サイバーセキュリティの好材料：AIによるパッチ適用と協調体制の進展",
+      "summary_ja": "サイバー脅威の厳しい環境下において、業界リーダーらは2026年の明るい兆しとしてAIを活用したパッチ適用の進展を強調しています。コミュニティ全体の連携強化や、一般社会におけるセキュリティ意識の向上もポジティブな要素として挙げられています。防御側におけるAI自動化技術の進展が、脆弱性対応サイクルの迅速化に寄与しつつあることが示唆されています。",
+      "insight": "AIを活用したパッチ適用プロセスの進化は、修正ライフサイクルの短縮に大きく寄与する可能性があります。しかし、自動生成された修正コードの機能維持、安全性評価、および回帰試験の自動化がセットで機能しなければ、新たな脆弱性の混入リスクも懸念されます。再診断やCI/CDパイプラインとの統合において、AIパッチの信頼性をどのように評価・担保するかが実務上の重要課題となります。",
+      "importance": "中",
+      "importance_reason": "AIを活用した脆弱性パッチ適用や業界連携の進展が防御運用モデルに与える影響を示しているため。",
+      "tag_main_id": "vuln",
+      "tag_main_label": "脆弱性",
       "tag_subs": [
-        "データ侵害",
-        "情報漏洩"
+        "修正・緩和",
+        "優先順位付け",
+        "AIを使った防御"
       ],
       "affected_layers": [
-        "データ/AI",
-        "クラウド/サーバー"
+        "クラウド/サーバー",
+        "アプリ/API",
+        "ガバナンス/規制"
       ],
       "related_keywords": [
-        "Oscar Health",
-        "データ侵害",
-        "社会保障番号"
+        "AIパッチ適用",
+        "コミュニティ連携",
+        "脆弱性ライフサイクル",
+        "自動修復"
       ],
-      "cdc_relevance": 3,
+      "cdc_relevance": 2,
       "cdc_context": [
-        "SOC運用変化",
-        "CISO報告",
-        "顧客課題"
+        "Exposure管理",
+        "AI for Security",
+        "SOC運用変化"
       ],
       "views": 0,
       "business": {
-        "japan_relevance": "関連あり",
-        "exploitation": "悪用確認あり",
-        "urgency": "緊急",
+        "japan_relevance": "不明",
+        "exploitation": "不明",
+        "urgency": "情報収集",
         "lifecycle": [
-          "不明"
+          "修正・緩和",
+          "再診断"
         ],
         "assessments": [
-          "不明"
+          "ソースコード診断",
+          "SAST"
         ],
         "products": [
-          "Oscar Health Services"
+          "不明"
         ],
-        "evidence": "Contact information, Social Security numbers, and health insurance details were stolen in three separate incidents."
+        "evidence": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year."
       },
       "attack": {
         "initial_access": "不明",
-        "observed_impact": "個人情報の流出、データ侵害",
+        "observed_impact": "不明",
         "japan_observation": "不明",
         "assessment_preconditions": "不明",
-        "test_scenario": "不明",
+        "test_scenario": "AIが生成した修正パッチに対する回帰試験および脆弱性再発防止検証シナリオ",
         "human_validation": "不明",
-        "service_implication": "不明",
-        "source_evidence": "Contact information, Social Security numbers, and health insurance details were stolen in three separate incidents.",
-        "evidence_status": "実被害確認",
+        "service_implication": "脆弱性管理サービスにおける自動修復パッチの妥当性評価および再診断プロセスの体系化検討",
+        "source_evidence": "不明",
+        "evidence_status": "不明",
         "blackbox_testability": "判断材料不足",
         "target_layers": [
-          "データ・AI・AIエージェント"
+          "ソースコード・ソフトウェア供給網"
         ],
-        "attack_methods": [
-          "不正アクセス"
-        ],
-        "weaknesses": [
-          "情報漏洩"
-        ],
+        "attack_methods": [],
+        "weaknesses": [],
         "cve_ids": []
       }
     }
   ],
   "history": [
+    {
+      "date": "2027-01-01",
+      "articles": [
+        {
+          "id": "02161e210121",
+          "title": "Silent Mixed-Record Linkage in Network Security Telemetry: Packet-Truth Evaluation of Flow and Alert Correlation Under Observability Contracts",
+          "summary": "arXiv:2612.48033v1 Announce Type: cross \nAbstract: Network monitoring and security operations routinely join flow-export records with intrusion-detection alerts and treat a single surviving match as a same-session label. Export interfaces leave cross-source session identity to implementations, so identifier reuse, clock declarations, network address translation (NAT), export windows, and sessionization can make one exported record compatible with several packet histories. This study measures that failure under packet-owner truth fixed before export. A preregistered benchmark crosses 12 mechanism arms, 12 pseudorandom seeds, two Suricata versions, and two independently implemented exporter stages, and applies four truth-blind linkage rules to 3,456 generator-side pairs in 576 toolchain invocations. For every exported record, packet counts derived from the private packet ledger agree with the exporters' own counts, supporting the reconstructed record membership. Unsafe joins were silent; multiplicity abstention never occurred, and in five unsafe arms every singleton accepted by declared-contract linkage was mixed or wrong. An interval-freshness guard mainly exchanged coverage for abstention, leaving those five accepted-case rates at 1.0 while abstaining on 206 content-correct pair-level feed draws. The two exporter stages agreed on every outcome and selected generator session, yet closed the target record at different times for 432 pairs. An enterprise-firewall audit and a public-testbed stress test show the practical relevance of reuse and export-window sensitivity without being pooled with the controlled results. The frozen benchmark gives exporter, collector, and correlator operators a regression test that separates observed uniqueness, same-session truth, and implementation agreement at the outcome and record layers.",
+          "url": "https://arxiv.org/abs/2612.48033",
+          "ai_score": 1,
+          "cdc_pre_score": 1,
+          "vulnerability_focus": true,
+          "operations_focus": true,
+          "business_topics": [
+            "企業インシデント",
+            "診断技術・評価"
+          ],
+          "engineering_topics": [
+            "修正・再診断の評価",
+            "評価基盤・データセット"
+          ],
+          "business_score": 12,
+          "source_region": "global",
+          "source_name": "arXiv cs.CR",
+          "source_tier": "C",
+          "published": "2026-12-31T14:00:00+09:00",
+          "title_ja": "ネットワークセキュリティテレメトリにおける混合レコード誤紐付けの実証評価",
+          "summary_ja": "フロー出力レコードと侵入検知アラートを突合する運用において、同一セッション判定の誤りが生じる課題を評価した研究です。識別子再利用やNAT、出力ウィンドウ等の影響を事前検証可能なパケット台帳を用いて12種類の機構とSuricata等で計測しました。宣言された契約に基づく単一合致判定でも混合や誤りが静かに発生し、鮮度ガードの導入はカバレッジ低下を招くことが示されました。",
+          "insight": "ログ相関やNDR、SIEMでのアラート紐付けにおいて、単一一致であっても別セッションが誤結合されるリスクが実験的に示されています。インシデント調査やペネトレーションテストのログ追跡では、フロー情報の完全一致を過信せず多層的な検証が必要です。監視パイプラインの設計者は、同一セッション判定の誤結合を検知・制御する仕組みをどう担保すべきかという問いに向き合う必要があります。",
+          "importance": "中",
+          "importance_reason": "SOCやインシデント分析の基盤となるフローとIDSアラートの突合における構造的な誤結合リスクを実証しているため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "Exposure管理",
+            "ペネトレーションテスト"
+          ],
+          "affected_layers": [
+            "ネットワーク",
+            "ガバナンス/規制"
+          ],
+          "related_keywords": [
+            "Suricata",
+            "Flow-export",
+            "Telemetry",
+            "Sessionization",
+            "NAT"
+          ],
+          "cdc_relevance": 3,
+          "cdc_context": [
+            "SOC運用変化",
+            "MDR/MSSP設計"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "不明"
+            ],
+            "products": [
+              "Suricata"
+            ],
+            "evidence": "Suricataの2バージョンを含むツールチェーンでのフローとアラートの突合に関する研究論文であり、実攻撃や悪用に関する記載はない。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "監視・相関分析基盤において、フロー出力とアラートの結合ロジックが誤ったセッション同一視を起こしていないか回帰試験で検証する課題が考えられる。",
+            "source_evidence": "研究論文（arXiv:2612.48033v1）であり、サイバー攻撃や侵害インシデントに関する記述はない。",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "インフラ・ネットワーク"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "e798905ba7f0",
+          "title": "Agent-Based Test Assertion Generation via Diverse Perspective Aggregation",
+          "summary": "arXiv:2608.05822v2 Announce Type: replace \nAbstract: Test assertions are critical elements of unit tests, serving as checkpoints to validate expected behavior and ensure software correctness. Numerous techniques have been proposed to automate assertion generation, with recent progress notably driven by large language models (LLMs). Despite the promise, existing approaches such as ChatAssert suffer from modest accuracy, heavy reliance on oversampling, and vulnerability to model randomness due to one-shot prompting. To address these limitations, we propose AssertMate, a novel agent-based assertion generation framework that enhances the quality and reliability of LLM-generated assertions through three key components: (1) actual value construction that identifies assertion targets via static analysis and type-aware heuristics; (2) multi-perspective expected value prediction using code generation, retrieval-augmented generation (RAG), and chain-of-thought (CoT) reasoning agents; and (3) an LLM-as-a-Judge collaboration mechanism to select the most appropriate assertion. On Defects4J cases with human-written test prefixes, AssertMate achieves the highest compilation success, pass, and bug detection rates among the evaluated techniques. With EvoSuite-generated test prefixes, AssertMate covers and kills more mutants than any evaluated baseline while also detecting more real bugs. Ablation studies further support the effectiveness of its key components, particularly multi-perspective generation and candidate selection. Together, these findings suggest that combining static analysis with diverse reasoning perspectives and candidate aggregation can improve LLM-based assertion generation.",
+          "url": "https://arxiv.org/abs/2608.05822",
+          "ai_score": 3,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "診断技術・評価"
+          ],
+          "engineering_topics": [
+            "診断性能の評価",
+            "生成コードの安全性評価"
+          ],
+          "business_score": 12,
+          "source_region": "global",
+          "source_name": "arXiv cs.SE",
+          "source_tier": "C",
+          "published": "2026-12-31T14:00:00+09:00",
+          "title_ja": "多様な視点の集約によるエージェントベースのテストアサーション自動生成手法",
+          "summary_ja": "単体テストにおける期待値検証を行うアサーションの生成を、LLMエージェントを用いて高度化する研究です。既存手法ChatAssertの精度課題に対し、静的解析による対象特定、RAGやCoTを用いた複数視点での生成、LLM-as-a-Judgeによる選定を組み合わせたAssertMateを提案しています。Defects4JやEvoSuite環境で評価し、コンパイル成功率やバグ検出率、ミュータント検出数の向上を確認しました。",
+          "insight": "ソースコード診断後の修正コードに対する回帰テスト生成や自動検証において、静的解析とLLM推論のハイブリッド構成が実用的な精度向上をもたらす可能性を示しています。修正案の機能維持や不具合検出を担保する自動テスト設計において、生成AIの出力選定に審査エージェントを用いる構成は参考になります。診断・修正パイプライン設計者は、自動生成されたアサーションが既存仕様を正しく網羅しているかをどう判定するか検討すべきです。",
+          "importance": "中",
+          "importance_reason": "ソフトウェアテスト自動化におけるバグ検出率向上と、静的解析とエージェント連携の実効性を示しているため。",
+          "tag_main_id": "biz_tech",
+          "tag_main_label": "ビジネス・技術動向",
+          "tag_subs": [
+            "研究・論文"
+          ],
+          "affected_layers": [
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "AssertMate",
+            "Defects4J",
+            "EvoSuite",
+            "Static Analysis",
+            "LLM-as-a-Judge"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "サービス企画",
+            "AI for Security"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ソースコード診断",
+              "SAST"
+            ],
+            "products": [
+              "AssertMate",
+              "ChatAssert",
+              "EvoSuite"
+            ],
+            "evidence": "単体テストアサーション生成手法AssertMateの性能をDefects4J等のベンチマークで測定した研究であり悪用に関する記載はない。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "脆弱性修正後の回帰試験において、静的解析とLLMを組み合わせたテストケース生成ツールの導入効果を検証する課題が考えられる。",
+            "source_evidence": "研究論文（arXiv:2608.05822v2）であり、攻撃手法や実被害を扱ったものではない。",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "ソースコード・ソフトウェア供給網"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "fb64167be288",
+          "title": "When Does a Tool-Using Agent Probe Again? A Falsifiable Black-Box Test of Circuit-Breaker Behavior in a Single-Configuration Pilot",
+          "summary": "arXiv:2612.48064v1 Announce Type: new \nAbstract: When a primary tool fails, engineers often wrap it in a Circuit Breaker: routing traffic to a fallback during cooldown, issuing one half-open probe once recovery is plausible, and restoring or re-opening the service from the probe outcome. Observing an LLM agent execute \"back off, retry once, recover\" in logs does not prove Circuit-Breaker reasoning: a blind timer, generic horizon exploration, or harness retries generate identical traces. We formulate a falsifiable black-box test as a finite-horizon partially observable restless service-selection task with zero access to weights, hidden chain-of-thought, or live services. Crossing remaining horizon ($T_{\\mathrm{end}}=4$ vs. $3$) with cross-slot persistence ($S$: persistent recovery vs. $I$: marginal-matched independent outcomes) at identical immediate payoffs yields an exact rational probing wedge $p/(1-p) < v/u < 2p/(1-p)$ where probing is optimal in $(S, T_{\\mathrm{end}}=4)$ alone ($D^\\star = 1$), whereas closed-loop $S$ traces alone are non-identifiable from a blind two-step timer ($D = 0$). We build ProbeGate, pairing public/oracle separation and role-swapped neutral aliases with an AST-isolated verifier enumerating all $N_h \\in \\{2, 6, 42, 1806\\}$ policy trees. After validating 10 scripted policies with zero model calls (Stage B0), a strictly budgeted pilot (Stage B1: 6 blocks, 168 isolated tool-free calls on gpt-5.3-codex at reasoning_effort=low, 0 retries) achieves 100.0% valid JSON, $D = 1.00$ (Manski bounds $[1.00, 1.00]$), 100.0% high-cost $(u,v)=(2,5)$ abstention, 100.0% role-swap accuracy, and $12/12$ exact closed-loop trajectories ($0.000$ gap). Per our $n < 20$ gate, we withhold population significance claims and identify explicit finite-tree arithmetic ($304.5$ reasoning tokens/call) as the strongest rival explanation, motivating a pivot to table-free health-log transfer (Stage B2).",
+          "url": "https://arxiv.org/abs/2612.48064",
+          "ai_score": 2,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "診断技術・評価"
+          ],
+          "engineering_topics": [
+            "診断ハーネス",
+            "診断性能の評価"
+          ],
+          "business_score": 9,
+          "source_region": "global",
+          "source_name": "arXiv cs.CR",
+          "source_tier": "C",
+          "published": "2026-12-31T14:00:00+09:00",
+          "title_ja": "ツール利用AIエージェントのサーキットブレーカー挙動を検証するブラックボックステスト",
+          "summary_ja": "外部ツール障害時にフォールバックや再試行を行うAIエージェントのサーキットブレーカー挙動が、真の合理的推論か単なるタイマーかを判別する手法の研究です。重みや内部CoTにアクセスしないブラックボックステスト環境ProbeGateを構築し、特定条件下でのみ再試行が最適となるタスクを設計しました。パイロット実験において、gpt-5.3-codexを対象に検証を行い、閉ループ挙動の識別可能性と課題を整理しています。",
+          "insight": "AIエージェントが自律的にツールを呼び出す際の耐障害性や権限濫用、無限ループ防止メカニズムの評価に資する知見です。ブラックボックス診断において、エージェントの再試行やフォールバックが安全設計に基づくものかを外側から検証する手法の確立につながる可能性があります。AIセキュリティ評価者は、エージェントのツール再試行ロジックをどの評価ハーネスで安全にテストすべきかを検討する必要があります。",
+          "importance": "中",
+          "importance_reason": "AIエージェントのツール呼び出し・耐障害性の挙動をブラックボックスで厳密に検証する評価枠組みを提示しているため。",
+          "tag_main_id": "ai_sec",
+          "tag_main_label": "AI×セキュリティ",
+          "tag_subs": [
+            "ツール悪用",
+            "監査・可観測性"
+          ],
+          "affected_layers": [
+            "データ/AI",
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "ProbeGate",
+            "Circuit Breaker",
+            "Black-Box Test",
+            "gpt-5.3-codex",
+            "Tool Use"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Security for AI",
+            "サービス企画"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用未確認と明記",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "ブラックボックス診断",
+              "API診断"
+            ],
+            "products": [
+              "gpt-5.3-codex",
+              "ProbeGate"
+            ],
+            "evidence": "ツール利用エージェントのサーキットブレーカー挙動を評価するブラックボックステスト手法の研究であり、悪用に関する言及はない。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "AIエージェントが外部ツール障害時に意図せず過度な再試行や不適切なフォールバックを行わないか、ブラックボックステストで挙動検証を行う課題が考えられる。",
+            "source_evidence": "研究論文（arXiv:2612.48064v1）であり、攻撃インシデントや実際の悪用を扱ったものではない。",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "データ・AI・AIエージェント"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "bdab14238659",
+          "title": "Comparing Industries in Automated Web Security Assessments: Measurement, Standardization, and Blinded Archive Audit",
+          "summary": "arXiv:2612.47919v1 Announce Type: new \nAbstract: Peak Security completed 5,660 AI-assisted web security assessments across two operational waves in November 2026 (4,488 two-hour lead assessments and 1,172 3.5-hour enterprise assessments). We investigate how industry comparisons across ten economic verticals shift once assessment access, outcome-blind application structure, evidence adjudication, and intra-sector business heterogeneity are measured explicitly. In the lead cohort, original High or Critical report yield was 21.5 percentage points higher in real estate and hospitality (57.7%) than in finance and insurance (36.2%); in the separate enterprise cohort, the same contrast was +14.7 points (42.4% vs. 27.7%). Direct standardization on outcome-blind homepage archetype and achieved access reduced the lead contrast modestly to +18.2 points (95% CI 9.4 to 24.8; n >= 5 cells: +16.9 points), whereas conditioning on report-derived assessed surface -- a post-outcome variable subject to collider bias and 60% transcript concordance -- compressed the descriptive contrast to +12.5 points (n = 840). Across 240 stratified lead packets undergoing blinded multi-LLM archive review (no independent human security-engineer validation yet), model-adjudicated High or Critical yield declined from 44.0% to 35.5% (stratum-FPC Taylor-linearized 95% CI 32.2% to 38.8%), with independent model reviewers disagreeing by 7.1 points (42.2% vs. 35.1%; 95% CI 4.0 to 10.1). Continuous homepage embeddings reveal 35-to-38-point yield spreads inside single verticals (e.g., public REITs 29.5% vs. property-management SaaS 65.1%), showing that coarse industry labels mask substantial product-surface and review-calibration variation.",
+          "url": "https://arxiv.org/abs/2612.47919",
+          "ai_score": 2,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "診断技術・評価"
+          ],
+          "engineering_topics": [
+            "診断性能の評価"
+          ],
+          "business_score": 8,
+          "source_region": "global",
+          "source_name": "arXiv cs.CR",
+          "source_tier": "C",
+          "published": "2026-12-31T14:00:00+09:00",
+          "title_ja": "AI支援Webセキュリティ診断における業界間比較：測定・標準化・ブラインド監査の検証",
+          "summary_ja": "Peak Securityによる計5,660件のAI支援Web診断データを分析し、業界ごとの検出傾向や評価バイアスを検証した研究です。初期報告では不動産・宿泊業のHigh/Critical検出率が金融・保険業より最大21.5ポイント高い数値を示しました。しかし、ブラインド状態の複数LLMによるアーカイブレビュー（人間のセキュリティエンジニア検証は未実施）では重度検出率が44.0%から35.5%へ低下し、LLM間でも7.1ポイントの乖離が確認され、同一業界内でも製品特性により大きなばらつきが生じています。",
+          "insight": "AIを活用した自動Web診断はスクリーニングの高速化に寄与する一方で、LLMによる判定基準の不一致や誤検知・過大評価のリスクを抱えています。人間の専門家による最終トリアージを欠いた自動レポートの数値をそのままリスク評価に直結させる運用には慎重さが求められます。AI診断ツールの出力を過信せず、評価プロンプトやモデル特性に応じた検証設計をどのように組み込むべきかが問われます。",
+          "importance": "中",
+          "importance_reason": "AIを活用した脆弱性診断の大規模データをもとに、モデル間の判定ブレやバイアスなどの測定限界を実証しているため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "DAST",
+            "優先順位付け"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "クラウド/サーバー",
+            "データ/AI"
+          ],
+          "related_keywords": [
+            "Peak Security",
+            "LLM監査",
+            "Webセキュリティ診断",
+            "自動評価バイアス"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "AI for Security",
+            "サービス企画"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "不明",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "不明"
+            ],
+            "products": [
+              "不明"
+            ],
+            "evidence": "Peak Security completed 5,660 AI-assisted web security assessments across two operational waves in November 2026."
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "AI支援によるWeb診断時のHigh/Critical判定に対し、プロンプトやモデル監査による過大検出の検証を検討。",
+            "human_validation": "no independent human security-engineer validation yetと記載",
+            "service_implication": "AI自動診断レポートの判定を直接採用せず、人間のアナリストによる精査手順を診断サービスに組み込む検討が必要。",
+            "source_evidence": "Across 240 stratified lead packets undergoing blinded multi-LLM archive review (no independent human security-engineer validation yet), model-adjudicated High or Critical yield declined from 44.0% to 35.5%",
+            "evidence_status": "研究報告のみ",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "Web・API"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "9b294a5fd670",
+          "title": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
+          "summary": "<p>AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs.</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/\">Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash </a> appeared first on <a href=\"https://www.microsoft.com/en-us/security/blog\">Microsoft Security Blog</a>.</p>",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",
+          "ai_score": 3,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "AIエージェント"
+          ],
+          "engineering_topics": [],
+          "business_score": 6,
+          "source_region": "global",
+          "source_name": "Microsoft Security",
+          "source_tier": "B",
+          "published": "2027-01-01T05:00:00+09:00",
+          "title_ja": "MAI Cyber 2 Flashによるエージェント型サイバーセキュリティの経済性改善",
+          "summary_ja": "MicrosoftはMDASH向けにMAI Cyber 2 Flashを発表し、防御側のAI運用コストの最適化を打ち出しました。攻撃側のAI利用に伴う攻撃コスト低下に対抗し、防御側が脆弱性特定やペネトレーションテストの範囲を拡大できるよう支援します。モデル利用の経済性を改善することで、自律型エージェントを用いたセキュリティ運用の普及と効率化を目指しています。",
+          "insight": "AIエージェントによる自動ペネトレーションテストや診断支援は、診断カバレッジの向上とコスト低減の両立を促す可能性があります。一方で、ベンダーによる製品紹介の段階であり、実際の検出精度や安全性、誤検知率は外部検証が必要です。防御組織としてモデルの実行権限や自律エージェントの安全な運用枠組みをどう担保するかが重要です。",
+          "importance": "中",
+          "importance_reason": "大手ベンダーによるペンテストおよび脆弱性特定向けAIエージェントの低コスト化動向を示しているため。",
+          "tag_main_id": "ai_sec",
+          "tag_main_label": "AI×セキュリティ",
+          "tag_subs": [
+            "AIを使った防御",
+            "ペネトレーションテスト",
+            "LLMセキュリティ"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "クラウド/サーバー",
+            "データ/AI"
+          ],
+          "related_keywords": [
+            "MAI Cyber 2 Flash",
+            "MDASH",
+            "ペネトレーションテスト",
+            "エージェント型セキュリティ"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "AI for Security",
+            "SOC運用変化",
+            "サービス企画"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "不明",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "MAI Cyber 2 Flash",
+              "MDASH"
+            ],
+            "evidence": "MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs."
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "AIエージェントによる自動ペンテストシナリオの再現性および対象資産への影響範囲の検証。",
+            "human_validation": "不明",
+            "service_implication": "ペンテストサービスでのAIエージェント活用に向け、テストの品質と安全性を担保するプロセスの策定が課題。",
+            "source_evidence": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "Web・API"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "9f4380cfc303",
+          "title": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+          "summary": "<p>Other noteworthy stories that might have slipped under the radar: Pentagon unveils new cyber strategy, ZeroTier hacked via suspected zero-day, Google adds cryptanalysis safeguards.</p>\n<p>The post <a href=\"https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/\">In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor</a> appeared first on <a href=\"https://www.securityweek.com\">SecurityWeek</a>.</p>",
+          "url": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+          "ai_score": 3,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理",
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 6,
+          "source_region": "global",
+          "source_name": "SecurityWeek",
+          "source_tier": "B",
+          "published": "2026-12-31T19:47:21+09:00",
+          "title_ja": "Anthropicのサイバー攻撃阻止、Starlinkハック、ZeroTierのゼロデイ疑いインシデント",
+          "summary_ja": "Anthropicによるサイバー攻撃阻止や10万ドルのStarlinkハッキング、Linuxバックドアなど複数インシデントが報じられています。また、ZeroTierがゼロデイ脆弱性の疑いによりハッキングを受けた事例や米国防総省の新サイバー戦略も紹介されています。最先端AI企業から通信、ネットワーク基盤に至る幅広い層で攻撃活動が表面化しています。",
+          "insight": "AI事業者やネットワーク基盤製品が直接的な標的となっており、ゼロデイの悪用疑いも含まれることからサプライチェーン全体の警戒が不可欠です。外部公開されたインフラ管理層の侵害は広範なラテラルムーブメントを招く懸念があります。未知の脆弱性やゼロデイの疑いがあるインシデントに対し、外部資産の即時隔離と露出管理をいかに迅速に実行できるかが問われます。",
+          "importance": "高",
+          "importance_reason": "AI企業への攻撃阻止やZeroTierのゼロデイ疑いなど、基盤層への攻撃事例が複数報告されているため。",
+          "tag_main_id": "attack",
+          "tag_main_label": "攻撃・脅威",
+          "tag_subs": [
+            "ゼロデイ",
+            "マルウェア",
+            "サプライチェーン攻撃"
+          ],
+          "affected_layers": [
+            "ネットワーク",
+            "クラウド/サーバー",
+            "ガバナンス/規制"
+          ],
+          "related_keywords": [
+            "Anthropic",
+            "ZeroTier",
+            "Starlink",
+            "Linuxバックドア",
+            "ゼロデイ"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "MDR/MSSP設計",
+            "CISO報告"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用確認あり",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "ZeroTier",
+              "Starlink"
+            ],
+            "evidence": "ZeroTier hacked via suspected zero-day, Anthropic Foils Cyberattacks, Linux Backdoor."
+          },
+          "attack": {
+            "initial_access": "ZeroTierの疑われるゼロデイ等（抜粋記載）",
+            "observed_impact": "ZeroTierへのハッキング被害等（抜粋記載）",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "ZeroTierなどネットワーク基盤製品における既知・未知の露出状況を点検するシナリオの検討。",
+            "human_validation": "不明",
+            "service_implication": "基盤ネットワーク製品のゼロデイ疑い発生時に、対象資産の特定と緩和策を迅速に顧客へ提供するフローの整備。",
+            "source_evidence": "ZeroTier hacked via suspected zero-day, Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+            "evidence_status": "悪用確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "インフラ・ネットワーク",
+              "外部公開資産"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "e1752da85130",
+          "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+          "summary": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week.\n\nThe AI behemoth detected and successfully blocked attempts to breach its systems, Reuters reported, citing a person familiar with the matter.\n\nThere is no evidence that the incident had any material impact, with no source code, customer or",
+          "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+          "ai_score": 3,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "診断サービス",
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 6,
+          "source_region": "global",
+          "source_name": "The Hacker News",
+          "source_tier": "B",
+          "published": "2026-12-31T17:51:31+09:00",
+          "title_ja": "Anthropic社へのサイバー攻撃未遂、GoogleのGeminiコード窃取と類似の手法か",
+          "summary_ja": "AI開発企業Anthropic社が、GoogleのGemini関連コード窃取事案と類似したサイバー攻撃の標的となっていたことが報じられた。同社は侵入の試みを検知し防御に成功したとされている。現時点でソースコードや顧客情報への影響を含む重大な被害は確認されていない。",
+          "insight": "AIモデルを開発・運用する企業におけるソースコードや知的財産を標的とした攻撃の試みが表面化している。AI開発基盤やサプライチェーンを対象とする侵入経路の特定と、検知・防御体制の多層化が求められる。組織のAI開発環境やリポジトリの境界防御・アクセス制御が十分であるかを検証する設計が重要となる。",
+          "importance": "中",
+          "importance_reason": "主要AI企業を狙った攻撃試行であり、AIサプライチェーンおよびソースコード資産への脅威を示唆するため。",
+          "tag_main_id": "attack",
+          "tag_main_label": "攻撃・脅威",
+          "tag_subs": [
+            "サプライチェーン攻撃",
+            "APT"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "データ/AI",
+            "ガバナンス/規制"
+          ],
+          "related_keywords": [
+            "Anthropic",
+            "Google",
+            "Gemini",
+            "ソースコード窃取",
+            "AIセキュリティ"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Security for AI",
+            "Exposure管理",
+            "CISO報告"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用確認あり",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "不明"
+            ],
+            "evidence": "Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "重大な影響（ソースコードや顧客情報への被害）は確認されず防御に成功",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "AI開発環境やリポジトリへの不正アクセス経路および境界防御の検証シナリオが検討課題となる",
+            "human_validation": "不明",
+            "service_implication": "AI開発環境やモデルソースコード資産を対象とした侵入テスト・アクセス管理診断の要請が増加する可能性",
+            "source_evidence": "detected and successfully blocked attempts to breach its systems, no evidence that the incident had any material impact",
+            "evidence_status": "実被害確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "ソースコード・ソフトウェア供給網",
+              "データ・AI・AIエージェント"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "1e223fc85bf4",
+          "title": "「PaperCut」や「Trellix」などの脆弱性悪用で注意喚起 - 米当局",
+          "summary": "米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は、悪用が確認されている脆弱性8件について注意喚起を行った。4製品が対象でいずれも年明け1月2日を対応期限としており、侵害調査も必要となる。",
+          "url": "https://www.security-next.com/194844",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 5,
+          "source_region": "JP",
+          "source_name": "Security NEXT",
+          "source_tier": "B",
+          "published": "2026-12-31T23:22:36+09:00",
+          "title_ja": "CISA、PaperCutやTrellixなど悪用が確認された脆弱性8件について注意喚起",
+          "summary_ja": "米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は、悪用が確認された脆弱性8件に関する注意喚起を発表した。対象はPaperCutやTrellixなど4製品に及び、期日を定めた迅速な対応と侵害調査の実施を求めている。米連邦機関を主な対象としつつも、同製品を利用する組織全体にリスク低減を促す内容となっている。",
+          "insight": "既知の悪用脆弱性に対しては、単なるパッチ適用にとどまらず過去の侵害調査が必須とされるケースが増えている。診断実務においては、対象製品のバージョン調査だけでなく、すでに侵害を受けている可能性を考慮したログ分析や設定評価の連携が求められる。組織は悪用確認情報の公開を受け、自組織のExposure管理プロセスを迅速に稼働できるかが論点となる。",
+          "importance": "高",
+          "importance_reason": "CISAが悪用を確認した複数製品の脆弱性であり、侵害調査を含めた迅速な対応が求められているため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "KEV",
+            "修正・緩和",
+            "パッチ未適用"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "CISA",
+            "KEV",
+            "PaperCut",
+            "Trellix",
+            "侵害調査"
+          ],
+          "cdc_relevance": 3,
+          "cdc_context": [
+            "Exposure管理",
+            "SOC運用変化",
+            "CISO報告"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用確認あり",
+            "urgency": "緊急",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ブラックボックス診断"
+            ],
+            "products": [
+              "PaperCut",
+              "Trellix"
+            ],
+            "evidence": "米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は、悪用が確認されている脆弱性8件について注意喚起を行った。"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "侵害調査が必要とされる悪用の発生",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "PaperCutおよびTrellix製品における対象脆弱性の有無および侵害痕跡の確認が検討課題となる",
+            "human_validation": "不明",
+            "service_implication": "該当製品を抱えるシステムに対する優先的な脆弱性診断および設定監査・インシデント兆候調査の実施",
+            "source_evidence": "悪用が確認されている脆弱性8件について注意喚起を行った。4製品が対象でいずれも年明け1月2日を対応期限としており、侵害調査も必要となる。",
+            "evidence_status": "悪用確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "インフラ・ネットワーク"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "b648ebb01cff",
+          "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+          "summary": "<p>CISA has added one new vulnerability to its&nbsp;<a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\">Known Exploited Vulnerabilities (KEV) Catalog</a>, based on evidence of active exploitation.</p>\n<ul type=\"disc\">\n<li><a class=\"Hyperlink SCXW36387464 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-160777\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-160777</u></a> Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnera",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+          "ai_score": 1,
+          "cdc_pre_score": 1,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 4,
+          "source_region": "global",
+          "source_name": "CISA",
+          "source_tier": "A",
+          "published": "2026-12-31T21:00:00+09:00",
+          "title_ja": "CISA、HaloPSAの認証バイパス脆弱性（CVE-2026-160777）をKEVカタログに追加",
+          "summary_ja": "米CISAは、実環境での悪用が確認されたとしてHalo Service Solutions製「HaloPSA」の脆弱性（CVE-2026-160777）をKEVカタログに追加した。本脆弱性は代替パスまたはチャネルによる認証バイパスに起因するものである。悪用の事実に基づき、該当ソリューションを利用する組織に対して迅速な是正対応が求められている。",
+          "insight": "PSA（プロフェッショナルサービス自動化）ツールなどの運用管理製品における認証バイパスは、侵害時に広範な顧客環境や運用情報へアクセスされる重大なリスクとなる。診断業務においては、管理系APIやWebインターフェースの代替パスによる認証不備をブラックボックス／グレーボックスで漏れなく検出するテスト設計が求められる。再診断時にも修正が根本的なバイパス防止につながっているかを慎重に検証する必要がある。",
+          "importance": "高",
+          "importance_reason": "認証バイパス脆弱性の実悪用が確認され、KEVカタログに追加された緊急性の高い情報であるため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "認証バイパス",
+            "KEV",
+            "CVE"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "クラウド/サーバー"
+          ],
+          "related_keywords": [
+            "CISA",
+            "KEV",
+            "HaloPSA",
+            "CVE-2026-160777",
+            "認証バイパス"
+          ],
+          "cdc_relevance": 3,
+          "cdc_context": [
+            "Exposure管理",
+            "SOC運用変化",
+            "MDR/MSSP設計"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用確認あり",
+            "urgency": "緊急",
+            "lifecycle": [
+              "修正・緩和"
+            ],
+            "assessments": [
+              "ブラックボックス診断"
+            ],
+            "products": [
+              "Halo Service Solutions HaloPSA"
+            ],
+            "evidence": "based on evidence of active exploitation... CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability"
+          },
+          "attack": {
+            "initial_access": "代替パスまたはチャネルによる認証バイパス",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "代替エンドポイントや特定チャネル経由での認証回避が可能かどうかのWeb/API検証が検討課題となる",
+            "human_validation": "不明",
+            "service_implication": "管理系SaaSやPSA製品のAPI診断・ペネトレーションテストにおいて、認証迂回パターンの検証項目を強化する必要性",
+            "source_evidence": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+            "evidence_status": "悪用確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "Web・API",
+              "外部公開資産"
+            ],
+            "attack_methods": [],
+            "weaknesses": [
+              "認証バイパス"
+            ],
+            "cve_ids": [
+              "CVE-2026-160777"
+            ]
+          }
+        },
+        {
+          "id": "804cc1dc9c41",
+          "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+          "summary": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence. [...]",
+          "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+          "ai_score": 3,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "Bleeping Computer",
+          "source_tier": "B",
+          "published": "2027-01-01T05:56:54+09:00",
+          "title_ja": "米バージニア州、AIを悪用したサイバー攻撃の激化を受けて非常事態を宣言",
+          "summary_ja": "米バージニア州のアビゲイル・スパンバーガー知事は、州機関を標的としたサイバー脅威および継続的な攻撃の激化を受けて非常事態を宣言した。この脅威の拡大には人工知能（AI）が悪用されていると指摘されている。州政府は重要インフラおよび行政機能の保護に向けて警戒と対策を強化している。",
+          "insight": "AIを利用した自動化・高頻度攻撃に対して、従来の境界防御や単発の診断では追従が困難になる可能性が考えられる。継続的なExposure管理と迅速な修正サイクルの確立が求められる。防御側における検知・初動対応の自動化をどの程度許容し統制すべきかが問われる。",
+          "importance": "高",
+          "importance_reason": "州政府がAI悪用攻撃の激化を理由に非常事態宣言を発令した異例の政策・インシデント事象であるため。",
+          "tag_main_id": "attack",
+          "tag_main_label": "攻撃・脅威",
+          "tag_subs": [
+            "AIを使った攻撃"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "ガバナンス/規制"
+          ],
+          "related_keywords": [
+            "バージニア州",
+            "AI悪用サイバー攻撃",
+            "非常事態宣言",
+            "州政府機関"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "CISO報告",
+            "AI for Security"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用確認あり",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "不明"
+            ],
+            "products": [
+              "不明"
+            ],
+            "evidence": "Virginia Governor declared a state of emergency in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence."
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "州政府機関に対する継続的なサイバー攻撃と脅威の激化",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "不明",
+            "human_validation": "不明",
+            "service_implication": "AI悪用攻撃に対する迅速な脆弱性特定とExposure管理サービスの需要が高まる可能性がある。",
+            "source_evidence": "ongoing cyberattacks targeting state agencies, fueled by artificial intelligence",
+            "evidence_status": "悪用確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "4412bcfe3f67",
+          "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+          "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+          "ai_score": 3,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "Bleeping Computer",
+          "source_tier": "B",
+          "published": "2027-01-01T01:14:11+09:00",
+          "title_ja": "Anthropic、Google AI侵害の最中に受けた標的型サイバー攻撃の失敗を確認",
+          "summary_ja": "Anthropicは、攻撃者がGoogleに侵入しGemini AIモデル2件のコードを窃取したのと同時期に、自社もサイバー攻撃の標的となっていたことを確認した。同社によると、この攻撃は未遂に終わり失敗に終わったとされている。フロンティアAI開発企業に対する高度な偵察やサプライチェーン標的化が顕在化している。",
+          "insight": "AIモデルの重みやソースコードを狙う標的型攻撃がモデル開発基盤へ直接向かっている実態が示唆される。開発環境やCI/CDパイプライン、ソースコードリポジトリの厳格なアクセス制御とシークレット管理が急務となる。AIエコシステム全体の機密性を保証するためのペネトレーションテスト設計が今後の焦点となる。",
+          "importance": "高",
+          "importance_reason": "主要フロンティアAIベンダーに対する同時多発的な攻撃と知的財産窃取の脅威を示すため。",
+          "tag_main_id": "attack",
+          "tag_main_label": "攻撃・脅威",
+          "tag_subs": [
+            "APT",
+            "サプライチェーン攻撃"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "データ/AI"
+          ],
+          "related_keywords": [
+            "Anthropic",
+            "Google",
+            "Gemini",
+            "モデルコード窃取",
+            "未遂攻撃"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "CISO報告",
+            "Security for AI"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用確認あり",
+            "urgency": "早期評価",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "ソースコード診断",
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "Gemini"
+            ],
+            "evidence": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models."
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "GoogleからGemini AIモデル2件のコード窃取（Anthropic側は攻撃失敗）",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "AIモデルコードを管理するリポジトリおよび開発基盤への外部侵入経路をペネトレーションテストで検証する。",
+            "human_validation": "不明",
+            "service_implication": "AI開発サプライチェーンおよびコードリポジトリを対象としたセキュリティ評価・監査メニューの必要性が高まる可能性がある。",
+            "source_evidence": "Anthropic was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models",
+            "evidence_status": "実被害確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "ソースコード・ソフトウェア供給網",
+              "データ・AI・AIエージェント"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "a633e3ca1963",
+          "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+          "summary": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
+          "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "企業インシデント"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "Bleeping Computer",
+          "source_tier": "B",
+          "published": "2027-01-01T00:49:47+09:00",
+          "title_ja": "Vail Resortsでデータ侵害発生、約890万人の顧客個人情報が漏えい",
+          "summary_ja": "脅迫グループ「Inception」が窃取データを公開したことを受け、Vail Resortsのシステムから約900万件のメールアドレスが漏洩したことが判明した。流出したデータには約890万人の顧客の個人情報が含まれているとされる。同グループによる金銭目的の恐喝活動の一環とみられている。",
+          "insight": "外部公開システムや関連インフラの脆弱性を起点とした恐喝・データ侵害インシデントへの対策強化が必要である。顧客データを保持するストレージやAPIに対する動的・静的診断による認証・認可不備の洗い出しが予防策として考慮される。二重恐喝モデルに対する再発防止策としてデータ最小化や暗号化の検証が問われる。",
+          "importance": "中",
+          "importance_reason": "約890万人規模という極めて大規模な個人情報漏洩インシデントであり、恐喝グループの活動を示すため。",
+          "tag_main_id": "incident",
+          "tag_main_label": "インシデント",
+          "tag_subs": [
+            "データ侵害",
+            "個人情報流出"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "アプリ/API"
+          ],
+          "related_keywords": [
+            "Vail Resorts",
+            "Inception",
+            "恐喝グループ",
+            "データ侵害",
+            "メールアドレス流出"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "顧客課題",
+            "CISO報告"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "悪用確認あり",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "DAST",
+              "API診断"
+            ],
+            "products": [
+              "不明"
+            ],
+            "evidence": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data."
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "約890万人（約900万件のメールアドレス）の顧客個人情報の流出・公開",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "外部公開Web/APIや認証基盤からの不正データエクスポート可能性をDASTおよびAPI診断で検証するシナリオが考えられる。",
+            "human_validation": "不明",
+            "service_implication": "顧客情報データベースやAPIエンドポイントにおけるデータ漏洩リスクを特定する診断シナリオの精緻化が考えられる。",
+            "source_evidence": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data.",
+            "evidence_status": "実被害確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "Web・API"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "4c48a9f63eff",
+          "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+          "summary": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform.\n\nAccording to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories.\n\nIn",
+          "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+          "ai_score": 1,
+          "cdc_pre_score": 1,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "The Hacker News",
+          "source_tier": "B",
+          "published": "2027-01-01T00:17:26+09:00",
+          "title_ja": "ZeroTierが未知の脆弱性悪用による侵害を発表、ネットワーク再作成を推奨",
+          "summary_ja": "仮想ネットワーキングソリューションを提供するZeroTierは、Legacy Centralプラットフォームの未知の脆弱性（ゼロデイの疑い）を悪用された不正アクセスインシデントを公表しました。同社によると侵害は2026年12月18日から22日の間に発生し、社内ネットワーク、データベース、限定的な請求データ、およびコードリポジトリが標的となりました。ZeroTierは影響を受けたユーザーに対してネットワークの再作成を呼びかけています。",
+          "insight": "インフラ仮想化サービスの侵害は、顧客側の論理ネットワーク全体や認証信頼境界に波及する恐れがあります。SaaS型ネットワーク基盤の侵害発生時に、サービス側が推奨する再構成措置を迅速に実行できるプロビジョニング体制が問われます。コードリポジトリへのアクセス懸念がある場合、製品の整合性検証および再診断プロセスの適用をどう担保すべきか検討が必要です。",
+          "importance": "高",
+          "importance_reason": "ネットワーク基盤ベンダーにおけるゼロデイ悪用と顧客ネットワーク再作成を伴う侵害インシデントであるため。",
+          "tag_main_id": "incident",
+          "tag_main_label": "インシデント",
+          "tag_subs": [
+            "データ侵害",
+            "ゼロデイ",
+            "情報漏洩"
+          ],
+          "affected_layers": [
+            "ネットワーク",
+            "クラウド/サーバー",
+            "ガバナンス/規制"
+          ],
+          "related_keywords": [
+            "ZeroTier",
+            "Legacy Central",
+            "ゼロデイ",
+            "コードリポジトリ",
+            "不正アクセス"
+          ],
+          "cdc_relevance": 3,
+          "cdc_context": [
+            "SOC運用変化",
+            "MDR/MSSP設計",
+            "CISO報告",
+            "Exposure管理"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "関連あり",
+            "exploitation": "悪用確認あり",
+            "urgency": "緊急",
+            "lifecycle": [
+              "修正・緩和",
+              "再診断"
+            ],
+            "assessments": [
+              "ペネトレーションテスト"
+            ],
+            "products": [
+              "ZeroTier Legacy Central"
+            ],
+            "evidence": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform."
+          },
+          "attack": {
+            "initial_access": "Legacy Centralプラットフォームにおけるゼロデイの疑いがある脆弱性の悪用",
+            "observed_impact": "社内ネットワーク、データベース、一部の請求データ、コードリポジトリへの不正アクセス",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "外部公開管理コンソールおよび認証基盤における未知の認証バイパスやインジェクション脆弱性の検証シナリオ",
+            "human_validation": "不明",
+            "service_implication": "インフラ提供事業者の侵害に伴う、加入ネットワークの再構成支援や影響調査サービスの提供要否検討",
+            "source_evidence": "leveraging a suspected zero-day vulnerability in its Legacy Central platform... targeted its internal network, databases and limited billing data, and potentially code repositories.",
+            "evidence_status": "実被害確認",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "外部公開資産",
+              "インフラ・ネットワーク"
+            ],
+            "attack_methods": [
+              "ゼロデイ"
+            ],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "b203a72b0fdf",
+          "title": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security",
+          "summary": "",
+          "url": "https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security",
+          "ai_score": 2,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": false,
+          "operations_focus": false,
+          "business_topics": [
+            "AIエージェント"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "Dark Reading",
+          "source_tier": "B",
+          "published": "2026-12-31T23:30:54+09:00",
+          "title_ja": "Quote-to-Cashシステムは自律型AIセキュリティの学習・検証には不適格",
+          "summary_ja": "自律型エージェントAIのセキュリティ検証において、基幹業務プロセスであるQuote-to-Cash（見積から回収まで）システムを対象とすることのリスクが指摘されています。提供抜粋では詳細な本文は記載されていませんが、タイトルにおいて重要な業務トランザクションをAIセキュリティの初期学習や実験環境とすることへの警鐘が示されています。AIエージェントの統制・権限検証の場を適切に選定することが提起されています。",
+          "insight": "AIエージェントの導入において、財務や受発注に直結する基幹プロセスへ安易に権限を付与することは、予期せぬ実行エラーやプロンプトインジェクション等による業務停止・金銭的損失を招く恐れがあります。エージェント検証においては、サンドボックス環境や隔離されたテスト環境を整備し、アクセス権限を最小化する段階的アプローチが重要です。AIエージェントの権限統制および監査ログ機構の確立がセキュリティ評価の前提となります。",
+          "importance": "中",
+          "importance_reason": "基幹ビジネスプロセスへのAIエージェント適用に伴うセキュリティ設計の注意点を提起しているため。",
+          "tag_main_id": "ai_sec",
+          "tag_main_label": "AI×セキュリティ",
+          "tag_subs": [
+            "権限・認可",
+            "ツール悪用",
+            "LLMセキュリティ"
+          ],
+          "affected_layers": [
+            "アプリ/API",
+            "データ/AI",
+            "ガバナンス/規制"
+          ],
+          "related_keywords": [
+            "Quote-to-Cash",
+            "Agentic AI",
+            "AIセキュリティ",
+            "権限管理"
+          ],
+          "cdc_relevance": 1,
+          "cdc_context": [
+            "Security for AI",
+            "サービス企画",
+            "顧客課題"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "不明",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "不明"
+            ],
+            "assessments": [
+              "API診断"
+            ],
+            "products": [
+              "不明"
+            ],
+            "evidence": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security"
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "AIエージェントに対する不正入力や権限昇格テストを非本番のサンドボックス環境で実施する検証計画",
+            "human_validation": "不明",
+            "service_implication": "AIエージェント診断サービスにおいて、業務インパクトの高いシステムへの適用リスクを評価する基準の策定検討",
+            "source_evidence": "不明",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "データ・AI・AIエージェント"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        },
+        {
+          "id": "789533c02943",
+          "title": "The Good News: Cybersecurity's Bright Spots in 2026",
+          "summary": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year.",
+          "url": "https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026",
+          "ai_score": 1,
+          "cdc_pre_score": 0,
+          "vulnerability_focus": true,
+          "operations_focus": false,
+          "business_topics": [
+            "脆弱性管理"
+          ],
+          "engineering_topics": [],
+          "business_score": 3,
+          "source_region": "global",
+          "source_name": "Dark Reading",
+          "source_tier": "B",
+          "published": "2026-12-31T23:00:00+09:00",
+          "title_ja": "2026年サイバーセキュリティの好材料：AIによるパッチ適用と協調体制の進展",
+          "summary_ja": "サイバー脅威の厳しい環境下において、業界リーダーらは2026年の明るい兆しとしてAIを活用したパッチ適用の進展を強調しています。コミュニティ全体の連携強化や、一般社会におけるセキュリティ意識の向上もポジティブな要素として挙げられています。防御側におけるAI自動化技術の進展が、脆弱性対応サイクルの迅速化に寄与しつつあることが示唆されています。",
+          "insight": "AIを活用したパッチ適用プロセスの進化は、修正ライフサイクルの短縮に大きく寄与する可能性があります。しかし、自動生成された修正コードの機能維持、安全性評価、および回帰試験の自動化がセットで機能しなければ、新たな脆弱性の混入リスクも懸念されます。再診断やCI/CDパイプラインとの統合において、AIパッチの信頼性をどのように評価・担保するかが実務上の重要課題となります。",
+          "importance": "中",
+          "importance_reason": "AIを活用した脆弱性パッチ適用や業界連携の進展が防御運用モデルに与える影響を示しているため。",
+          "tag_main_id": "vuln",
+          "tag_main_label": "脆弱性",
+          "tag_subs": [
+            "修正・緩和",
+            "優先順位付け",
+            "AIを使った防御"
+          ],
+          "affected_layers": [
+            "クラウド/サーバー",
+            "アプリ/API",
+            "ガバナンス/規制"
+          ],
+          "related_keywords": [
+            "AIパッチ適用",
+            "コミュニティ連携",
+            "脆弱性ライフサイクル",
+            "自動修復"
+          ],
+          "cdc_relevance": 2,
+          "cdc_context": [
+            "Exposure管理",
+            "AI for Security",
+            "SOC運用変化"
+          ],
+          "views": 0,
+          "business": {
+            "japan_relevance": "不明",
+            "exploitation": "不明",
+            "urgency": "情報収集",
+            "lifecycle": [
+              "修正・緩和",
+              "再診断"
+            ],
+            "assessments": [
+              "ソースコード診断",
+              "SAST"
+            ],
+            "products": [
+              "不明"
+            ],
+            "evidence": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year."
+          },
+          "attack": {
+            "initial_access": "不明",
+            "observed_impact": "不明",
+            "japan_observation": "不明",
+            "assessment_preconditions": "不明",
+            "test_scenario": "AIが生成した修正パッチに対する回帰試験および脆弱性再発防止検証シナリオ",
+            "human_validation": "不明",
+            "service_implication": "脆弱性管理サービスにおける自動修復パッチの妥当性評価および再診断プロセスの体系化検討",
+            "source_evidence": "不明",
+            "evidence_status": "不明",
+            "blackbox_testability": "判断材料不足",
+            "target_layers": [
+              "ソースコード・ソフトウェア供給網"
+            ],
+            "attack_methods": [],
+            "weaknesses": [],
+            "cve_ids": []
+          }
+        }
+      ],
+      "today_implication": "【本日の要点】\n・ネットワークセキュリティテレメトリにおける混合レコード誤紐付けの実証評価: ログ相関やNDR、SIEMでのアラート紐付けにおいて、単一一致であっても別セッションが誤結合されるリスクが実験的に示されています。インシデント調査やペネトレーションテストのログ追跡では、フロー情報の完全一致を過信せず多層的な検証が必要です。監視パイプラインの設計者は、同一セッション判定の誤結合を検知・制御する仕組みをどう担保すべきかという問いに向き合う必要があります。\n・多様な視点の集約によるエージェントベースのテストアサーション自動生成手法: ソースコード診断後の修正コードに対する回帰テスト生成や自動検証において、静的解析とLLM推論のハイブリッド構成が実用的な精度向上をもたらす可能性を示しています。修正案の機能維持や不具合検出を担保する自動テスト設計において、生成AIの出力選定に審査エージェントを用いる構成は参考になります。診断・修正パイプライン設計者は、自動生成されたアサーションが既存仕様を正しく網羅しているかをどう判定するか検討すべきです。\n・ツール利用AIエージェントのサーキットブレーカー挙動を検証するブラックボックステスト: AIエージェントが自律的にツールを呼び出す際の耐障害性や権限濫用、無限ループ防止メカニズムの評価に資する知見です。ブラックボックス診断において、エージェントの再試行やフォールバックが安全設計に基づくものかを外側から検証する手法の確立につながる可能性があります。AIセキュリティ評価者は、エージェントのツール再試行ロジックをどの評価ハーネスで安全にテストすべきかを検討する必要があります。"
+    },
     {
       "date": "2026-12-31",
       "articles": [
